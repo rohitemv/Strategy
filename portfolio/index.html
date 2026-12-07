@@ -436,12 +436,12 @@ function aboutPanel(){
   ${emvLogos()}
   <h3>What we do</h3>
   <div class="wwd">${WWD.map((w,i)=>`<div class="wd"><div class="wd-top"><span class="wd-ic">${w[0]}</span><span class="wd-n">0${i+1}</span></div><h4>${w[1]}</h4><p>${w[2]}</p><div>${w[3].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div>
-  <h3>Services, deliverables and commercials</h3>
-  <p class="lede">What each service includes and what it costs, so the scope and the fee sit side by side.</p>
-  ${emvSvc()}
   <h3>Case studies</h3>
   <p class="lede">Nine recent accounts, each explained by our team in a short Instagram reel. Tap a card to watch the reel; open “How we did it” for the write-up.</p>
-  ${emvReels()}`;
+  ${emvReels()}
+  <h3>Services, deliverables and commercials</h3>
+  <p class="lede">What each service includes and what it costs, so the scope and the fee sit side by side.</p>
+  ${emvSvc()}`;
 }
 
 /* ================= TAB 2: FOCUS GROUPS ================= */
