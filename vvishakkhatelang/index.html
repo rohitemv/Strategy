@@ -429,6 +429,10 @@ function emvWeb(){
   return `<div class="wg">${EMV.WS.map((w,i)=>`<a class="wc" href="${w[1]}" target="_blank" rel="noopener"><img alt="${esc(w[0])}" src="${EMV.ws[i]}"><span>${esc(w[0])} ↗</span></a>`).join('')}</div>`;
 }
 
+function vsPanel(){
+  return `<h2>Emveto vs Another Agency</h2><p class="lede">How working with Emveto compares with a typical agency.</p>
+  ${emvVs()}`;
+}
 function aboutPanel(){
   const cs=[
    ['Kerala-based Ayurvedic skincare brand','Scaled 327% in 3 months in the US market'],
@@ -464,9 +468,6 @@ function aboutPanel(){
   ${emvLogos()}
   <h3>What we do</h3>
   <div class="wwd">${WWD.map((w,i)=>`<div class="wd"><div class="wd-top"><span class="wd-ic">${w[0]}</span><span class="wd-n">0${i+1}</span></div><h4>${w[1]}</h4><p>${w[2]}</p><div>${w[3].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div>
-  <h3>Emveto vs Another Agency</h3>
-  <p class="lede">How working with Emveto compares with a typical agency.</p>
-  ${emvVs()}
   <h3>Case studies</h3>
   <p class="lede">Nine recent accounts, each explained by our team in a short Instagram reel. Tap a card to watch the reel; open “How we did it” for the write-up.</p>
   ${emvReels()}
@@ -727,14 +728,15 @@ function commercialsPanel(){
 /* ================= SHELL ================= */
 const GROUPS=[
  {id:'about',label:'1. About Emveto',fn:aboutPanel},
- {id:'competition',label:'2. Competition analysis',fn:compPanel},
- {id:'focus-groups',label:'3. Focus groups and ad angles',fn:focusPanel},
- {id:'content-pillars',label:'4. Content pillars',fn:pillarsPanel},
- {id:'funnels',label:'5. Funnels',fn:funnelPanel},
- {id:'retention',label:'6. Retention marketing',fn:retentionPanel},
- {id:'growth-vision',label:'7. Growth vision',fn:growthPanel},
- {id:'pre-requisites',label:'8. Pre-requisites',fn:prereqPanel},
- {id:'commercials',label:'9. Commercials',fn:commercialsPanel}
+ {id:'why-emveto',label:'2. Emveto vs another agency',fn:vsPanel},
+ {id:'competition',label:'3. Competition analysis',fn:compPanel},
+ {id:'focus-groups',label:'4. Focus groups and ad angles',fn:focusPanel},
+ {id:'content-pillars',label:'5. Content pillars',fn:pillarsPanel},
+ {id:'funnels',label:'6. Funnels',fn:funnelPanel},
+ {id:'retention',label:'7. Retention marketing',fn:retentionPanel},
+ {id:'growth-vision',label:'8. Growth vision',fn:growthPanel},
+ {id:'pre-requisites',label:'9. Pre-requisites',fn:prereqPanel},
+ {id:'commercials',label:'10. Commercials',fn:commercialsPanel}
 ];
 (function(){
   const nav=document.getElementById('nav'), sub=document.getElementById('subnav'), app=document.getElementById('app');
@@ -783,6 +785,7 @@ const GROUPS=[
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const IC={
+   'why-emveto':'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/>',
    'competition':'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
    'focus-groups':'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>',
    'content-pillars':'<path d="M5 20V9M12 20V4M19 20v-7M3 21h18"/>',
