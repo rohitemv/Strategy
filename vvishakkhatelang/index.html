@@ -499,13 +499,13 @@ function compPanel(){
  ['<b>Dates are crowded:</b> rivals run live events 11–13 Dec, next to SAMVAD’s 12 Dec webinar.','Push 12 Dec to existing community now; build paid traffic for a January date.'],
  ['<b>SAMVAD shows no ads</b> under the practitioner’s name.','Start with clean tracking and 5 funnel tests; there is no account history to copy.']])}
  <h3>Activity comparison</h3>
- ${T(['Advertiser','Website','Meta ads sampled','New in 7 / 30 / 90 days','Video : image','Main button','Google ads (India, any time)'],[
+ ${T(['Advertiser','Website','Meta ads sampled','New: 7 / 30 / 90 days','Video : image','Main button','Google ads'],[
  ['<b>Akash Garg</b>',site('Akash Garg'),'48','14 / 32 / 48','34 : 14','Learn more, Book now (many not captured)','6'],
  ['<b>Amruta Surdas</b>',site('Amruta Surdas'),'36','1 / 7 / 34','36 : 0','Learn more (35)','8'],
  ['<b>Sonal Wadhwa</b>',site('Sonal Wadhwa'),'20','0 / 18 / 20','16 : 4','Not captured','Not collected'],
  ['<b>Dr. Aravind</b>',site('Dr. Aravind'),'6','0 / 5 / 6','3 : 3','Sign up (3)','31 (advertiser name differs; verify)'],
  ['<b>SoulSensei</b>',site('SoulSensei'),'86 of ~1,200 results','14 / 42 / 85','61 : 25','Sign up (66)','~200']],
- 'Meta counts are ads loaded from a keyword search, not a full Page audit, and only active ads are visible, so launch counts are minimums. SoulSensei was searched by name; the others by “EFT tapping”.')}
+ 'Meta counts are ads loaded from a keyword search, not a full Page audit, and only active ads are visible, so launch counts are minimums. SoulSensei was searched by name; the others by “EFT tapping”. Google counts are for India, any time.')}
  <h3>Competitor detail</h3>
  ${C.map(c=>card(c[0],c[1],`<div class="grid2"><div>${lab('Offer',c[2])}${lab('Who the ads speak to',c[3])}</div><div>${lab('Copy angles',c[4])}${lab('Landing pages',c[5])}${lab('Website',site(Object.keys(SITES).find(k=>c[0].includes(k))))}${lab('Source',lib(c[6]))}</div></div>`)).join('')}
  <h3>Website checklist</h3>
