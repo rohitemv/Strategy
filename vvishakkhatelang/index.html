@@ -308,6 +308,7 @@ a{color:#5e17eb}.call a,.card a{color:#5e17eb}
 .vs-m{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:1px}
 .vs-m.y{background:#1FA463}.vs-m.n{background:#D94A4A}
 @media(max-width:760px){.vs-h{display:none}.vs-r{grid-template-columns:1fr}.vs-r .e:before{content:"Emveto";font-weight:800;color:#5E17EB;margin-right:6px}.vs-r .o:before{content:"Other agencies";font-weight:800;color:var(--muted);margin-right:6px}.vs-r>div{display:block}.vs-m{margin-right:8px;vertical-align:middle}}
+#pane-competition .tw th,#pane-competition .tw td{padding-left:9px;padding-right:9px}
 </style>
 </head>
 <body>
@@ -478,6 +479,8 @@ const card=(t,pill,h)=>`<div class="card"><div class="tier" style="margin-top:0"
 const flow=a=>`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px">${a.map((x,i)=>`<span style="background:${i===a.length-1?'#5E17EB':'#F3EDFF'};color:${i===a.length-1?'#fff':'#14082E'};border:1px solid #CDB8F7;border-radius:12px;padding:9px 13px;font-weight:700;font-size:13px">${x}</span>${i<a.length-1?'<span style="color:#5E17EB;font-weight:800">→</span>':''}`).join('')}</div>`;
 
 /* ===== competitors ===== */
+const SITES={'Akash Garg':['actionmasterclass.in','https://actionmasterclass.in/eft-foundation-workshop-fb/'],'Amruta Surdas':['workshop.amrutasurdas.com','https://workshop.amrutasurdas.com/2dayslive'],'Sonal Wadhwa':['money-eft-practitioner.vercel.app','https://money-eft-practitioner.vercel.app/'],'Dr. Aravind':['dhmp.healwitharavind.com','https://dhmp.healwitharavind.com/bootcamp'],'SoulSensei':['soulsensei.in','https://www.soulsensei.in/']};
+const site=k=>`<a href="${SITES[k][1]}" target="_blank" rel="noopener">${SITES[k][0]}</a>`;
 function compPanel(){
  const lib=q=>`<a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&q=${encodeURIComponent(q)}&search_type=keyword_unordered" target="_blank" rel="noopener">Ad Library</a>`;
  const C=[
@@ -496,15 +499,15 @@ function compPanel(){
  ['<b>Dates are crowded:</b> rivals run live events 11–13 Dec, next to SAMVAD’s 12 Dec webinar.','Push 12 Dec to existing community now; build paid traffic for a January date.'],
  ['<b>SAMVAD shows no ads</b> under the practitioner’s name.','Start with clean tracking and 5 funnel tests; there is no account history to copy.']])}
  <h3>Activity comparison</h3>
- ${T(['Advertiser','Meta ads sampled','New in 7 / 30 / 90 days','Video : image','Main button','Google ads (India, any time)'],[
- ['<b>Akash Garg</b>','48','14 / 32 / 48','34 : 14','Learn more, Book now (many not captured)','6'],
- ['<b>Amruta Surdas</b>','36','1 / 7 / 34','36 : 0','Learn more (35)','8'],
- ['<b>Sonal Wadhwa</b>','20','0 / 18 / 20','16 : 4','Not captured','Not collected'],
- ['<b>Dr. Aravind</b>','6','0 / 5 / 6','3 : 3','Sign up (3)','31 (advertiser name differs; verify)'],
- ['<b>SoulSensei</b>','86 of ~1,200 results','14 / 42 / 85','61 : 25','Sign up (66)','~200']],
+ ${T(['Advertiser','Website','Meta ads sampled','New in 7 / 30 / 90 days','Video : image','Main button','Google ads (India, any time)'],[
+ ['<b>Akash Garg</b>',site('Akash Garg'),'48','14 / 32 / 48','34 : 14','Learn more, Book now (many not captured)','6'],
+ ['<b>Amruta Surdas</b>',site('Amruta Surdas'),'36','1 / 7 / 34','36 : 0','Learn more (35)','8'],
+ ['<b>Sonal Wadhwa</b>',site('Sonal Wadhwa'),'20','0 / 18 / 20','16 : 4','Not captured','Not collected'],
+ ['<b>Dr. Aravind</b>',site('Dr. Aravind'),'6','0 / 5 / 6','3 : 3','Sign up (3)','31 (advertiser name differs; verify)'],
+ ['<b>SoulSensei</b>',site('SoulSensei'),'86 of ~1,200 results','14 / 42 / 85','61 : 25','Sign up (66)','~200']],
  'Meta counts are ads loaded from a keyword search, not a full Page audit, and only active ads are visible, so launch counts are minimums. SoulSensei was searched by name; the others by “EFT tapping”.')}
  <h3>Competitor detail</h3>
- ${C.map(c=>card(c[0],c[1],`<div class="grid2"><div>${lab('Offer',c[2])}${lab('Who the ads speak to',c[3])}</div><div>${lab('Copy angles',c[4])}${lab('Landing pages',c[5])}${lab('Source',lib(c[6]))}</div></div>`)).join('')}
+ ${C.map(c=>card(c[0],c[1],`<div class="grid2"><div>${lab('Offer',c[2])}${lab('Who the ads speak to',c[3])}</div><div>${lab('Copy angles',c[4])}${lab('Landing pages',c[5])}${lab('Website',site(Object.keys(SITES).find(k=>c[0].includes(k))))}${lab('Source',lib(c[6]))}</div></div>`)).join('')}
  <h3>Website checklist</h3>
  ${T(['Element','SAMVAD today','What rivals’ pages do','Fix'],[
  ['<b>Price</b>','None shown','Price and anchor price up front','Publish webinar and session prices'],
