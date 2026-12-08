@@ -276,9 +276,9 @@ a{color:#5e17eb}.call a,.card a{color:#5e17eb}
 .mk-f svg{display:block;width:100%;height:100%}
 .mk b{display:block;font-size:22px;letter-spacing:.02em;color:#14082E}
 .mk small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px}
-#pane-projections .tw th,#pane-projections .tw td{padding-left:9px;padding-right:9px}
-#pane-projections .tw table{min-width:0!important;width:100%}
-#pane-projections .tw th,#pane-projections .tw td,#pane-projections .tw td.wrap{min-width:0!important}
+#pane-growth-vision .tw th,#pane-growth-vision .tw td{padding-left:9px;padding-right:9px}
+#pane-growth-vision .tw table{min-width:0!important;width:100%}
+#pane-growth-vision .tw th,#pane-growth-vision .tw td,#pane-growth-vision .tw td.wrap{min-width:0!important}
 @media (prefers-reduced-motion:reduce){.chart svg .gl{stroke-dasharray:none!important;stroke-dashoffset:0!important}}
 .xo{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;color:#fff;background:linear-gradient(120deg,#7f0d12,#d0161f 55%,#ff3b30);border-radius:22px;padding:24px 26px;margin:14px 0 24px;box-shadow:0 14px 34px #d0161f55;animation:xoglow 2s ease-in-out infinite}
 .xo p{margin:0;color:#fff;max-width:520px}.xo p b{color:#FFE45C}
@@ -650,6 +650,20 @@ function projPanel(){
  ${ROAD.map((r,i)=>card(`M${i+1}: ${r[1]}`,r[0],`${notes(r[2])}${lab('Decision at month end',r[3])}`)).join('')}
  ${call('These monthly improvements are targets, not forecasts. They depend on 3–4 new reels a week, fast lead follow-up and a working landing page. If only half the improvement happens, month 6 gives about 21 customers instead of 27.','Assumption.','warn')}`;
 }
+function growthPanel(){
+ const Tt=[0,1,2,3,4,5].map(m=>tot(calc(m))),all=Tt.reduce((a,t)=>a+t.c,0);
+ const strip=s=>s.replace(/^\s*<h2>[\s\S]*?<\/h2>\s*<p class="lede">([\s\S]*?)<\/p>/,'<p class="lede">$1</p>');
+ const box=(k,t,b)=>`<div class="card" style="border-top:5px solid #5E17EB;margin:0"><div class="lab" style="margin-top:0;color:#5E17EB">${k}</div><h4>${t}</h4>${b}</div>`;
+ return `<h2>Growth vision</h2><p class="lede">What we are building, why, how and by when, followed by the campaign plan and the growth path.</p>
+ <div class="grid2" style="margin-bottom:22px">
+  ${box('What','A predictable enrolment engine for SAMVAD',`<p>A steady flow of people booking consultations, joining live sessions and enrolling in courses. The target is to grow from about ${n0(Tt[0].c)} customers in month 1 to about ${n0(Tt[5].c)} in month 6, or ${n0(all)} in six months, on the same ₹1,00,000 monthly ad budget.</p>`)}
+  ${box('Why','The demand is visible and SAMVAD is not yet in front of it',`<p>Other EFT teachers are advertising in India, mostly low-priced workshops built around income or money blocks. We found no ads from SAMVAD. A counsellor-led, personal approach to emotional healing is a position it can own.</p>`)}
+  ${box('How','Test, find the winners, then scale',notes(['Five funnels tested side by side','Personalised creative for four focus groups','WhatsApp follow-up so leads do not go cold','Budget moved to what brings customers at the lowest cost']))}
+  ${box('When','15 December 2026 to 12 June 2027',notes(['<b>Month 1:</b> funnel testing','<b>Month 2:</b> creative testing','<b>Month 3:</b> finding the winners','<b>Month 4:</b> scale or stop','<b>Month 5:</b> scale and retention','<b>Month 6:</b> optimise and plan the next phase']))}
+ </div>
+ <h2 style="margin-top:34px">Next 30 days: campaign plan</h2>${strip(planPanel())}
+ <h2 style="margin-top:34px">6 months: growth projection</h2>${strip(projPanel())}`;
+}
 function prereqPanel(){
  return `<h2>Pre-requisites</h2><p class="lede">What we need in place for the plan to work.</p>
  ${T(['Need','How often','Owner'],[['<b>Reels</b>: 3 to 4 per week, shot with the practitioner','Weekly','SAMVAD (or Emveto UGC package)'],['<b>Audience upload and refresh</b> on Meta: enquiries, attendees, customers, with consent; exclusions updated','Every 2 weeks','Emveto, data from SAMVAD'],['<b>Retention offers and updates</b>: monthly offer, webinar date, batch dates','Monthly','SAMVAD approves, Emveto sets up'],['<b>Website changes</b>: landing pages, prices, calendar, proof','As and when required','Emveto / SAMVAD']])}
@@ -715,10 +729,9 @@ const GROUPS=[
  {id:'content-pillars',label:'4. Content pillars',fn:pillarsPanel},
  {id:'funnels',label:'5. Funnels',fn:funnelPanel},
  {id:'retention',label:'6. Retention marketing',fn:retentionPanel},
- {id:'plan-30',label:'7. Next 30 days plan',fn:planPanel},
- {id:'projections',label:'8. Next 6 months',fn:projPanel},
- {id:'pre-requisites',label:'9. Pre-requisites',fn:prereqPanel},
- {id:'commercials',label:'10. Commercials',fn:commercialsPanel}
+ {id:'growth-vision',label:'7. Growth vision',fn:growthPanel},
+ {id:'pre-requisites',label:'8. Pre-requisites',fn:prereqPanel},
+ {id:'commercials',label:'9. Commercials',fn:commercialsPanel}
 ];
 (function(){
   const nav=document.getElementById('nav'), sub=document.getElementById('subnav'), app=document.getElementById('app');
@@ -771,6 +784,7 @@ const GROUPS=[
    'focus-groups':'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>',
    'content-pillars':'<path d="M5 20V9M12 20V4M19 20v-7M3 21h18"/>',
    'funnels':'<path d="M3 4h18l-7 8v7l-4 2v-9z"/>',
+   'growth-vision':'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
    'plan-30':'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/>',
    'projections':'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
    'performance-marketing':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3v3M21 12h-3"/>',
