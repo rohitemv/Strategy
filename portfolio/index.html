@@ -415,7 +415,10 @@ function emvVs(){
   ['Point of contact','A dedicated ads POC and a dedicated creative POC',1,'May not provide a dedicated POC at all',0],
   ['Pricing','Starting fee of ₹25,000',1,'Somewhere close to ₹25,000 as well',1],
   ['Communication','A dedicated WhatsApp group with the founders included',1,'May or may not offer a proper communication channel, and no contact with the company founders',0],
-  ['Creative team','A dedicated in-house creative team',1,'Rely on freelancers to get the work done',0]
+  ['Creative team','A dedicated in-house creative team',1,'Rely on freelancers to get the work done',0],
+  ['Strategy supervisor','A dedicated supervisor on every project, working with you at the strategy level',1,'May not assign anyone to work with you on strategy',0],
+  ['Before launch','We analyse the entire user journey and run a website and creative audit before the first campaign goes live',1,'Can start launching new campaigns straight away',0],
+  ['Reporting and reviews','Daily reporting, a weekly review meeting and a monthly analysis meeting',1,'May not offer regular reporting or review meetings',0]
  ];
  const m=y=>`<span class="vs-m ${y?'y':'n'}">${y?'✓':'✕'}</span>`;
  return `<div class="vs"><div class="vs-h"><div></div><div class="e">Emveto</div><div class="o">Other agencies</div></div>`+R.map(r=>`<div class="vs-r"><div class="k">${r[0]}</div><div class="e">${m(r[2])}<span>${r[1]}</span></div><div class="o">${m(r[4])}<span>${r[3]}</span></div></div>`).join('')+`</div>`;
