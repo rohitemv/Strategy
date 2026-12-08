@@ -276,6 +276,10 @@ a{color:#5e17eb}.call a,.card a{color:#5e17eb}
 .mk-f svg{display:block;width:100%;height:100%}
 .mk b{display:block;font-size:22px;letter-spacing:.02em;color:#14082E}
 .mk small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px}
+#pane-projections .tw th,#pane-projections .tw td{padding-left:9px;padding-right:9px}
+#pane-projections .tw table{min-width:0!important;width:100%}
+#pane-projections .tw th,#pane-projections .tw td,#pane-projections .tw td.wrap{min-width:0!important}
+@media (prefers-reduced-motion:reduce){.chart svg .gl{stroke-dasharray:none!important;stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
@@ -584,6 +588,13 @@ function planPanel(){
  ${call('Revenue and ROAS are left out because no course, session or webinar price is published. At about '+inr(t.cac)+' ad cost per customer (before agency fee), the average sale per customer has to be well above that. Please share prices so we can add revenue.','Check before launch.','warn')}
  ${call('₹20,000 or less per funnel gives only a handful of customers each, so month 1 is a test to find the two best funnels. The 12 Dec webinar is before this window; promote it to the existing community.','Honest read.')}`;
 }
+const ROAD=[
+ ['15 Dec – 13 Jan','Funnel testing',['Set up tracking, landing page, lead form, calendar and WhatsApp bot','Run all 5 funnels with the planned split','Track cost per lead, show-up rate and lead quality weekly','Reply to every lead within 5 minutes'],'Which funnels bring qualified leads. Nothing is judged on cost per lead alone.'],
+ ['14 Jan – 12 Feb','Creative testing',['3–4 new reels a week across the 4 focus groups','Test 2 hooks per reel; compare walkthrough, demo and practitioner formats','Start shifting budget towards the stronger funnels','Fix drop-offs in forms, bot and reminders'],'Which hooks, formats and focus groups give the lowest cost per booked call.'],
+ ['13 Feb – 14 Mar','Finding the winners',['Rank funnels by cost per customer over 8–12 weeks','Rank creatives and focus groups the same way','Move winning ads into the Advantage+ campaign','Make new variations of the top 3 ideas'],'Name the 2 strongest funnels and the top creatives.'],
+ ['15 Mar – 13 Apr','Scale or stop',['Give most of the budget to the 2 winning funnels','Raise budgets about 20% at a time while cost holds','Pause or merge funnels that stay expensive','Keep about 20% of budget for new tests'],'What to scale: stable cost per customer and good lead quality. What not to: high cost, low show-up or too few results.'],
+ ['14 Apr – 13 May','Scale and retention',['Refresh winners before click-through drops','Launch monthly offer, referral and win-back messages','Upload customer and enquiry lists for exclusions and lookalikes','Complete consent records (DPDP duties start 13 May 2027)'],'Whether repeat bookings and referrals are lowering overall cost per customer.'],
+ ['14 May – 12 Jun','Optimise and plan the next phase',['Review 6 months: cost per customer against price of each offer','Keep what is profitable, drop what is not','Test one new offer or language','Set the next 6-month budget'],'Whether to raise the budget, hold it or change the offer mix.']];
 function projPanel(){
  const M=[0,1,2,3,4,5],L=['M1','M2','M3','M4','M5','M6'],A=M.map(m=>calc(m)),Tt=A.map(tot);
  const six=Tt.reduce((a,t)=>({l:a.l+t.l,c:a.c+t.c}),{l:0,c:0});
@@ -591,8 +602,8 @@ function projPanel(){
  ${kpis([['6-month ad spend','₹6,00,000'],['Leads',n0(six.l)],['Customers',n0(six.c)],['Cost per customer, M6',inr(Tt[5].cac)]])}
  <div class="grid2">${colChart('Customers per month','All funnels',L,Tt.map(t=>t.c),n0,'#5E17EB')}${lineChart('Cost per customer','₹, all funnels',L,[{n:'Target',d:Tt.map(t=>t.cac),c:'#5E17EB'},{n:'Half the improvement',d:M.map(m=>Tt[0].cac*Math.pow(1+(0.95/1.05-1)/2,m)),c:'#D98E1F'}],inr)}</div>
  ${T(['Total',...L],[['<b>Ad spend</b>',...Tt.map(t=>inr(t.s))],['Cost per lead',...Tt.map(t=>inr(t.cpl))],['Leads',...Tt.map(t=>n0(t.l))],['Lead → customer',...Tt.map(t=>pct(t.conv))],['Customers',...Tt.map(t=>n1(t.c))],['Cost per customer',...Tt.map(t=>inr(t.cac))]],'M1 starts 15 Dec 2026; M6 ends mid-June 2027.')}
- <h3>By funnel</h3>
- ${FD.map((f,i)=>card(f[0],inr(f[1])+' a month',T(['Metric',...L],[['CPL',...A.map(a=>inr(a[i].cpl))],['Leads',...A.map(a=>n0(a[i].leads))],['Conversion rate',...A.map(a=>pct(a[i].conv*100))],['Customers',...A.map(a=>n1(a[i].cu))],['Cost per customer',...A.map(a=>inr(a[i].cac))]]))).join('')}
+ <h3>Month-by-month focus and actionables</h3>
+ ${ROAD.map((r,i)=>card(`M${i+1}: ${r[1]}`,r[0],`${notes(r[2])}${lab('Decision at month end',r[3])}`)).join('')}
  ${call('These monthly improvements are targets, not forecasts. They depend on 3–4 new reels a week, fast lead follow-up and a working landing page. If only half the improvement happens, month 6 gives about 21 customers instead of 27.','Assumption.','warn')}`;
 }
 function prereqPanel(){
@@ -609,19 +620,14 @@ function commercialsPanel(){
   const B=(id,top,price,body,tag,o)=>`<div class="pbox"><span class="bt">${top}${tag?` <span class="pill">${tag}</span>`:''}</span><span class="bp">${price}</span><span class="bd">${body}</span>${o||''}</div>`;
   return `<h2>Commercials</h2>
   <p class="lede">The monthly fee scales with the ad budget we manage. Every slab from ₹3 lakh upward includes creatives, retention marketing and website management alongside core performance marketing.</p>
+  <div class="offer" style="border:2px solid #5E17EB;border-radius:20px;background:#F3EDFF;padding:18px 22px;margin:12px 0 20px"><div><span class="pill warn">Limited time · valid till 13th December 2026</span><h3 style="margin:10px 0 4px">Special offer: 1 month free</h3><p style="margin:0">Commit for 2 months and get the third month free. Confirm by 13th December 2026: we bill the retainer for 2 months and the third month is on us.</p></div></div>
   <h3>1. Performance marketing: ₹0 to 3 Lacs ad budget</h3>
-  <div class="grid3">
-   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 1</h3><span class="pill">₹25,000/mo</span></div>
-    <div class="lab">Ads management only</div>${notes(['Managing ads on Meta and Google','Campaign set-up and ongoing optimisation'])}
-    <div class="lab">Creatives</div>${notes(['<b>Not included.</b> SAMVAD provides all creatives'])}</div>
-   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 2</h3><span class="pill">₹40,000/mo</span></div>
-    <div class="lab">Performance marketing</div>${notes(['Meta and Google Ads management','Campaign set-up, execution and ongoing optimisation','Regular performance reporting','Dedicated point of contact plus a supervisor'])}
-    <div class="lab">Creatives</div>${notes(['Unlimited creatives for the campaigns in this plan'])}</div>
-   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 3</h3><span class="pill">₹50,000/mo</span><span class="pill warn">Fits this plan</span></div>
-    <div class="lab">Everything in Package 2, plus</div>${notes(['<b>Retention marketing:</b> the flows and monthly campaigns in the Retention tab (WhatsApp tool set-up and management)','<b>Website management:</b> unlimited hours, used for landing pages, booking and website fixes'])}
-    <div class="lab">Also included</div>${notes(['Performance marketing and unlimited creatives, as in Package 2'])}</div>
+  <div class="pg">
+   ${B('p','Package 1','₹25,000<small>/mo</small>','Meta and Google Ads management, reporting, campaign execution and optimisation, dedicated POC and supervisor. Creatives are not included.','SAMVAD slab',off(25000))}
+   ${B('p','Package 2','₹40,000<small>/mo</small>','Everything in Package 1, plus unlimited creatives','SAMVAD slab',off(40000))}
+   ${B('p','Package 3','₹50,000<small>/mo</small>','Everything in Package 1, plus unlimited creatives, retention marketing and unlimited website management','SAMVAD slab',off(50000))}
   </div>
-  <p class="tnote">Ad spend is paid separately to Meta and Google and is not part of the retainer. WhatsApp tool and message charges are separate.</p>
+  <p class="tnote">The offer applies to the monthly retainer only. Ad spend is paid separately to Meta and Google; WhatsApp tool and message charges are separate.</p>
   <h3>2. Higher ad budget slabs</h3>
   <div class="pg">
    ${B('','₹3 to 7 Lacs','₹60,000<small>/mo</small>',all)}
