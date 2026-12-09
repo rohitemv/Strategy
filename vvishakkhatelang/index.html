@@ -518,8 +518,6 @@ function compPanel(){
  'Meta counts are active ads loaded when each name was searched in the India Ad Library, not a full Page audit, and stopped ads are not visible, so launch counts are minimums. “12 of ~15” means 12 loaded of about 15 shown. Google Ads Transparency was not collected in this version.')}
  <h3>Competitor detail</h3>
  ${C.map(c=>card(c[0],c[1],`<div class="grid2"><div>${lab('Offer',c[2])}${lab('Who the ads speak to',c[3])}</div><div>${lab('Copy angles',c[4])}${lab('Landing pages',c[5])}${lab('Website',site(Object.keys(SITES).find(k=>c[0].includes(k))))}${lab('Source',lib(c[6]))}</div></div>`)).join('')}
- <h3>Left out on purpose</h3>
- ${card('Money EFT and income workshops','Adjacent, not direct','<p>Searches for “EFT” in India mostly return ₹97 to ₹199 workshops that teach EFT as a second income or as a way to clear money blocks. They share a keyword with SAMVAD but speak to a different buyer, so they are not compared here. They matter in one way: their cheap, urgent offers set what a first workshop is expected to cost.</p><p>Counselling platforms such as Souloxy (one ad offers 50% off a first session) compete for 1:1 sessions in a different way, with price and convenience. They are worth a second look when SAMVAD’s sessions go live.</p>')}
  <h3>Website checklist</h3>
  ${T(['Element','SAMVAD today','What rivals’ pages do','Fix'],[
  ['<b>Price</b>','None shown','Price in the ad and on the page (₹49, ₹149, ₹499), often with a struck-through anchor','Publish webinar and session prices'],
