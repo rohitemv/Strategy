@@ -662,6 +662,20 @@ function projPanel(){
  ${ROAD.map((r,i)=>card(`M${i+1}: ${r[1]}`,r[0],`${notes(r[2])}${lab('Decision at month end',r[3])}`)).join('')}
  ${call('These monthly improvements are targets, not forecasts. They depend on 3–4 new reels a week, fast lead follow-up and a working landing page. If only half the improvement happens, month 6 gives about 21 customers instead of 27.','Assumption.','warn')}`;
 }
+function casesPanel(){
+ const cs=(tag,t,sub,body)=>`<div class="card"><div class="tier" style="margin-top:0"><h3>${t}</h3><span class="pill">${tag}</span></div><p style="color:var(--muted);margin-top:0">${sub}</p>${body}</div>`;
+ return `<h2>Related case studies</h2><p class="lede">Two Emveto accounts in the same space as SAMVAD: healing and wellness services sold through paid ads, with a live or paid first step before the main offer.</p>
+ ${cs('Goa wellness retreat · Europe','Ashiyana: a Goa wellness retreat entering Europe','Three months of Meta lead generation for a retreat new to the European market.',`
+  ${kpis([['Leads','200'],['Clients','20'],['Lead to client','10%'],['Return','5x']])}
+  <div class="grid2">${barChart('Lead to client','3 months',[{l:'Leads',v:200,c:'#5E17EB'},{l:'Clients',v:20,c:'#1FA463'}],n0)}${barChart('Return on spend','Spend = 1x',[{l:'Spend',v:1,c:'#9A94AB'},{l:'Return',v:5,c:'#1FA463'}],x=>x+'x')}</div>
+  ${notes(['Entering a new market means the retreat started with no audience in Europe.','1 in 10 leads became a paying client.','Why it matters for SAMVAD: the same path of lead, conversation, booking applies to 1:1 consultations and course enrolments.'])}`)}
+ ${cs('Australia · trauma healing therapist','Lydia Binil: small paid workshops that feed a high-ticket service','<a href="https://www.lydiabinil.com/" target="_blank" rel="noopener">lydiabinil.com</a> · Trauma healing therapist · Australian market · 3 months',`
+  <div class="lab">How it worked</div>${flow(['Ad','Pay a small fee to book','Workshop of 8–10 people','Pitch of the 1:1 service (over $4,000)','Client'])}
+  ${kpis([['Attended workshops','500'],['Became clients','~10'],['Attendee to client','~2%'],['Return','8x']])}
+  <div class="grid2">${barChart('Workshop to client','3 months',[{l:'Attended',v:500,c:'#5E17EB'},{l:'Clients',v:10,c:'#1FA463'}],n0)}${barChart('Return on spend','Spend = 1x',[{l:'Spend',v:1,c:'#9A94AB'},{l:'Return',v:8,c:'#1FA463'}],x=>x+'x')}</div>
+  ${notes(['A small fee filters for people who are serious, and the small groups let the therapist build trust in person before the pitch.','At 8–10 people per workshop, 500 attendees is roughly 50 to 63 workshops (our arithmetic).','About 10 clients at over $4,000 each is at least about $40,000 in sales (our arithmetic).','Why it matters for SAMVAD: this is the webinar funnel in tab 7, and the same shape works for selling the EFT certification or 1:1 programmes.'])}`)}
+ ${call('Figures are Emveto’s own account results over three months. Client counts for Lydia Binil are approximate. Results depend on the offer, market and budget and are not a promise for SAMVAD.','Read with care.','warn')}`;
+}
 function growthPanel(){
  const Tt=[0,1,2,3,4,5].map(m=>tot(calc(m))),all=Tt.reduce((a,t)=>a+t.c,0);
  const strip=s=>s.replace(/^\s*<h2>[\s\S]*?<\/h2>\s*<p class="lede">([\s\S]*?)<\/p>/,'<p class="lede">$1</p>');
@@ -737,14 +751,15 @@ function commercialsPanel(){
 const GROUPS=[
  {id:'about',label:'1. About Emveto',fn:aboutPanel},
  {id:'why-emveto',label:'2. Emveto vs another agency',fn:vsPanel},
- {id:'competition',label:'3. Competition analysis',fn:compPanel},
- {id:'focus-groups',label:'4. Focus groups and ad angles',fn:focusPanel},
- {id:'content-pillars',label:'5. Content pillars',fn:pillarsPanel},
- {id:'funnels',label:'6. Funnels',fn:funnelPanel},
- {id:'retention',label:'7. Retention marketing',fn:retentionPanel},
- {id:'growth-vision',label:'8. Growth vision',fn:growthPanel},
- {id:'pre-requisites',label:'9. Pre-requisites',fn:prereqPanel},
- {id:'commercials',label:'10. Commercials',fn:commercialsPanel}
+ {id:'cases',label:'3. Related case studies',fn:casesPanel},
+ {id:'competition',label:'4. Competition analysis',fn:compPanel},
+ {id:'focus-groups',label:'5. Focus groups and ad angles',fn:focusPanel},
+ {id:'content-pillars',label:'6. Content pillars',fn:pillarsPanel},
+ {id:'funnels',label:'7. Funnels',fn:funnelPanel},
+ {id:'retention',label:'8. Retention marketing',fn:retentionPanel},
+ {id:'growth-vision',label:'9. Growth vision',fn:growthPanel},
+ {id:'pre-requisites',label:'10. Pre-requisites',fn:prereqPanel},
+ {id:'commercials',label:'11. Commercials',fn:commercialsPanel}
 ];
 (function(){
   const nav=document.getElementById('nav'), sub=document.getElementById('subnav'), app=document.getElementById('app');
@@ -794,6 +809,7 @@ const GROUPS=[
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const IC={
    'why-emveto':'<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/>',
+   'cases':'<path d="M4 4h12l4 4v12H4zM8 12h8M8 16h5"/>',
    'competition':'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
    'focus-groups':'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/>',
    'content-pillars':'<path d="M5 20V9M12 20V4M19 20v-7M3 21h18"/>',
