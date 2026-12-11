@@ -870,21 +870,30 @@ function prereqPanel(){
 /* ================= TAB 10: COMMERCIALS ================= */
 function commercialsPanel(){
  const all='All base services, creatives, retention marketing and website management';
+ const off=p=>`<span class="of" style="display:block;margin-top:10px;font-weight:700;color:#5E17EB">With offer: ${inr(p*2)} for 3 months (normally ${inr(p*3)}), you save ${inr(p)}</span>`;
  const B=(id,top,price,body,tag,o)=>`<div class="pbox"><span class="bt">${top}${tag?` <span class="pill">${tag}</span>`:''}</span><span class="bp">${price}</span><span class="bd">${body}</span>${o||''}</div>`;
  return `<h2>Commercials</h2>
  <p class="lede">The monthly fee scales with the ad budget we manage. Every slab from ₹3 lakh upward includes creatives, retention marketing and website management alongside core performance marketing.</p>
+ <div id="xo" class="xo">
+  <div class="xo-l"><span class="xo-tag"><i></i>Limited time offer</span>
+   <div class="xo-big">1 MONTH FREE</div>
+   <p>Commit for 2 months and get the third month free. Confirm by <b>22nd December 2026</b>: we bill the retainer for 2 months and the third month is on us.</p></div>
+  <div class="xo-r"><div class="xo-lab">Offer ends in</div>
+   <div class="xo-clock" role="timer">${['Days','Hours','Mins','Secs'].map(u=>`<div class="xo-u"><b>--</b><span>${u}</span></div>`).join('')}</div>
+   <div class="xo-end">22 Dec 2026, 11:59 PM IST</div></div>
+ </div>
  <h3>1. Performance marketing: ₹0 to 3 Lacs ad budget</h3>
  <div class="grid2">
   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 1</h3><span class="pill">₹25,000/mo</span></div>
    <div class="lab">Performance marketing</div>${notes(['Meta and Google Ads management','Campaign set-up, execution and ongoing optimisation','Regular performance reporting','Dedicated point of contact plus a supervisor'])}
-   <div class="lab">Creatives</div>${notes(['<b>Not included.</b> Prabhu Seva supplies the creatives, or adds the UGC package below'])}</div>
+   <div class="lab">Creatives</div>${notes(['<b>Not included.</b> Prabhu Seva supplies the creatives, or adds the UGC package below'])}${off(25000)}</div>
   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 2</h3><span class="pill">₹40,000/mo</span></div>
    <div class="lab">Performance marketing</div>${notes(['Meta and Google Ads management','Campaign set-up, execution and ongoing optimisation','Regular performance reporting','Dedicated point of contact plus a supervisor'])}
-   <div class="lab">Creatives</div>${notes(['Unlimited creatives for the campaigns in this plan'])}</div>
+   <div class="lab">Creatives</div>${notes(['Unlimited creatives for the campaigns in this plan'])}${off(40000)}</div>
   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 3</h3><span class="pill">₹50,000/mo</span><span class="pill warn">Fits this plan</span></div>
-   <div class="lab">Everything in Package 2, plus</div>${notes(['<b>Retention marketing:</b> the flows and monthly campaigns in the Retention tab (Kwik Engage set-up and management)','<b>Website management:</b> unlimited hours, used for the changes in the Website and AOV tab'])}</div>
+   <div class="lab">Everything in Package 2, plus</div>${notes(['<b>Retention marketing:</b> the flows and monthly campaigns in the Retention tab (Kwik Engage set-up and management)','<b>Website management:</b> unlimited hours, used for the changes in the Website and AOV tab'])}${off(50000)}</div>
  </div>
- <p class="tnote">Ad spend is paid separately to Meta and Google and is not part of the retainer. Kwik Engage and WhatsApp channel charges are separate.</p>
+ <p class="tnote">The offer applies to the monthly retainer only. Ad spend is paid separately to Meta and Google and is not part of the retainer. Kwik Engage and WhatsApp channel charges are separate.</p>
  <h3>2. Higher ad budget slabs</h3>
  <div class="pg">
   ${B('','₹3 to 7 Lacs','₹60,000<small>/mo</small>',all)}
@@ -1052,6 +1061,23 @@ const GROUPS=[
   const bar=document.createElement('div'); bar.id='prog'; document.body.appendChild(bar);
   addEventListener('scroll',()=>{const h=document.documentElement;const m=h.scrollHeight-innerHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%';},{passive:true});
   setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.top<innerHeight)e.classList.add('in');}),1200);
+})();
+</script>
+<script>
+(function(){
+  const box=document.getElementById('xo'); if(!box)return;
+  const end=Date.parse('2026-12-22T23:59:59+05:30'), n=box.querySelectorAll('.xo-u b');
+  let timer;
+  function tick(){
+    const left=Math.floor((end-Date.now())/1000);
+    if(left<=0){
+      clearInterval(timer); box.classList.add('over');
+      box.innerHTML='<div class="xo-l"><div class="xo-big">Offer closed</div><p>The 1 month free offer ended on 22nd December 2026.</p></div>';
+      document.querySelectorAll('#pane-commercials .of').forEach(e=>e.remove()); return;
+    }
+    [left/86400,left%86400/3600,left%3600/60,left%60].forEach((v,i)=>n[i].textContent=String(Math.floor(v)).padStart(2,'0'));
+  }
+  timer=setInterval(tick,1000); tick();
 })();
 </script>
 </body>
