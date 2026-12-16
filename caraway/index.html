@@ -339,6 +339,7 @@ tr.tot td{background:#F3EDFF;font-weight:700}
 .fg.pos{box-shadow:0 0 0 1.5px #9AD8B3}
 @keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.tbr .tr-in{opacity:1;transform:none}.fg{animation:none}}
+.h4{font-size:15px;font-weight:700;margin:22px 0 8px;color:#2b1d6b;letter-spacing:.01em}
 </style>
 </head>
 <body>
@@ -876,7 +877,10 @@ function webPanel(){
   ['Sea buckthorn page','Medical claims in the copy','Rewrite to use and ingredient wording; have claims approved in writing before the page gets traffic','Compliance, trust','High','Low'],
   ['Trust','No certifications, founder or process content found','Add a “how it is made” block, label photos, and only the licences Caraway really holds','Conversion, add to cart','High','Medium'],
   ['Bundles','Two combos exist but are not shown as pack choices','Pack selector on the product page: single, pair, trio, with a “Best value” tag only where true','AOV','High','Medium'],
-  ['Cart','Auto discounts at ₹750 and ₹2,000 are far above a ₹400–500 basket','A cart bar: “Add ₹X more to get 5% off”, using the real thresholds','AOV','Medium','Low'],
+  ['Cart','No cart drawer: “Add to cart” leads away from the product page, and the auto discounts at ₹750 and ₹2,000 are far above a ₹400–500 basket','A slide-out cart drawer with an order-value milestone bar (free shipping, 5% off, free gift) and one-tap upsells','AOV, conversion','High','Medium'],
+  ['Amazon button','An Amazon buy button sits on the product pages and sends paid traffic to a marketplace','Remove it from every product page; keep marketplace links only in the footer or on a “Where to buy” page','Conversion, AOV, price parity','High','Low'],
+  ['Bigger packs','The larger sizes (castor 472 ml, coconut and others) are not used in the page copy, ads or bundles','Pre-select the larger size on hero oils, show price per ml, and use it in ads and bundles (see the pack size table below)','AOV','High','Low'],
+  ['Upsell blocks','No “frequently bought together” or “pairs well with” blocks found on the product pages','Add both blocks under the add-to-cart button, with one-tap add','AOV','High','Medium'],
   ['Payment','Prepaid only; COD only on Amazon','Test a small COD slice with confirmation by WhatsApp, and watch RTO (now 3%)','Conversion','High','Medium'],
   ['Prices','Flipkart below the site on some SKUs','Match by pack size (Price parity tab)','Conversion','Medium','Low']
  ];
@@ -885,6 +889,79 @@ function webPanel(){
  <h3>The biggest fixes first</h3>
  ${T(['Page','What we saw','Fix','Goal','Impact','Effort'],WF,'Observed on caraway.in product pages, FAQ and cart during research. Not covered: mobile layout, page speed, checkout steps, the thank-you page and the full checklist score, which need an interactive audit.')}
  ${call('<b>Biggest strength.</b> The site already has the two best sellers, two combo products, auto discounts and a fast range of oils at entry prices under ₹400. The work is to show these well and to make the claims safe to advertise.','What to keep.')}
+
+ <h3>Changes by page</h3>
+ <p class="lede">The same fixes, grouped by where they go live: home page, collection page, product pages and the cart drawer, then checkout.</p>
+ <h4 class="h4">1. Home page</h4>
+ ${T(['Change','Why it lifts AOV or conversion','Effort'],[
+  ['<b>Hero by routine, not by product list.</b> Three tiles: Hair routine, Seed oils for the kitchen, Face and skin; each shows the bundle price','Sends first-time visitors to a bundle, not a ₹299 single','Low'],
+  ['<b>Best-seller strip with the larger size shown first</b> (castor, black seed) and price per ml','Starts the basket at the bigger pack','Low'],
+  ['<b>Offer strip with the real milestones</b>: “Free shipping above ₹599, 5% off above ₹750” (after the thresholds are set)','Tells people the target before they add anything','Low'],
+  ['<b>Proof row:</b> how it is made, label photos, real reviews with source','Trust for first-time buyers coming from ads','Medium'],
+  ['<b>Remove marketplace links from the header and hero</b>','Keeps paid traffic on the site','Low']
+ ])}
+ <h4 class="h4">2. Collection pages</h4>
+ ${T(['Change','Why it lifts AOV or conversion','Effort'],[
+  ['<b>Bundles first.</b> A “Bundles and combos” collection at the top, and the pair and trio cards shown inside Hair, Seed oils and Skin collections','Shoppers see the ₹649–1,049 options before the single oils','Low'],
+  ['<b>Show both sizes on each card</b> (for example 236 ml and 472 ml) with price per ml, and a “Best value” tag only where the maths is true','Makes the larger size the easy choice','Low'],
+  ['<b>Quick add to cart that opens the cart drawer</b>, not a page change','Keeps shoppers browsing and adding','Medium'],
+  ['<b>Filter by routine and by use</b> (hair, face, massage, cooking), matching the site menu','Cuts bounce; leads into the category view in the Focus groups tab','Medium'],
+  ['<b>Sort “Best sellers” by default</b>, castor and black seed on top','Puts proven products first','Low']
+ ])}
+ <h4 class="h4">3. Product pages</h4>
+ ${T(['Change','Why it lifts AOV or conversion','Effort'],[
+  ['<b>Remove the Amazon button.</b> Keep the rating source line (“Rated 4.5 by Amazon buyers”, with date) as text if Caraway wants it','Stops paid traffic leaving for a marketplace where Caraway pays fees and cannot control price','Low'],
+  ['<b>Larger size pre-selected</b> in the pack selector, with price per ml and “you save ₹X” against buying the smaller pack twice','Uses the bigger-capacity variants that are not used today','Low'],
+  ['<b>Frequently bought together:</b> the page’s oil plus its natural partner (castor + black seed, castor + coconut, jojoba + tamanu), one combined price, one tap to add both','Turns a single into a pair at the pair price','Medium'],
+  ['<b>Pairs well with:</b> two more products from the other category (a hair oil page suggests a seed or skin oil), shown with photo, size and price','Adds a second item without a discount','Medium'],
+  ['<b>Sticky add-to-cart bar on mobile</b> that opens the cart drawer','Keeps the button visible on long pages','Low'],
+  ['<b>Real reviews for this product</b>, delivery by pincode, and the milestone bar under the button: “Add ₹X more for free shipping”','Trust, and tells the shopper how far the basket is from the next milestone','Medium']
+ ],'Frequently bought together and pairs well with must be real pairings that suit the product use (check the Focus groups tab). No fake scarcity or “bought by N people” numbers unless the store data supports them.')}
+ <h4 class="h4">4. Cart drawer</h4>
+ ${call('<b>There is no cart drawer today.</b> Add to cart takes the shopper to a separate cart page, and nothing there is built to raise the basket. A cart drawer slides in after every add, so it is the one place every shopper sees. Build it around an <b>order-value milestone bar</b>.','What is missing.')}
+ ${T(['Milestone','Basket value','What the shopper gets','Status','Note'],[
+  ['<b>1</b>','₹599','Free shipping (shipping is free on every order today, so this makes it a reward)','Suggested, test','Saves about ₹50 on orders below it; watch conversion'],
+  ['<b>2</b>','₹750','5% off, already an auto discount on the site','Existing','Move the bar to the real threshold'],
+  ['<b>3</b>','₹999','A free small gift (for example a 15 ml sample)','Suggested, needs approval','Needs real COGS; keep it below about ₹40 of cost'],
+  ['<b>4</b>','₹2,000','Existing auto discount','Existing','Keep for gifting and bulk buyers; not the main target']
+ ],'The bar shows progress live: “You are ₹120 away from free shipping”. Milestone values are suggestions to test against the ₹621 month-1 AOV target and must be set with Caraway’s real shipping cost and COGS.')}
+ ${T(['Cart drawer element','What it does','Effort'],[
+  ['<b>Milestone bar</b> at the top','Shows the next reward and the gap in rupees','Medium'],
+  ['<b>One-tap upsell row</b>: “Add the 472 ml size for ₹X more” for the item in the cart','Upgrades the size in the cart without leaving the drawer','Medium'],
+  ['<b>Pairs well with:</b> two products from the other category, one tap to add','Adds a second oil at full price','Medium'],
+  ['<b>Bundle swap:</b> “Replace these two with the pair for ₹649”, when the cart holds a bundle’s items','Shows the saving in rupees','Medium'],
+  ['<b>Trust line</b> under the checkout button: secure online payment, delivery by pincode','Reduces drop-off at the last step','Low']
+ ])}
+ <h4 class="h4">Checkout (Razorpay)</h4>
+ ${T(['Upsell option','How','Confirm first'],[
+  ['<b>Order bump before payment</b>','A one-tick add-on on the checkout step, just above the pay button: a 50 ml sample or a small second oil at a bundle price','Works on the site’s checkout step; Razorpay’s own payment window is not a place to add items, so the bump sits before it'],
+  ['<b>Prepaid-only message</b>','Tell shoppers that payment is secure and online, and show the milestone you have already reached','Text only'],
+  ['<b>Post-purchase one-click offer</b>','On the thank-you page, offer a pair or refill at a bundle price that can be added to the same order','Needs a plugin that can charge the saved payment; check it supports Razorpay before building'],
+  ['<b>Razorpay offers</b>','A small bank or wallet offer shown in the payment window, if Caraway wants a prepaid incentive','Offers are set in the Razorpay dashboard and cost margin; check the plan']
+ ],'Whether Razorpay’s checkout (standard or Magic Checkout) can show a bump or a second product depends on the account and plugin. We will confirm with Caraway’s developer before building; none of this is promised until then.')}
+ <h3>Bigger pack sizes: use them</h3>
+ ${T(['Product','Smaller size','Larger size','What to change'],[
+  ['Castor oil (Arandi ka Tel)','236 ml, from ₹379','472 ml, up to ₹599 (the site price range; the pairing of size and price is to be confirmed)','Pre-select 472 ml; show price per ml; use it in ads, the cart drawer upgrade and the pair'],
+  ['Extra virgin coconut oil','250 ml, from ₹399','Larger size to confirm','Same: pre-select, per ml, cart upgrade'],
+  ['Black seed oil','From ₹379','Up to ₹1,099 (larger pack, size to confirm)','Show the larger pack in the seed-oil ads and the trio']
+ ],`Illustration only, if castor 236 ml is ₹379 and 472 ml is ₹599: ₹1.61 a ml against ₹1.27 a ml, about 21% cheaper per ml, and the order is ${inr(599-379)} higher. At ${inr(599)} the break-even ROAS is ${x2(beR(599))}. Sizes and prices were not read pack by pack; confirm them with Caraway before use.`)}
+ <h3>All AOV hacks to use</h3>
+ ${T(['#','AOV hack','Where it lives','How it works','Status'],[
+  ['1','<b>Order-value milestones</b>','Cart drawer, product page, home strip','A progress bar to free shipping, 5% off and a free gift','Build in week 3'],
+  ['2','<b>Larger size pre-selected</b>','Product and collection pages','Default to the bigger pack, with price per ml and savings','Week 2'],
+  ['3','<b>Bundles and pair prices</b>','Home, collections, product pages','Existing ₹649 and ₹699 pairs; suggested trios (needs approval)','Existing and suggested'],
+  ['4','<b>Frequently bought together</b>','Product page','One combined price for the oil and its partner','Week 2'],
+  ['5','<b>Pairs well with</b>','Product page, cart drawer','Cross-category suggestion at full price','Week 2'],
+  ['6','<b>Cart drawer upsells</b>','Cart drawer','Size upgrade, bundle swap, pairs well with','Week 3'],
+  ['7','<b>Order bump at checkout</b>','Checkout step, before payment','One-tick add-on at a bundle price','Week 3, confirm with developer'],
+  ['8','<b>Post-purchase one-click offer</b>','Thank-you page','A pair or refill added to the same order','Later, needs plugin check'],
+  ['9','<b>Quantity breaks</b>','Product page','“2 for ₹X” on hero oils, priced so break-even stays below the single','Test'],
+  ['10','<b>Free-shipping threshold</b>','Cart drawer, site banner','Free above ₹599 instead of on every order','Test, watch conversion'],
+  ['11','<b>Free gift at a milestone</b>','Cart drawer','A sample above ₹999','Suggested, needs approval'],
+  ['12','<b>Gift sets</b>','Collections, festive weeks','A ready-to-gift pair or trio at one price','Suggested'],
+  ['13','<b>Remove the Amazon button</b>','Product pages','Keeps paid traffic buying on the site','Week 2'],
+  ['14','<b>Refill and repeat offer</b>','Email and WhatsApp (Retention tab)','Raises lifetime value rather than first-order AOV','Retention plan']
+ ],'None of these is guaranteed to lift AOV by a set amount; each is measured as average order value and share of orders with a bundle or two or more items, against the previous four weeks or an A/B control. No fake urgency or invented stock counts.')}
  <h3>Fixes by goal</h3>
  ${T(['Goal','Levers for Caraway','How to measure'],[
   ['Conversion rate','Real product reviews, fixed FAQ, delivery by pincode, shipping terms, COD test','GA4 purchases ÷ sessions by landing page; before and after each change'],
@@ -907,12 +984,12 @@ function webPanel(){
  <h3>30-day roadmap</h3>
  ${T(['Week','Work','Owner'],[
   ['Week 1','Fix reviews widget, FAQ placeholders, shipping terms, sea buckthorn wording; set up GA4 purchase, add-to-cart and begin-checkout events','Caraway team, Emveto'],
-  ['Week 2','Pack selector with the two existing combos; cart bar for the ₹750 discount; delivery by pincode','Emveto (website management)'],
-  ['Week 3','“How it is made” block with label photos; routine pages for hair and seed oils; marketplace ratings with source and date','Emveto, Caraway for footage'],
-  ['Week 4','A/B tests: pack selector vs none; free-shipping threshold; COD slice design with RTO guardrails','Emveto']
+  ['Week 2','Remove the Amazon button; pack selector with larger sizes pre-selected and the two existing combos; frequently bought together and pairs well with blocks; delivery by pincode','Emveto (website management)'],
+  ['Week 3','Cart drawer with the milestone bar and upsells; order bump before payment; “How it is made” block with label photos; routine pages for hair and seed oils','Emveto, Caraway for footage'],
+  ['Week 4','A/B tests: larger size pre-selected, milestone thresholds, order bump on vs off; COD slice design with RTO guardrails','Emveto']
  ])}
  <h3>A/B test ideas (when traffic allows)</h3>
- ${notes(['Pack selector vs single product add-to-cart on the castor page','Cart bar on vs off','Price per ml shown on the first screen vs not','“Rated 4.5 on Amazon” badge vs none'])}`;
+ ${notes(['Pack selector vs single product add-to-cart on the castor page','Cart bar on vs off','Price per ml shown on the first screen vs not','Larger size pre-selected vs smallest size pre-selected'])}`;
 }
 
 /* ================= TAB 9: RETENTION ================= */
