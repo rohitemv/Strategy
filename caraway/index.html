@@ -632,21 +632,20 @@ function pricePanel(){
   ['Castor + coconut combo','₹649','₹699 (MRP ₹749)','Flipkart above the site']
  ];
  return `<h2>Price parity</h2>
- <p class="lede">Caraway’s site against its marketplaces, then the three competitors against their own marketplaces and stores. Prices read on 13–14 Dec 2026.</p>
- <h3>Caraway: site against marketplaces</h3>
- ${T(['Product','Caraway site','Flipkart','Read-out'],fl,'Flipkart pack sizes were inferred, not seen, so these are not like-for-like until each SKU is matched by millilitres. Amazon prices were not verified because Amazon blocked the check. 1mg lists coconut 236 ml at ₹379–399, black seed 118 ml at ₹527 and coconut 475 ml at ₹699, mostly sold out. Nykaa and Myntra: no Caraway listing found. Quick commerce: no listings found; it needs a pincode to check.')}
- ${call('<b>Coconut and Jamaican black castor are priced below the site on Flipkart, and black seed is ₹1 lower.</b> A shopper who checks Flipkart will see the lower price and the larger review count. Build one SKU sheet with millilitres, site price, Amazon, Flipkart and quick-commerce price, and review it every week.','What this means.')}
- <h3>The competitors protect parity better</h3>
- ${T(['Brand','Product','Own site','Marketplace','Parity'],[
-  ['Hibiscus Monkey','Body wash, hair oil, nail treatment','₹782 · ₹645 · ₹492','Nykaa the same','Matches'],
-  ['Hibiscus Monkey','Ingrown hair; Velvet Spray 250 ml','Site price','Nykaa about 5% lower','Slight gap'],
-  ['Rasayanam','Ashwagandha 60 capsules','₹799 on the product page (feed shows ₹999)','Flipkart, Myntra and HealthKart ₹799; PharmEasy ₹699.3; BigBasket MRP ₹999','Matches on the main marketplaces'],
-  ['Rasayanam','30-capsule item; B12','₹599 and ₹399 in the product feed','Flipkart ₹399 and ₹199','Feed prices not confirmed on live pages'],
-  ['Blue Nectar','Nalpamaradi tailam','₹595','Myntra ₹595','Matches'],
-  ['Blue Nectar','Anti-ageing cream','₹1,045','Nykaa ₹1,051; Flipkart ₹1,062','Within about 2%'],
-  ['Blue Nectar','Kumkumadi serum 10 ml','₹1,065','Nykaa ₹1,081; BigBasket ₹995','Mixed'],
-  ['Blue Nectar','Kumkumadi body oil','₹480','Flipkart ₹489','Within 2%']
- ],'Rasayanam’s feed prices come from its product feed and were not confirmed on the live pages.')}
+ <p class="lede">Caraway and the three competitors, each brand’s own site against Flipkart and Amazon, with other marketplaces alongside. Prices read on 13–14 Dec 2026. Amazon is not yet verified.</p>
+ <h3>All brands: own site, Flipkart and Amazon</h3>
+ ${T(['Brand','Product','Own site','Flipkart','Amazon','Other marketplaces','Read-out'],[
+  ...fl.map(r=>['<b>Caraway</b>',r[0],r[1],r[2],'Not verified','Nykaa, Myntra: no listing found',r[3]]),
+  ['Hibiscus Monkey','Body wash, hair oil, nail treatment','₹782 · ₹645 · ₹492','Not recorded','Not verified','Nykaa the same','Matches'],
+  ['Hibiscus Monkey','Ingrown hair; Velvet Spray 250 ml','Site price','Not recorded','Not verified','Nykaa about 5% lower','Slight gap'],
+  ['Rasayanam','Ashwagandha 60 capsules','₹799 on the product page (feed shows ₹999)','₹799','Not verified','Myntra and HealthKart ₹799; PharmEasy ₹699.3; BigBasket MRP ₹999','Matches on the main marketplaces'],
+  ['Rasayanam','30-capsule item; B12','₹599 and ₹399 in the product feed','₹399 and ₹199','Not verified','Not recorded','Feed prices not confirmed on live pages'],
+  ['Blue Nectar','Nalpamaradi tailam','₹595','Not recorded','Not verified','Myntra ₹595','Matches'],
+  ['Blue Nectar','Anti-ageing cream','₹1,045','₹1,062','Not verified','Nykaa ₹1,051','Within about 2%'],
+  ['Blue Nectar','Kumkumadi serum 10 ml','₹1,065','Not recorded','Not verified','Nykaa ₹1,081; BigBasket ₹995','Mixed'],
+  ['Blue Nectar','Kumkumadi body oil','₹480','₹489','Not verified','Not recorded','Within 2%']
+ ],'Amazon is “Not verified” for every brand: Amazon.in blocks automated checks, so no Amazon price is shown rather than a guessed one. “Not recorded” means that marketplace was not read for that product. Flipkart pack sizes for Caraway were inferred, not seen, so those rows are not like-for-like until each SKU is matched by millilitres. Rasayanam’s feed prices were not confirmed on the live pages. 1mg lists Caraway coconut 236 ml at ₹379–399, black seed 118 ml at ₹527 and coconut 475 ml at ₹699, mostly sold out. Quick commerce: no Caraway listing found; it needs a pincode to check.')}
+ ${call('<b>Coconut and Jamaican black castor are priced below the site on Flipkart, and black seed is ₹1 lower.</b> Among the competitors, the site and the marketplaces sit within about 2% for most products, so Caraway protects parity less well. Amazon is the missing column: add real Amazon prices, matched by millilitres, before this goes to the client. Then keep one SKU sheet with millilitres, site, Flipkart, Amazon and quick-commerce price, and review it every week.','What this means.')}
  <h3>Price per millilitre</h3>
  ${T(['Product','Pack','Price','Per ml'],[
   ['Caraway castor and coconut oils','Range of sizes','₹349–599','About ₹1.5–1.6'],
