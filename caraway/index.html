@@ -749,6 +749,21 @@ function focusPanel(){
  ])}
  <h3>The four focus groups</h3>
  <div class="grid2">${FG.map(card2).join('')}</div>
+ <h3>By product category</h3>
+ <p class="lede">The same buyers shop by shelf, so each of Caraway’s four main categories gets its own buyer, trigger and opening line. Categories follow the site menu (Hair Oils, Face/Skin, Massage, Cooking); Herbal Drops and Raw Shea Body Butter are left out of this round.</p>
+ ${T(['Category','Products on the site menu','Who buys','What triggers the buy','Objection to answer','Opening line to test','Offer','Priority'],[
+  ['<b>Hair oil</b>','Castor (Arandi ka Tel), Jamaican black castor, extra virgin coconut, jojoba, coconut + sesame, castor + black seed, coconut + castor','Women 22–40 in metros and tier-1/2 cities; a smaller group of men 20–35 (beard, brows) <span class="pill">inferred</span>','Starting an oiling routine; a creator shows a castor routine','“Is it really castor?” and “Amazon has more reviews”','“Castor oil should say castor oil. Read the label.”','Castor + coconut ₹649 (existing); castor + black seed (existing)','<b>1: test first</b>. Month 1 paid: hair routine TOF'],
+  ['<b>Face and skin</b>','Jojoba from ₹299, sea buckthorn ₹549, tamanu, bakuchiol 3% facial oil (new launch), babchi, apricot kernel, moringa seed','Women 22–38 who read ingredient lists and use a short routine <span class="pill">inferred</span>','A new launch, a creator’s routine, an ingredient they have heard of','“Which oil is for my routine?” and claim doubt on newer ingredients','“Jojoba oil costs ₹299. Here is who it is for.”','Suggested Skin Duo ₹649 (needs approval)','<b>4: later</b>. Organic and retargeting first; paid test from week 3'],
+  ['<b>Massage oil</b>','Extra virgin coconut, sesame, almond (Badam Rogan), apricot kernel, coconut','Families 28–50 who keep a weekly oil-massage habit; gift buyers <span class="pill">inferred</span>','Winter (now to February), a family routine, a festive or wedding-season gift','“Is it pure?” and “Which oil is for what?”','“Sesame, almond or coconut: which oil for your weekly massage?”','Suggested massage trio (price to be set, needs approval)','<b>3: seasonal</b>. Small test now, retarget site visitors; no paid TOF in month 1'],
+  ['<b>Cooking oil</b>','Sesame, coconut, coconut + sesame, black seed, flaxseed, walnut, hempseed','Health-aware home cooks 28–45 in metros who want to replace a refined oil; the seed-oil households (focus group 2) <span class="pill">inferred</span>','A kitchen reset, a creator’s “what is in your oil” video, a gift of a small starter set','Price per litre against supermarket oil, small packs, and “which oil for which dish?”','“Which oil for which dish? A 30-second guide.”','Suggested Seed-Oil Trio ₹949 (needs approval)','<b>2</b>. Month 1 paid: black seed and seed oils TOF']
+ ],'Categories are taken from the site menu as read on 16 Dec 2026. Sesame and coconut appear in both Massage and Cooking, so each pack must say clearly what it is for before any ad calls it food-grade or a massage oil. Many seed oils such as flaxseed and walnut are normally used unheated; Caraway should confirm usage guidance per product before any ad says “for cooking”.')}
+ <h3>Ad angles by category</h3>
+ ${T(['Category','TOF: attention','MOF: trust','BOF: action','Metric'],[
+  ['<b>Hair oil</b>','Label reel; 3-step oiling routine; about ₹1.50 a ml','Castor vs Jamaican black castor carousel; reviews from buyers (with permission)','Castor + coconut ₹649 card','Add-to-cart rate; CAC against ₹276 break-even'],
+  ['<b>Face and skin</b>','Jojoba ₹299 explainer; “what is bakuchiol” (claims checked first)','Four face oils explained; routine in 3 steps','Suggested Skin Duo, if approved','Hook rate and cost per landing view; low spend until claims are cleared'],
+  ['<b>Massage oil</b>','Weekly oil-massage ritual reel; “winter oil guide”','Sesame, almond, coconut compared on feel, scent and use','Gift-ready bundle card (suggested)','Click-through rate to the category page; retargeted add-to-cart rate'],
+  ['<b>Cooking oil</b>','“Which oil for which dish”; what cold-pressed means (C06)','Seed-oil shelf carousel; label check for black seed (C07)','Seed-Oil Trio ₹949 (suggested)','Add-to-cart rate; share of orders with two or more oils']
+ ],'All lines describe the oil and the routine. None states or implies a health, skin or hair condition of the viewer. Offers marked “suggested” are not live and need Caraway’s approval and real COGS.')}
  ${call('<b>Provenance.</b> Prices, products, offers and ratings are from caraway.in, Flipkart and Amazon as read on 13–14 Dec 2026. Age, income, pains and objections are our estimates; check them against Ads Manager, GA4, marketplace reviews and customer calls in the first 30 days. We did not read the review text itself, so no customer wording is quoted.','Sources.')}`;
 }
 
@@ -767,6 +782,11 @@ const CON=[
  {id:'C11',n:'Four face oils, explained',pg:'4 Skin oils',st:'MOF',fm:'Carousel',hk:'Tamanu, sea buckthorn, bakuchiol: what each is.',pil:'Myth and fact',of:'None',cta:'Shop now',ef:'Medium (claims check)',first:0},
  {id:'C12',n:'Real buyer reviews',pg:'3 Comparers',st:'MOF',fm:'UGC / review carousel',hk:'Rated 4.5 by Amazon buyers. Here is what they say.',pil:'Proof',of:'None',cta:'Shop now',ef:'Medium (permissions)',first:1},
  {id:'C13',n:'The bundle not on Amazon',pg:'3 Comparers',st:'BOF',fm:'Static',hk:'Site-only oil bundles.',pil:'Bundles',of:'Site-only bundle',cta:'Shop now',ef:'Low',first:0},
+ {id:'C15',n:'The weekly oil-massage ritual',pg:'5 Massage',st:'TOF',fm:'Reel (ritual)',hk:'Sesame, almond or coconut: which oil for your weekly massage?',pil:'Ritual',of:'None',cta:'Learn more',ef:'Low',first:0},
+ {id:'C16',n:'Winter oil guide',pg:'5 Massage',st:'MOF',fm:'Carousel',hk:'Three massage oils, three textures. Pick yours before winter ends.',pil:'Myth and fact',of:'None',cta:'Shop now',ef:'Low',first:0},
+ {id:'C17',n:'Which oil for which dish',pg:'6 Cooking',st:'TOF',fm:'Reel or carousel',hk:'Which oil for which dish? A 30-second guide.',pil:'Label reading',of:'None',cta:'Learn more',ef:'Medium (usage guidance to confirm)',first:0},
+ {id:'C18',n:'The kitchen shelf',pg:'6 Cooking',st:'MOF',fm:'Carousel',hk:'Black seed, flax, walnut, hemp: what each is and how it is used.',pil:'Range',of:'None',cta:'Shop now',ef:'Medium (usage guidance to confirm)',first:0},
+ {id:'C19',n:'Kitchen starter trio',pg:'6 Cooking',st:'BOF',fm:'Static offer card',hk:'Three seed oils for your kitchen shelf, one price.',pil:'Bundles',of:'Suggested Seed-Oil Trio ₹949',cta:'Shop now: trio page',ef:'Low',first:0},
  {id:'C14',n:'Why Caraway started',pg:'1 and 2',st:'TOF',fm:'Reel (founder)',hk:'Why we started pressing oil this way.',pil:'Founder story',of:'None',cta:'Learn more',ef:'High (needs founder)',first:0}
 ];
 function pillarsPanel(){
@@ -797,6 +817,13 @@ function pillarsPanel(){
   ['3 Marketplace comparers','Not targeted at TOF','C12 real reviews','C13 site-only bundle'],
   ['4 Skin-oil minimalists','C10 jojoba','C11 four face oils','Suggested Skin Duo, if approved']
  ])}
+ <h3>By product category</h3>
+ ${T(['Category','Lead pillars','Concepts','Formats','Timing','Compliance flag'],[
+  ['<b>Hair oil</b>','Process, Ritual, Value and bundles','C01, C02, C03, C04, C05','Creator reel, how-to reel, carousel, offer card','Start in week 1; this is the first paid test','Do not say or imply hair loss or growth for the viewer; keep “cold-pressed” lines until confirmed'],
+  ['<b>Face and skin</b>','Label reading and myths','C10, C11','Reel, carousel','Week 3, low spend','Claims check for sea buckthorn, tamanu and bakuchiol before any ad; no skin-condition wording'],
+  ['<b>Massage oil</b>','Ritual, Myth and fact','C15, C16','Ritual reel, carousel','Winter window: organic and retargeting now; paid test only if site visitors give enough signal','No therapeutic or baby-care claims; one oil must not be sold as both food and massage oil without the label saying so'],
+  ['<b>Cooking oil</b>','Process, Label reading, Range, Bundles','C06, C07, C08, C09, C17, C18, C19','Process reel, label carousel, shelf carousel, offer card','Week 1 for the black seed concepts; kitchen concepts from week 3','The site tags castor oil as “edible” with health words: do not echo those words in ads. Confirm usage guidance per oil before saying “for cooking”']
+ ],'Concepts C15 to C19 are new and sit in “Later” until the week-1 to week-2 results are in. The first four weeks stay on hair and seed oils, as the ₹1,00,000 plan funds.')}
  <h3>Concept library</h3>
  ${T(['ID','Concept','Group','Stage','Format','Hook (first line)','Pillar','Offer','CTA','Effort','First?'],CON.map(c=>[c.id,'<b>'+c.n+'</b>',c.pg,c.st,c.fm,c.hk,c.pil,c.of,c.cta,c.ef,c.first?'Yes':'Later']),'Two concepts count as one if a viewer would call them the same ad. Offers are real unless marked “suggested”.')}
  <h3>Variations for the first concepts</h3>
