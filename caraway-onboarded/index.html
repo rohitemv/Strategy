@@ -997,7 +997,7 @@ function retentionPanel(){
  const cum4=PRJ.orders.slice(0,4).reduce((a,b)=>a+b,0),opt=Math.round(cum4*0.6),mk=opt*3*0.8631,ut=opt*4*0.115;
  const msg=(a)=>a;
  return `<h2>Retention marketing</h2>
- <p class="lede">The repeat-purchase target is 15–20% by months 5 and 6. This tab shows who to message, what to say, which flows run on their own, and how to know it worked.</p>
+ <p class="lede">The target in Growth vision is 15–20% repeat purchase by months 5 and 6. This tab shows who to message, what to say, which flows run on their own, and how to know it worked.</p>
  <h3>Launch first</h3>
  ${notes([
   '<b>1. Order confirmation + usage guide</b> (WhatsApp utility message and email): the cheapest way to make the first bottle get used.',
@@ -1278,7 +1278,7 @@ const GROUPS=[
  {id:'content-pillars',label:'4. Content pillars',fn:pillarsPanel},
  {id:'website',label:'5. Website and AOV',fn:webPanel},
  {id:'retention',label:'6. Retention marketing',fn:retentionPanel},
- {id:'commercials',label:'7. Commercials',fn:commercialsPanel}
+ {id:'growth-vision',label:'7. Growth vision',subs:[['plan-30','Next 30 days plan',plan30Panel],['projections','6 months projection',projPanel]]}
 ];
 
 (function(){
