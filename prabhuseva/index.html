@@ -516,7 +516,7 @@ const lakh=n=>'₹'+(n/100000).toFixed(2)+' L';
 /* ================= TAB 2: COMPETITION ================= */
 function compPanel(){
  const rows=[
-  ['Advertiser identity','Sri Mandir (srimandir.com; app “Sri Mandir: Puja & Chadhava”), plus creator-partnership ads and a Global Store page','Instaastro, page name “Instaastro - Online Puja Seva” (puja.instaastro.com)','kashi_puja_online (KashiPujaOnline.com)','Tantra Kuti Official / Pandit Sunil Sharma (page “Maa Baglamukhi Puja”)','Vedic Experts (gokarnapuja.com)'],
+  ['Advertiser identity','Sri Mandir (app “Sri Mandir: Puja & Chadhava”), plus creator-partnership ads and a Global Store page','Instaastro, page name “Instaastro - Online Puja Seva” (puja.instaastro.com)','kashi_puja_online (KashiPujaOnline.com)','Tantra Kuti Official / Pandit Sunil Sharma (page “Maa Baglamukhi Puja”)','Vedic Experts'],
   ['Meta ads seen · US','~870 results for the keyword “sri mandir” (includes partner pages). <b>29 sampled</b>, all active','<b>8 active</b>, all started 8 Dec 2026','1 ad, <b>inactive</b> (27 Sep–10 Oct 2026)','1 ad, <b>inactive</b> (5–9 Oct 2026)','1 ad, <b>active</b>, started 3 Dec 2023'],
   ['Meta ads seen · UK','Not collected','Not seen in the “online puja NRI” search','Not seen in the “online puja NRI” search','1 ad, inactive (same Navratri ad)','Not seen'],
   ['Meta ads seen · Australia','Not collected','<b>10 active</b>, all started 8 Dec 2026','1 ad, inactive','1 ad, inactive','Not seen'],
@@ -530,6 +530,7 @@ function compPanel(){
   ['Persona they speak to (inferred)','Devotees who want proof of seva and low-ticket giving; also astrology-curious buyers','Hindi speakers with a life problem and a remedy mindset','NRI adult children arranging ancestor rituals','NRI devotees with legal or enemy worries','People with a marriage delay'],
   ['Landing pages (seen)','srimandir.com · global.srimandir.store','puja.instaastro.com','WhatsApp (api.whatsapp.com)','WhatsApp (api.whatsapp.com)','gokarnapuja.com marriage-remedy page'],
   ['Google Ads Transparency','<b>Not collected</b>','<b>Not collected</b>','<b>Not collected</b>','<b>Not collected</b>','<b>Not collected</b>'],
+  ['Website link','<a href="https://www.srimandir.com" target="_blank" rel="noopener">www.srimandir.com</a><br><a href="https://global.srimandir.store" target="_blank" rel="noopener">global.srimandir.store</a>','<a href="https://puja.instaastro.com" target="_blank" rel="noopener">puja.instaastro.com</a>','<a href="https://kashipujaonline.com" target="_blank" rel="noopener">kashipujaonline.com</a>','No website seen; the ads go to WhatsApp','<a href="https://gokarnapuja.com" target="_blank" rel="noopener">gokarnapuja.com</a>'],
   ['Website','Not inspected in this run (page could not be fetched). App-store listing: puja and chadhava “in your name and gotra”, 100+ temples, video recording of the ritual','Not inspected','Not inspected','No website; WhatsApp-first','Not inspected']
  ];
  const cols=['','Sri Mandir','Instaastro Puja','KashiPujaOnline','Tantra Kuti (Baglamukhi)','Gokarna Puja (Vedic Experts)'];
@@ -541,9 +542,9 @@ function compPanel(){
  ${W(cols,rows,[1,2,3,4,5])}
  <h3>Watch list: checked, but not in the five</h3>
  ${T(['Brand','What we found'],[
-  ['<b>Panditji On Way</b> (panditjionway.com)','Site fetched. Puja dakshina ₹2,100 (Ganesh) to ₹5,100 (Maha Mrityunjaya), astrology reports at “50% off” from ₹299, a USD currency toggle, 5.0 rating on 3 reviews. <b>No active Meta ads found in the US</b> in the keyword search.'],
+  ['<b>Panditji On Way</b> (<a href="https://panditjionway.com" target="_blank" rel="noopener">panditjionway.com</a>)','Site fetched. Puja dakshina ₹2,100 (Ganesh) to ₹5,100 (Maha Mrityunjaya), astrology reports at “50% off” from ₹299, a USD currency toggle, 5.0 rating on 3 reviews. <b>No active Meta ads found in the US</b> in the keyword search.'],
   ['<b>Devaseva</b>','Keyword search for “devaseva” returned <b>no active US ads</b>. Not seen elsewhere in this run.'],
-  ['<b>Eshwar Bhakti</b> (pujayagna.com)','Site fetched. Testimonials from Canada and the USA, no prices shown, no live-stream mention on the page. Ad library not searched.'],
+  ['<b>Eshwar Bhakti</b> (<a href="https://pujayagna.com" target="_blank" rel="noopener">pujayagna.com</a>)','Site fetched. Testimonials from Canada and the USA, no prices shown, no live-stream mention on the page. Ad library not searched.'],
   ['<b>Divine Rudraksha</b>','One active ad since Mar 2020 offering “online puja services anywhere in the world”, seen in the US and Australia.'],
   ['<b>Vama, MyPujaLIVE</b>','App-store listings only (puja in your name and gotra; live darshan). Ads not collected.']
  ])}
@@ -924,15 +925,16 @@ function commercialsPanel(){
 
 const GROUPS=[
  {id:'about',label:'1. About Emveto',fn:aboutPanel},
- {id:'competition',label:'2. Competition analysis',fn:compPanel},
- {id:'focus-groups',label:'3. Focus groups and ad angles',fn:focusPanel},
- {id:'content-pillars',label:'4. Content pillars',fn:pillarsPanel},
- {id:'website',label:'5. Website CRO and AOV',fn:webPanel},
- {id:'retention',label:'6. Retention marketing',fn:retentionPanel},
- {id:'plan-30',label:'7. Next 30 days',fn:plan30Panel},
- {id:'projections',label:'8. Next 6 months',fn:projPanel},
- {id:'pre-requisites',label:'9. Pre-requisites',fn:prereqPanel},
- {id:'commercials',label:'10. Commercials',fn:commercialsPanel}
+ {id:'why-emveto',label:'2. Emveto vs another agency',fn:vsPanel},
+ {id:'competition',label:'3. Competition analysis',fn:compPanel},
+ {id:'focus-groups',label:'4. Focus groups and ad angles',fn:focusPanel},
+ {id:'content-pillars',label:'5. Content pillars',fn:pillarsPanel},
+ {id:'website',label:'6. Website CRO and AOV',fn:webPanel},
+ {id:'retention',label:'7. Retention marketing',fn:retentionPanel},
+ {id:'plan-30',label:'8. Next 30 days',fn:plan30Panel},
+ {id:'projections',label:'9. Next 6 months',fn:projPanel},
+ {id:'pre-requisites',label:'10. Pre-requisites',fn:prereqPanel},
+ {id:'commercials',label:'11. Commercials',fn:commercialsPanel}
 ];
 
 (function(){
