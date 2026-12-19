@@ -490,17 +490,17 @@ const card=(t,pill,h)=>`<div class="card"><div class="tier" style="margin-top:0"
 const flow=a=>`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px">${a.map((x,i)=>`<span style="background:${i===a.length-1?'#5E17EB':'#F3EDFF'};color:${i===a.length-1?'#fff':'#14082E'};border:1px solid #CDB8F7;border-radius:12px;padding:9px 13px;font-weight:700;font-size:13px">${x}</span>${i<a.length-1?'<span style="color:#5E17EB;font-weight:800">→</span>':''}`).join('')}</div>`;
 /* ================= PRABHU SEVA DATA + CALCS ================= */
 const CAMP=[
- {p:'Meta',a:'India · age 25–60 · Hindi and English · Advantage+ audience',f:'TOF',n:'IN | Festive prospecting',pu:'Personalised festival and seva creatives for Gita Jayanti, Annapurna Jayanti, Pausha Amavasya',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:35000,aov:1900,cac:400},
- {p:'Meta',a:'India · site visitors 30d, IG and video engagers 30d · buyers excluded',f:'BOF',n:'IN | Festive conversion burst',pu:'Dated “last day to book” seva ads (Saphala Ekadashi, Pausha Amavasya, Sankranti daan)',au:'Engaged',m:'Reels, statics',k:'Purchase',b:14000,aov:1900,cac:330},
- {p:'Meta',a:'US, Canada, UK, Australia · age 28–60 · English captions, Hindi audio · Advantage+ audience',f:'TOF',n:'INTL | Prospecting test',pu:'Persona-led creatives for diaspora: ancestors, family festivals, seva for parents',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:30000,aov:2600,cac:800},
- {p:'Meta',a:'All markets · visitors, engagers, past buyers (separate list for buyers)',f:'MOF',n:'ALL | Advantage+ sales (ASC) nurture',pu:'Benefits, about the Acharya and the Trust, differentiation, FAQs; past buyers get the next seva',au:'Engaged + past buyers',m:'Reels, carousel, statics',k:'Purchase',b:21000,aov:2100,cac:350}
+ {p:'Meta',a:'India · age 25–60 · Hindi and English · Advantage+ audience',f:'TOF',n:'IN | Festive prospecting',pu:'Personalised festival and seva creatives for Gita Jayanti, Annapurna Jayanti, Pausha Amavasya',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:42000,aov:1900,cac:400},
+ {p:'Meta',a:'India · site visitors 30d, IG and video engagers 30d · buyers excluded',f:'BOF',n:'IN | Festive conversion burst',pu:'Dated “last day to book” seva ads (Saphala Ekadashi, Pausha Amavasya, Sankranti daan)',au:'Engaged',m:'Reels, statics',k:'Purchase',b:16000,aov:1900,cac:330},
+ {p:'Meta',a:'US, Canada, UK, Australia · age 28–60 · English captions, Hindi audio · Advantage+ audience',f:'TOF',n:'INTL | Prospecting test',pu:'Persona-led creatives for diaspora: ancestors, family festivals, seva for parents',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:15000,aov:2600,cac:800},
+ {p:'Meta',a:'All markets · visitors, engagers, past buyers (separate list for buyers)',f:'MOF',n:'ALL | Advantage+ sales (ASC) nurture',pu:'Benefits, about the Acharya and the Trust, differentiation, FAQs; past buyers get the next seva',au:'Engaged + past buyers',m:'Reels, carousel, statics',k:'Purchase',b:27000,aov:2100,cac:350}
 ];
 const PT=(()=>{const mo=CAMP.reduce((s,c)=>s+c.b,0);let orders=0,rev=0;CAMP.forEach(c=>{c.o=c.b/c.cac;c.r=c.o*c.aov;orders+=c.o;rev+=c.r;});
  return{mo,orders,rev,roas:rev/mo,aov:rev/orders,cac:mo/orders,need:5*mo,cap:(rev/orders)/5};})();
 const scen=m=>CAMP.reduce((s,c)=>s+c.b/(c.cac*m)*c.aov,0)/PT.mo;
 const SC={cons:scen(1.25),exp:PT.roas,str:scen(0.85)};
 const SHx=(()=>{const oth=CAMP.filter((c,i)=>i!==2),ob=oth.reduce((t,c)=>t+c.b,0),orev=oth.reduce((t,c)=>t+c.r,0),ro=orev/ob,ri=CAMP[2].aov/CAMP[2].cac;
- const f=sh=>sh*ri+(1-sh)*ro;return{s5:(ro-5)/(ro-ri),rows:[.15,.2,.25,.3,.4].map(sh=>{const r=f(sh);return[(sh*100).toFixed(0)+'%',inr(sh*PT.mo),'<b>'+x2(r)+'</b>',inr(r*PT.mo),r>=5?'Yes':'No'];})};})();
+ const f=sh=>sh*ri+(1-sh)*ro;return{s5:(ro-5)/(ro-ri),r30:f(.3),rows:[.15,.2,.25,.3,.4].map(sh=>{const r=f(sh);return[(sh*100).toFixed(0)+'%',inr(sh*PT.mo),'<b>'+x2(r)+'</b>',inr(r*PT.mo),r>=5?'Yes':'No'];})};})();
 const PRJ=(()=>{const n=6,r=[0,.025,.05,.075,.10,.125],o={m:[],spend:[],cac:[],aov:[],orders:[],rev:[],roas:[],rep:[],rr:r,tot:[],oroas:[],cum:[]};let cum=0;
  for(let i=0;i<n;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.95,i),a=PT.aov*Math.pow(1.05,i),od=s/c,rv=od*a,rp=rv*r[i];cum+=s;
   o.spend.push(s);o.cac.push(c);o.aov.push(a);o.orders.push(od);o.rev.push(rv);o.roas.push(rv/s);o.rep.push(rp);o.tot.push(rv+rp);o.oroas.push((rv+rp)/s);o.cum.push(cum);}
@@ -508,7 +508,7 @@ const PRJ=(()=>{const n=6,r=[0,.025,.05,.075,.10,.125],o={m:[],spend:[],cac:[],a
 const PRJ_C=(()=>{const r=[0,.01,.02,.03,.04,.05];const o={roas:[],oroas:[],spend:[],rev:[]};
  for(let i=0;i<6;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.975,i)*Math.pow(1+.02*i,1),a=PT.aov*Math.pow(1.025,i),rv=s/c*a;o.spend.push(s);o.rev.push(rv);o.roas.push(rv/s);o.oroas.push(rv*(1+r[i])/s);}
  return o;})();
-const MONTHS=['M1 · 13 Dec–11 Jan','M2 · Jan–Feb','M3 · Feb–Mar','M4 · Mar–Apr','M5 · Apr–May','M6 · May–Jun'];
+const MONTHS=['M1 · Jan 2027','M2 · Feb 2027','M3 · Mar 2027','M4 · Apr 2027','M5 · May 2027','M6 · Jun 2027'];
 const MS=['M1','M2','M3','M4','M5','M6'];
 const lakh=n=>'₹'+(n/100000).toFixed(2)+' L';
 
@@ -765,7 +765,7 @@ function plan30Panel(){
   ['Plan blended CAC',inr(PT.mo)+' ÷ '+PT.orders.toFixed(0)+' orders',inr(PT.cac)],
   ['Plan ROAS',inr(PT.rev)+' ÷ '+inr(PT.mo),x2(PT.roas)]
  ])}
- ${call(`<b>${PT.roas>=5?'Meets 5x.':'Below 5x.'}</b> International now takes <b>${inr(CAMP[2].b)} (${(CAMP[2].b/PT.mo*100).toFixed(0)}%)</b> of the budget, about ${inr(CAMP[2].b/30)} a day across the US, Canada, UK and Australia. On unchanged CAC and AOV the plan reaches <b>${x2(PT.roas)}</b>, ${PT.roas>=5?'which clears':'which is short of'} the 5x target, because the international test is planned at a ${inr(CAMP[2].cac)} CAC and a ${x2(CAMP[2].aov/CAMP[2].cac)} return while India and the nurture campaign are planned above 4.7x. We have not tuned any number to hide that. Holding 5x needs international at or under <b>${(SHx.s5*100).toFixed(0)}%</b> of the budget, or an international CAC that comes in lower than planned. If every CAC is 25% worse, ROAS falls to <b>${x2(SC.cons)}</b>; if 15% better, it reaches <b>${x2(SC.str)}</b>. The CAC and AOV inputs are assumptions from the client’s earlier results and the price points; replace them with Ads Manager data from the last 90 days when the team shares it.`,'Read this first.','warn')}
+ ${call(`<b>${PT.roas>=5?'Meets 5x.':'Below 5x.'}</b> The plan reaches <b>${x2(PT.roas)}</b> against the 5x target. International takes <b>${inr(CAMP[2].b)} (${(CAMP[2].b/PT.mo*100).toFixed(0)}%)</b> in month 1, about ${inr(CAMP[2].b/30)} a day across the US, Canada, UK and Australia. That is the most international budget that still holds 5x: the test is planned at a ${inr(CAMP[2].cac)} CAC and a ${x2(CAMP[2].aov/CAMP[2].cac)} return, below India and the nurture campaign (both above 4.7x), so each extra rupee there lowers the blended return. At ${inr(30000)} (30%) the plan would fall to ${x2(SHx.r30)} (table below). <b>No CAC or AOV was changed.</b> International can take a bigger share from month 2 as its CAC improves, as long as blended ROAS stays at 5x or better. If every CAC is 25% worse than planned, ROAS falls to <b>${x2(SC.cons)}</b>; if 15% better, it reaches <b>${x2(SC.str)}</b>. The nurture campaign (${inr(CAMP[3].b)}, about ${inr(CAMP[3].b/30)} a day) needs a large enough pool of visitors, engagers and past buyers or frequency will climb. The CAC and AOV inputs are assumptions from the client’s earlier results and the price points; replace them with Ads Manager data from the last 90 days when the team shares it.`,'Read this first.','warn')}
  <h3>International share against ROAS</h3>
  ${T(['International share','International budget','Plan ROAS','Revenue','Meets 5x?'],SHx.rows,'The other three campaigns are scaled in proportion to fill the rest of the budget. Same CAC and AOV as the campaign table.')}
  ${T(['Scenario','CAC change','Plan ROAS','Revenue'],[
@@ -827,11 +827,11 @@ function projPanel(){
  ];
  const tot=P.rev.reduce((a,b)=>a+b,0), tr=P.tot.reduce((a,b)=>a+b,0), ts=P.cum[5];
  return `<h2>Next 6 months plan</h2>
- <p class="lede">What the next six months could look like if spend grows 20% a month and CAC falls 5%, AOV rises 5% and repeat purchase improves 2.5 points a month from zero.</p>
+ <p class="lede">From 1 January 2027 to 30 June 2027: what the six months could look like if spend grows 20% a month and CAC falls 5%, AOV rises 5% and repeat purchase improves 2.5 points a month from zero.</p>
  ${kpis([['Spend, month 6',inr(P.spend[5])],['Ad ROAS, month 6',x2(P.roas[5])],['Repeat rate, month 6',pct(P.rr[5]*100)],['Six-month spend',lakh(ts)]])}
  <h3>Assumptions, as instructed</h3>
  ${T(['Input','Value','Basis'],[
-  ['Month 1','The 30-day plan: '+inr(PT.mo)+', CAC '+inr(PT.cac)+', AOV '+inr(PT.aov),'From the plan'],
+  ['Month 1 (January 2027)','The 30-day plan’s run rate: '+inr(PT.mo)+', CAC '+inr(PT.cac)+', AOV '+inr(PT.aov),'From the plan. The 30-day plan runs 13 Dec–11 Jan; the projection counts calendar months from 1 Jan'],
   ['Spend','+20% every month','Instruction. Month 6: '+inr(P.spend[5])],
   ['CAC','−5% every month','Instruction'],
   ['AOV','+5% every month','Instruction. We read this as a monthly rise; if it was meant as 5% in total, ROAS is lower'],
