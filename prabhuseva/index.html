@@ -501,12 +501,14 @@ const scen=m=>CAMP.reduce((s,c)=>s+c.b/(c.cac*m)*c.aov,0)/PT.mo;
 const SC={cons:scen(1.25),exp:PT.roas,str:scen(0.85)};
 const SHx=(()=>{const oth=CAMP.filter((c,i)=>i!==2),ob=oth.reduce((t,c)=>t+c.b,0),orev=oth.reduce((t,c)=>t+c.r,0),ro=orev/ob,ri=CAMP[2].aov/CAMP[2].cac;
  const f=sh=>sh*ri+(1-sh)*ro;return{s5:(ro-5)/(ro-ri),r30:f(.3),rows:[.15,.2,.25,.3,.4].map(sh=>{const r=f(sh);return[(sh*100).toFixed(0)+'%',inr(sh*PT.mo),'<b>'+x2(r)+'</b>',inr(r*PT.mo),r>=5?'Yes':'No'];})};})();
+const SAT=.04;
+const PRJ_I=(()=>{const o=[];for(let i=0;i<6;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.95,i),a=PT.aov*Math.pow(1.05,i);o.push(a/c);}return o;})();
 const PRJ=(()=>{const n=6,r=[0,.025,.05,.075,.10,.125],o={m:[],spend:[],cac:[],aov:[],orders:[],rev:[],roas:[],rep:[],rr:r,tot:[],oroas:[],cum:[]};let cum=0;
- for(let i=0;i<n;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.95,i),a=PT.aov*Math.pow(1.05,i),od=s/c,rv=od*a,rp=rv*r[i];cum+=s;
+ for(let i=0;i<n;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.95*(1+SAT),i),a=PT.aov*Math.pow(1.05,i/5),od=s/c,rv=od*a,rp=rv*r[i];cum+=s;
   o.spend.push(s);o.cac.push(c);o.aov.push(a);o.orders.push(od);o.rev.push(rv);o.roas.push(rv/s);o.rep.push(rp);o.tot.push(rv+rp);o.oroas.push((rv+rp)/s);o.cum.push(cum);}
  return o;})();
 const PRJ_C=(()=>{const r=[0,.01,.02,.03,.04,.05];const o={roas:[],oroas:[],spend:[],rev:[]};
- for(let i=0;i<6;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.975,i)*Math.pow(1+.02*i,1),a=PT.aov*Math.pow(1.025,i),rv=s/c*a;o.spend.push(s);o.rev.push(rv);o.roas.push(rv/s);o.oroas.push(rv*(1+r[i])/s);}
+ for(let i=0;i<6;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.95*1.06,i),a=PT.aov*Math.pow(1.025,i/5),rv=s/c*a;o.spend.push(s);o.rev.push(rv);o.roas.push(rv/s);o.oroas.push(rv*(1+r[i])/s);}
  return o;})();
 const MONTHS=['M1 · Jan 2027','M2 · Feb 2027','M3 · Mar 2027','M4 · Apr 2027','M5 · May 2027','M6 · Jun 2027'];
 const MS=['M1','M2','M3','M4','M5','M6'];
@@ -827,32 +829,33 @@ function projPanel(){
  ];
  const tot=P.rev.reduce((a,b)=>a+b,0), tr=P.tot.reduce((a,b)=>a+b,0), ts=P.cum[5];
  return `<h2>Next 6 months plan</h2>
- <p class="lede">From 1 January 2027 to 30 June 2027: what the six months could look like if spend grows 20% a month and CAC falls 5%, AOV rises 5% and repeat purchase improves 2.5 points a month from zero.</p>
+ <p class="lede">From 1 January 2027 to 30 June 2027: what the six months could look like if spend grows 20% a month, CAC improves 5% a month before scaling pressure, AOV rises 5% over the period and repeat purchase improves 2.5 points a month from zero. Scaling pressure is built in, so the path is realistic, not a best case.</p>
  ${kpis([['Spend, month 6',inr(P.spend[5])],['Ad ROAS, month 6',x2(P.roas[5])],['Repeat rate, month 6',pct(P.rr[5]*100)],['Six-month spend',lakh(ts)]])}
- <h3>Assumptions, as instructed</h3>
+ <h3>Assumptions</h3>
  ${T(['Input','Value','Basis'],[
   ['Month 1 (January 2027)','The 30-day plan’s run rate: '+inr(PT.mo)+', CAC '+inr(PT.cac)+', AOV '+inr(PT.aov),'From the plan. The 30-day plan runs 13 Dec–11 Jan; the projection counts calendar months from 1 Jan'],
   ['Spend','+20% every month','Instruction. Month 6: '+inr(P.spend[5])],
-  ['CAC','−5% every month','Instruction'],
-  ['AOV','+5% every month','Instruction. We read this as a monthly rise; if it was meant as 5% in total, ROAS is lower'],
+  ['CAC','−5% a month from creative and learning gains, offset by +'+(SAT*100).toFixed(0)+'% a month scaling pressure (net about '+(((.95*(1+SAT))-1)*100).toFixed(1).replace('-','−')+'% a month)','Instruction (−5%) plus our assumption on saturation: 20% more spend each month reaches colder audiences and pushes CAC up. Replace with Ads Manager data after month 2'],
+  ['AOV','+5% in total over the six months (about 1% a month)','Instruction, read as a total rise. A 5% rise every month would add 28% by month 6 and is not realistic for a seva catalogue'],
   ['Retention','Repeat rate 0% in month 1, then +2.5 points a month (the middle of 2–3)','Instruction. Repeat revenue = that month’s ad revenue × repeat rate']
  ])}
  <h3>Projection</h3>
  ${tbl(hd,body.map(r=>r),{left:[0]})}
- ${call(`<b>These inputs compound strongly.</b> Together they take ad ROAS from ${x2(P.roas[0])} to ${x2(P.roas[5])} by month 6, above the best the client has seen (5.5x in festival peaks). Raising spend 20% a month while lowering CAC 5% a month is hard: audiences saturate and festival months differ. Use the table as the target path, not a promise.`,'Reality check.','warn')}
+ ${call(`<b>Realistic path, not a best case.</b> Ad ROAS moves from ${x2(P.roas[0])} to ${x2(P.roas[5])} by month 6 (overall ${x2(P.oroas[5])} with repeat). Month 6 stays close to the 5.5x the client has seen in festival peaks. Without the scaling pressure, the same inputs would give ${x2(PRJ_I[5])}, which we do not plan on. Festival months may beat the average and quiet months may fall below it.`,'Reality check.','warn')}
  <div class="grid2">
   ${lineChart('Ad spend and total revenue','Month 1 to 6',MS,[{n:'Ad spend',d:P.spend,c:PAL[1]},{n:'Total revenue (with repeat)',d:P.tot,c:PAL[0]}],n=>'₹'+(n/100000).toFixed(1)+'L')}
   ${lineChart('Ad ROAS and overall ROAS','Overall includes repeat sales',MS,[{n:'Ad ROAS',d:P.roas,c:PAL[1]},{n:'Overall ROAS',d:P.oroas,c:PAL[0]}],n=>n.toFixed(1)+'x')}
  </div>
  ${colChart('Repeat revenue each month','Repeat rate × ad revenue',MS,P.rep,n=>'₹'+(n/1000).toFixed(0)+'k',PAL[2])}
- <h3>Cautious case</h3>
+ <h3>Cautious case and reference</h3>
  ${T(['Month']. concat(MS),[
   ['Spend (same)'].concat(PRJ_C.spend.map(inr)),
   ['<b>Ad ROAS</b>'].concat(PRJ_C.roas.map(x=>'<b>'+x2(x)+'</b>')),
-  ['<b>Overall ROAS</b>'].concat(PRJ_C.oroas.map(x=>'<b>'+x2(x)+'</b>'))
- ],'Cautious: AOV +2.5% a month, CAC falls 2.5% a month but saturation adds 2 points a month on top (cumulative), repeat grows 1 point a month. Shown to bracket the instructed case.')}
+  ['<b>Overall ROAS</b>'].concat(PRJ_C.oroas.map(x=>'<b>'+x2(x)+'</b>')),
+  ['Reference: instructed inputs with no scaling pressure (not planned on)'].concat(PRJ_I.map(x=>x2(x*PT.cac/PT.cac)))
+ ],'Cautious: scaling pressure of +6% a month against the 5% gain (CAC drifts up about 0.7% a month), AOV +2.5% in total, repeat grows 1 point a month. Shown to bracket the expected path.')}
  <h3>Reasons for each assumption</h3>
- ${notes(['<b>Spend +20%:</b> only after the previous month holds its CAC; if CAC rises more than 15% above plan, hold spend flat for a month.','<b>CAC −5%:</b> comes from more distinct creatives, better landing pages and ASC learning, not from audience changes.','<b>AOV +5%:</b> from tiers, add-ons, bundles and family names (see Website tab).','<b>Repeat +2.5 points:</b> from tithi reminders, second-seva messages and annual ritual reminders (see Retention tab).','<b>Seasonality:</b> the plan does not model it. Pitru Paksh, Navratri and Janmashtami are likely to beat the average month. Recalculate after each festival.'])}
+ ${notes(['<b>Spend +20%:</b> only after the previous month holds its CAC; if CAC rises more than 15% above plan, hold spend flat for a month.','<b>CAC −5% a month, less scaling pressure:</b> the gain comes from more distinct creatives, better landing pages and ASC learning. A 4% a month offset is assumed because spend rises 20% a month.','<b>AOV +5% in total:</b> from tiers, add-ons, bundles and family names (see Website tab).','<b>Repeat +2.5 points:</b> from tithi reminders, second-seva messages and annual ritual reminders (see Retention tab).','<b>Seasonality:</b> the plan does not model it. Pitru Paksh, Navratri and Janmashtami are likely to beat the average month. Recalculate after each festival.'])}
  <h3>Totals</h3>
  ${T(['Six-month view','Amount'],[['Total ad spend',inr(ts)],['Ad revenue',inr(tot)],['Repeat revenue',inr(tr-tot)],['Total revenue',inr(tr)],['Overall ROAS',x2(tr/ts)]])}`;
 }
