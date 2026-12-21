@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHEIQ Marketing Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky light header + 11-tab nav, one readable column of cards per tab, wide tables scroll inside their own box.
+   Palette: pale blush ground, deep plum ink, rose-plum accent, sage green for positives, Emveto violet only on the logo.
+   One deliberate light look on every device: no dark variant. */
+:root{
+  --bg:#FBF4F7; --surface:#FFFFFF; --tint:#F5E8EF; --tint2:#FAF0F5;
+  --ink:#33203B; --ink2:#53405B; --muted:#76657D; --line:#EAD9E3;
+  --accent:#A93F78; --accent-ink:#7E2558; --green:#2C6B57; --green-bg:#E2F1EA;
+  --gold:#C28A1E; --warn-bg:#FCEFD2; --bad:#9B3A27; --bad-bg:#FBE6E0; --violet:#5B18E6;
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:8px}
+h3{font-size:21px;margin:32px 0 10px}
+h4{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:75ch}
+a{color:var(--accent-ink);text-underline-offset:3px}
+ul{margin:6px 0 4px;padding-left:20px}
+li{margin:5px 0;max-width:75ch}
+.lede{color:var(--ink2);font-size:17px;max-width:78ch;margin-bottom:20px}
+.lede.s{font-size:15.5px}
+.small{font-size:13.5px;color:var(--muted)}
+
+.hdr{background:var(--surface);border-bottom:1px solid var(--line);padding-block:18px;padding-left:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-right,0px))}
+.hdr-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:60px;height:60px;border-radius:14px;overflow:hidden;flex:none;background:var(--violet)}
+.logo img{display:block;width:100%;height:100%}
+.hdr h1{font-size:clamp(23px,3.4vw,36px);font-weight:700}
+.hdr .sub{margin:2px 0 0;color:var(--muted);font-size:15px}
+.hdr-r{margin-left:auto;text-align:right;font-size:13.5px;color:var(--muted);line-height:1.4}
+.hdr-r b{display:block;color:var(--ink);font-size:15px}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding-left:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-right,0px));scrollbar-width:thin}
+.nav button{font:600 14.5px var(--body);color:var(--muted);background:none;border:0;border-bottom:4px solid transparent;padding:14px 11px 10px;cursor:pointer;white-space:nowrap}
+.nav button:hover{color:var(--ink)}
+.nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.nav button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.wrap{padding-block:30px 60px;padding-left:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:no-preference){.panel:not([hidden]){animation:in .25s ease}@keyframes in{from{opacity:.4}to{opacity:1}}}
+
+.grid{display:grid;gap:16px;margin:0 0 16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}.hdr-r{margin-left:0;text-align:left}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card.tint{background:var(--tint)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.kpi b{display:block;font:700 30px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.kpi.t b{font-size:20px}
+.callout{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.callout p{margin:0}
+.callout.warn{background:var(--warn-bg);border-color:#E7CE8B}
+.pill{display:inline-block;font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--tint);border:1px solid var(--accent);color:var(--accent-ink);white-space:nowrap}
+.pill.g{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.pill.r{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.pill.v{background:transparent;border-color:var(--violet);color:var(--violet)}
+.pill.y{background:var(--warn-bg);border-color:var(--gold);color:#7A5200}
+.eyebrow{font:700 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 6px}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 8px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint2);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.w{min-width:230px}
+td.nw{white-space:nowrap}
+tr.tot td{background:var(--tint);font-weight:700}
+.note{font-size:13.5px;color:var(--muted);margin:2px 2px 16px;max-width:90ch}
+
+.fg{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 16px;overflow:hidden}
+.fg-h{background:var(--tint);padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+.fg-h h4{margin:0;font-size:19px}
+.fg-h .via{margin-left:auto;font-size:13.5px;color:var(--ink2)}
+.fg-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg-b>div{padding:14px 20px;border-bottom:1px solid var(--line);min-width:0}
+.fg-b>div:nth-child(odd){border-right:1px solid var(--line)}
+.fg-b h5{margin:0 0 4px;font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.fg-b p{margin:0}
+.fg-f{padding:12px 20px;font-size:14px;color:var(--ink2);background:var(--tint2)}
+@media(max-width:760px){.fg-b{grid-template-columns:1fr}.fg-b>div:nth-child(odd){border-right:0}.fg-h .via{margin-left:0}}
+
+.tier{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:32px 0 4px}
+.tier h3{margin:0}
+
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 8px}
+.bar i{display:block;height:100%}
+.c1{background:var(--accent)}.c2{background:var(--green)}.c3{background:var(--gold)}.c4{background:var(--violet)}.c5{background:#8C7A94}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.hb{display:flex;align-items:center;gap:10px;min-width:150px}
+.hb i{display:block;height:12px;border-radius:6px;background:var(--accent)}
+.hb em{font-style:normal;font-weight:700}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;padding:8px 4px 0;margin:6px 0 0}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.cols i{display:block;width:100%;max-width:64px;border-radius:6px 6px 0 0;background:var(--accent)}
+.cols b{font-size:13.5px}
+.cols span{font-size:12.5px;color:var(--muted);text-align:center}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow.f6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){.flow,.flow.f5,.flow.f6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow,.flow.f5,.flow.f6{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.step h4{font-size:16px}
+.step p{font-size:14.5px;margin:0;color:var(--ink2)}
+.step .tag{display:block;margin-bottom:6px}
+
+.q{font-size:16px;color:var(--ink);margin:0}
+.who{margin:10px 0 0;font-weight:700;font-size:15px}
+.who span{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+.foot{padding-block:10px 40px;padding-left:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1200px)/2),env(safe-area-inset-right,0px));font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="logo"><img alt="Emveto logo" src="data:image/png;base64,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"></div>
+    <div>
+      <h1>Marketing Strategy deck by Emveto</h1>
+      <p class="sub">Prepared for SHEIQ · The phase-intelligent ritual system for perimenopause and menopause</p>
+    </div>
+    <div class="hdr-r"><b>SHEIQ</b>sheiq.uk · October 2026</div>
+  </div>
+</header>
+
+<nav class="nav" role="tablist" aria-label="Dashboard sections">
+  <button role="tab" data-tab="about" aria-selected="true">1 · About Emveto</button>
+  <button role="tab" data-tab="competition" aria-selected="false">2 · Competition</button>
+  <button role="tab" data-tab="focus" aria-selected="false">3 · Focus Groups &amp; Ad Angles</button>
+  <button role="tab" data-tab="pillars" aria-selected="false">4 · Content Pillars</button>
+  <button role="tab" data-tab="website" aria-selected="false">5 · Website</button>
+  <button role="tab" data-tab="funnel" aria-selected="false">6 · Funnel Strategy</button>
+  <button role="tab" data-tab="retention" aria-selected="false">7 · Retention</button>
+  <button role="tab" data-tab="plan" aria-selected="false">8 · Next 30 Days</button>
+  <button role="tab" data-tab="proj" aria-selected="false">9 · 6-Month Projections</button>
+  <button role="tab" data-tab="prereq" aria-selected="false">10 · Pre-requisites</button>
+  <button role="tab" data-tab="commercials" aria-selected="false">11 · Commercials</button>
+</nav>
+
+<main class="wrap">
+<!-- ============ 1. ABOUT ============ -->
+<section class="panel" id="p-about" role="tabpanel">
+  <h2>About Emveto</h2>
+  <p class="lede">Emveto is a performance marketing agency for D2C and global brands. Paid acquisition, retention marketing and conversion rate optimisation run under one roof, so what the ads learn feeds the website, and what the customer list learns feeds the ads.</p>
+  <div class="grid g3">
+    <div class="kpi"><b>200+</b><span>Businesses served</span></div>
+    <div class="kpi"><b>$7M+</b><span>Total ad budget managed</span></div>
+    <div class="kpi"><b>4.5x</b><span>Average ROAS delivered</span></div>
+  </div>
+
+  <h3>What we do</h3>
+  <div class="grid g3">
+    <div class="card"><h4>Meta and Google Ads</h4><p>Scale paid campaigns across Meta and Google for higher ROAS and profitable growth.</p></div>
+    <div class="card"><h4>Retention marketing</h4><p>Lift repeat purchases with Email, SMS and WhatsApp automation flows.</p></div>
+    <div class="card"><h4>Conversion rate optimisation</h4><p>Improve landing pages, funnels and the checkout experience so more visitors buy.</p></div>
+  </div>
+
+  <h3>What our clients say</h3>
+  <div class="grid g3">
+    <div class="card tint"><p class="q">“Working with Emveto has been a great experience. The team is extremely proactive and always aligned with our goals…”</p><p class="who">Prateek Vats<span>Founder, Wanderlooms (Shark Tank India)</span></p></div>
+    <div class="card tint"><p class="q">“Emveto’s sharp performance marketing strategies helped us scale faster.”</p><p class="who">Aditya Poddar<span>Founder, FitFeast (Shark Tank India)</span></p></div>
+    <div class="card tint"><p class="q">“Working with Rohit has been a solid win for us. We’ve scaled consistently while maintaining a strong ROAS.”</p><p class="who">Sandeep Jangir<span>Founder, Ritwikas</span></p></div>
+    <div class="card tint"><p class="q">“Working with Emveto has been a huge support in successfully expanding into our new locations.”</p><p class="who">Chris Nelson<span>Founder, Ashiyana</span></p></div>
+    <div class="card tint"><p class="q">“It’s been fantastic working with Rohit on our social media campaigns for Logiscool Singapore…”</p><p class="who">Aarti Anush<span>Founder, Logiscool Singapore</span></p></div>
+    <div class="card tint"><p class="q">“I found him to be astute, knowledgeable and pro-active.”</p><p class="who">Kunal Kanera<span>Founder, Nadiya Paar</span></p></div>
+  </div>
+  <p class="note">Quotes are excerpts from the client testimonials published on <a href="https://www.tryemveto.com/pages/performance" target="_blank" rel="noopener">tryemveto.com</a>. Video testimonials are under “Happy Clients” on the home page.</p>
+
+  <h3>How we work</h3>
+  <div class="grid g2">
+    <div class="card">
+      <p class="q">“Our clients trust us with their money, they trust us to be honest even when it’s hard, and they trust us to point them in the right direction, not just the easy one. Trust is the one thing in this business you can’t buy or shortcut.”</p>
+      <p class="who">Dharmik Shah<span>Co-founder, Emveto</span></p>
+    </div>
+    <div class="card">
+      <p class="q">“Our biggest strength comes down to three things: process, precision, and proactiveness. Process means we run on systems, not guesswork. Precision means we optimize at the product and metric level, not just the campaign.”</p>
+      <p class="who">Rohit Mukherjee<span>Co-founder, Emveto</span></p>
+    </div>
+  </div>
+
+  <h3>Client results</h3>
+  <p class="lede s">Five published case studies. The Ayurvedic skincare brand is the closest match to SHEIQ: a wellness product with an ingredient story that had to earn trust on Meta in an overseas market.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Brand</th><th>Result</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Ayurvedic skincare brand</b><br><span class="small">Kerala, selling in the US</span></td><td class="w">Scaled 327% in 3 months in the US market</td><td><a href="https://www.tryemveto.com/blogs/news/%F0%9F%8C%BF-case-study-how-we-scaled-a-kerala-based-ayurvedic-skincare-brand-to-327-in-3-months-in-the-us-market" target="_blank" rel="noopener">Case study</a></td></tr>
+      <tr><td class="nw"><b>Home decor brand</b></td><td class="w">Scaled 1600% while fixing high CAC and low ROAS</td><td><a href="https://www.tryemveto.com/blogs/news/%F0%9F%8F%A1-how-we-scaled-a-home-decor-brand-by-1600-while-fixing-high-cac-and-low-roas" target="_blank" rel="noopener">Case study</a></td></tr>
+      <tr><td class="nw"><b>Fashion brand</b><br><span class="small">Lounge and travel wear</span></td><td class="w">Consistent ROAS of 8+ on Meta</td><td><a href="https://www.tryemveto.com/blogs/news/%F0%9F%91%95-how-we-scaled-a-fashion-brand-to-consistent-roas-of-8-on-meta-selling-lounge-travel-wear" target="_blank" rel="noopener">Case study</a></td></tr>
+      <tr><td class="nw"><b>Personalised gifting brand</b></td><td class="w">Revenue up 80% in 90 days at a profitable ROAS</td><td><a href="https://www.tryemveto.com/blogs/news/%F0%9F%8E%81-how-we-scaled-a-personalized-gifting-brand-s-revenue-by-80-in-90-days-while-maintaining-profitable-roas" target="_blank" rel="noopener">Case study</a></td></tr>
+      <tr><td class="nw"><b>Sustainable fashion brand</b><br><span class="small">Sarees and kurtas at ₹10K+</span></td><td class="w">Scaled 44% with a consistent 6+ ROAS</td><td><a href="https://www.tryemveto.com/blogs/news/%F0%9F%8C%BF-how-we-scaled-a-sustainable-fashion-brand-by-44-with-a-consistent-6-roas-selling-sarees-kurtas-at-10k" target="_blank" rel="noopener">Case study</a></td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ 2. COMPETITION ============ -->
+<section class="panel" id="p-competition" role="tabpanel" hidden>
+  <h2>Competition analysis</h2>
+  <p class="lede">We studied two competitors through the Meta Ad Library (their live UK ads this week) and their websites. Health &amp; Her is the closest rival for the same woman. Wild Nutrition is a premium supplement brand that shows how conversion is run at scale. The tab ends with what SHEIQ is missing and where it can lead.</p>
+  <div class="callout"><p><b>How to read the numbers.</b> The Ad Library shows only ads that are live today, so earlier creative is not counted. Ad counts come from the ads we could load (Health &amp; Her about 30 of roughly 32; Wild Nutrition 382 of roughly 470). Media type counts for Wild Nutrition are approximate, and the split by placement was not verifiable.</p></div>
+
+  <h3>Side by side</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Area</th><th>Health &amp; Her</th><th>Wild Nutrition</th><th>SHEIQ today</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Role</b></td><td class="w">Direct rival: app plus supplements for the same life stage</td><td class="w">Adjacent: premium supplements for every life stage</td><td class="w">Phase-aligned Ritual Kit plus App as one system</td></tr>
+      <tr><td class="nw"><b>Active UK ads</b></td><td class="w">About 30</td><td class="w">About 470</td><td class="w">Not reviewed</td></tr>
+      <tr><td class="nw"><b>Creative mix</b></td><td class="w">Mostly static and carousel; 2 of 30 ads have video</td><td class="w">About half video, half static; very few carousels</td><td class="w">Video plan in development</td></tr>
+      <tr><td class="nw"><b>Main hooks</b></td><td class="w">“UK’s No.1 Perimenopause Supplement*”, free award-winning app, evidence-based, 1m+ bottles sold</td><td class="w">Nutritional therapist formulated, Food-Grown®, award-winning, seasonal “Return to rhythm”</td><td class="w">Recognition (“Your body isn’t overreacting. It’s communicating.”), system, GP-ready notes</td></tr>
+      <tr><td class="nw"><b>Offer</b></td><td class="w">20% off on subscription; 27% off 2 bottles, 33% off 3; free creatine in Menopause Awareness Month</td><td class="w">50% off first three months; 62% of ads mention a % off; free 15-minute nutritionist call</td><td class="w">£38 Essence Discovery entry, £89 Welcome Kit, £79 refill, £99 one-time</td></tr>
+      <tr><td class="nw"><b>CTAs</b></td><td class="w">Shop Now 8, Install Now 8, Learn More 4, Download 4, Get Offer 3</td><td class="w">Shop now 304 (80%), Learn more 59 (15%)</td><td class="w">Discover your Clarity Quotient™, Begin the complete ritual</td></tr>
+      <tr><td class="nw"><b>Landing pages</b></td><td class="w">Product pages and app stores; none to home page</td><td class="w">About half product pages, 31% offer or education pages, 10% blog, 4% collection, 4% home</td><td class="w">Quiz-led path plus kit product page</td></tr>
+      <tr><td class="nw"><b>Social proof</b></td><td class="w">4.89★ from 1,041 reviews; 1m women; 45m servings; Sky News, Times, Telegraph logos; ORCHA-assured app</td><td class="w">300,000+ or 430,000+ customers (site gives both); B Corp; Friend of the Sea; 100% happiness guarantee</td><td class="w">4.90★ from 10 reviews on the home page; “No reviews” on the kit page</td></tr>
+      <tr><td class="nw"><b>Price points</b></td><td class="w">£13.59–£25.59 per product; hero £17.59 subscribed, £21.99 one-time; bundles £30–£39</td><td class="w">£17.50–£43.50; Collagen £30 subscribed; Magnesium £16.80 subscribed</td><td class="w">£38 entry, £89 kit, £79 per 28 days</td></tr>
+    </tbody></table></div>
+
+  <h3>Health &amp; Her: what they do</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Creative cadence: batches every one to two months</h4>
+      <p class="small" style="margin-bottom:0">Live ads by start month. 12 of the 13 October ads launched on 7–8 Oct, timed with Menopause Awareness Month. 23 of 30 ads are “multiple versions”, so they test variants inside one ad.</p>
+      <div class="cols" role="img" aria-label="Health and Her live ads by start month: May 5, July 2, August 8, September 2, October 13">
+        <div><b>5</b><i style="height:38%"></i><span>May</span></div>
+        <div><b>2</b><i style="height:15%"></i><span>Jul</span></div>
+        <div><b>8</b><i style="height:62%"></i><span>Aug</span></div>
+        <div><b>2</b><i style="height:15%"></i><span>Sep</span></div>
+        <div><b>13</b><i style="height:100%"></i><span>Oct</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>What they promote (about 31 product mentions)</h4>
+      <div class="bar" role="img" aria-label="Free app 12, perimenopause multi-nutrient 8, maternal and fertility 10, intimate biome 1">
+        <i class="c1" style="width:38.7%"></i><i class="c2" style="width:25.8%"></i><i class="c3" style="width:32.3%"></i><i class="c5" style="width:3.2%"></i>
+      </div>
+      <div class="legend">
+        <span style="--c:var(--accent)">Free app: 12 (about 40% of ads)</span>
+        <span style="--c:var(--green)">Perimenopause multi-nutrient: 8</span>
+        <span style="--c:var(--gold)">Maternal and fertility: 10</span>
+        <span style="--c:#8C7A94">Intimate biome: 1</span>
+      </div>
+      <p class="small" style="margin-top:10px">Their menopause message is diluted across fertility, maternal and intimate health.</p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h4>Messaging</h4><p>Authority and social proof first (No.1, expert-formulated, award-winning), then a benefit list in emoji bullets. The app ads say “Take control of your menopause journey” and lead with FREE, evidence-based tracking and exercises, with a five-star testimonial. Tone is informed and evidence-led.</p></div>
+    <div class="card"><h4>Offer and persona</h4><p>One repeated offer: 20% off when you subscribe, with free delivery on subscriptions. No deep one-time discounts. The core woman is 40 to 55 in perimenopause or menopause who wants evidence rather than hype. Secondary groups are women trying to conceive, new mums and women with intimate health concerns.</p></div>
+    <div class="card">
+      <h4>Website strengths</h4>
+      <ul><li>Clear subscription tiers on the product page, cancel anytime</li><li>Many trust badges and a large review base</li><li>FAQ answers real questions on SSRIs, HRT and GLP-1</li><li>60-second Female Health Quiz and a free app promoted on the home page</li></ul>
+    </div>
+    <div class="card">
+      <h4>Website weaknesses</h4>
+      <ul><li>The No.1 claim footnote carries inconsistent dates (2025 and 2026)</li><li>Dosing advice differs slightly between sections</li><li>Breastfeeding page shows unrendered template text and no reviews</li><li>Only 2 videos across 30 ads</li></ul>
+    </div>
+  </div>
+
+  <h3>Wild Nutrition: what they do</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Creative cadence: one big refresh</h4>
+      <p class="small" style="margin-bottom:0">381 of the 382 loaded ads started in the last 9 days. 88% are “multiple versions”. The 88 ads that did not load may include older ones.</p>
+      <div class="cols" role="img" aria-label="Wild Nutrition ads by start date: 14 October 279, 15 October 23, 16 October 15, 19 October 14, 20 October 50">
+        <div><b>279</b><i style="height:100%"></i><span>14 Oct</span></div>
+        <div><b>23</b><i style="height:8.2%"></i><span>15 Oct</span></div>
+        <div><b>15</b><i style="height:5.4%"></i><span>16 Oct</span></div>
+        <div><b>14</b><i style="height:5%"></i><span>19 Oct</span></div>
+        <div><b>50</b><i style="height:17.9%"></i><span>20 Oct</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Media mix (382 ads, approximate)</h4>
+      <div class="bar" role="img" aria-label="Video 193, static 183, carousel 6">
+        <i class="c1" style="width:50.5%"></i><i class="c2" style="width:47.9%"></i><i class="c3" style="width:1.6%"></i>
+      </div>
+      <div class="legend"><span style="--c:var(--accent)">Video: 193</span><span style="--c:var(--green)">Static: 183</span><span style="--c:var(--gold)">Carousel: 6</span></div>
+      <h4 style="margin-top:18px">Most promoted products (ads mentioning)</h4>
+      <div class="hb" style="margin:4px 0"><i style="width:107px"></i><em>Magnesium 107</em></div>
+      <div class="hb" style="margin:4px 0"><i style="width:97px"></i><em>Collagen 500 Plus 97</em></div>
+      <div class="hb" style="margin:4px 0"><i style="width:90px"></i><em>Pregnancy and fertility 90</em></div>
+      <div class="hb" style="margin:4px 0"><i style="width:77px"></i><em>Vitamin D 77</em></div>
+      <div class="hb" style="margin:4px 0"><i style="width:13px"></i><em>Menopause 13</em></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h4>Messaging and offers</h4><p>Expert-led and holistic: “Nutritional therapist formulated”, “Science-backed ingredients”, “Intelligent supplements for every chapter”, with sleep, energy and skin as the benefit hooks. The headline offer is 50% off the first three months, with 20% off subscriptions, duo and trio bundles, free extras on subscription and a free 15-minute nutritionist call. Dedicated offer pages exist for each campaign.</p></div>
+    <div class="card"><h4>Website conversion toolkit</h4><ul><li>60-second supplement quiz and a “Book a free 15 min consultation” CTA</li><li>“Ask Luna” chat widget and an email pop-up with a discount code</li><li>100% happiness guarantee, B Corp and Friend of the Sea badges</li><li>Subscribers get two free 30-minute consultations a year</li></ul></div>
+    <div class="card"><h4>Their weak spots</h4><ul><li>Customer count differs across the site (300,000+ and 430,000+)</li><li>Consultation length differs (15 minutes and two 30-minute calls)</li><li>The sleep claim comes from one 2024 study of their own product, with no sample size or duration shown</li><li>Free delivery threshold differs (over £25 and £35)</li></ul></div>
+    <div class="card"><h4>What it means for SHEIQ</h4><p>Wild Nutrition runs only 13 menopause ads out of 382, so the menopause space is open. Their conversion tools (quiz, human consult, guarantee, education pages in ads) are the tactics worth borrowing, in SHEIQ’s calmer voice.</p></div>
+  </div>
+
+  <h3>What SHEIQ is missing</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Gap</th><th>What we see</th><th>Why it matters</th><th>What we do about it</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Social proof</b></td><td class="w">10 reviews on the home page, “No reviews” on the kit page. No media logos, awards or independent assurance seen.</td><td class="w">Health &amp; Her shows 1,041 reviews, 1m women and an assured app. Trust is the main barrier for a new, higher-priced brand.</td><td class="w">Collect reviews with consent, add review blocks to the kit page, apply for independent assurance. See Tabs 5 and 7.</td></tr>
+      <tr><td class="nw"><b>Risk reversal</b></td><td class="w">No returns or guarantee on the kit page. Cancel-anytime is stated.</td><td class="w">Wild Nutrition leads with a 100% happiness guarantee.</td><td class="w">Publish a clear returns and satisfaction policy. See Tab 5.</td></tr>
+      <tr><td class="nw"><b>Price gap</b></td><td class="w">£79 per 28 days is about 3.6 times Health &amp; Her’s £21.99 hero. Lowest paid entry is £38.</td><td class="w">A new buyer compares against single products. The system has to look worth the difference.</td><td class="w">Show four blends plus App as one monthly ritual, price per day, and the £25 credit. Keep the £38 entry step.</td></tr>
+      <tr><td class="nw"><b>Free hook</b></td><td class="w">Free App tier is limited. Quiz is the only free step before payment.</td><td class="w">Health &amp; Her puts a free app in about 40% of ads, which lowers the cost of a first step.</td><td class="w">Make the Clarity Quotient™ the free hook for Meta (Tab 6, funnel A).</td></tr>
+      <tr><td class="nw"><b>Human touch</b></td><td class="w">Rhythm Conversations exist only inside the Founding Circle.</td><td class="w">Wild Nutrition’s free nutritionist call is a conversion tool.</td><td class="w">Feature clinician-led moments earlier and name the clinicians on the product page.</td></tr>
+      <tr><td class="nw"><b>Video</b></td><td class="w">Competitor creative is mostly static (Health &amp; Her) or promotion-led (Wild Nutrition).</td><td class="w">Video can show the system working, which static ads cannot.</td><td class="w">3 to 4 reels a week, personalised per focus group (Tabs 3, 4, 10).</td></tr>
+      <tr><td class="nw"><b>Evidence of results</b></td><td class="w">Proof today is ingredient-level authorised claims and early user feedback.</td><td class="w">Competitors cite studies, awards and sales volume.</td><td class="w">Use only substantiated proof. Document consent for any testimonial. Treat “first” and “only” claims as needing substantiation before they run in ads.</td></tr>
+      <tr><td class="nw"><b>Site consistency</b></td><td class="w">Price, terminology and blend copy differ across pages (see Tab 5).</td><td class="w">Both competitors have similar slips, but a premium brand pays more for them.</td><td class="w">One clean-up pass before paid traffic scales.</td></tr>
+    </tbody></table></div>
+
+  <h3>Where SHEIQ can emerge as the hero</h3>
+  <div class="grid g2">
+    <div class="card"><span class="pill g">Own it</span><h4 style="margin-top:10px">One complete ritual, not a single bottle</h4><p><b>What others do:</b> sell one bottle at a time and compete on discounts.<br><b>What SHEIQ can do:</b> give her a full month: a morning blend every day, an evening blend that changes through the month, and an app that explains it all.<br><b>In the ads:</b> show the box and the month in a short video.</p></div>
+    <div class="card"><span class="pill g">Own it</span><h4 style="margin-top:10px">Help her prepare for the doctor</h4><p><b>The problem:</b> a woman often gets about ten minutes with her GP and struggles to explain months of symptoms.<br><b>What others do:</b> in the competitor ads and sites we reviewed, we saw nothing that helps with this.<br><b>What SHEIQ can do:</b> the app turns her logged symptoms into a short summary she can show or read out.<br><b>In the ads:</b> show the ten-minute problem first, then the summary as the answer.</p></div>
+    <div class="card"><span class="pill g">Own it</span><h4 style="margin-top:10px">Give her a name for what she feels</h4><p><b>What others do:</b> quizzes that mainly point her to a product.<br><b>What SHEIQ can do:</b> the Clarity Quotient™ quiz tells her which of five types she is, such as the Dawn Seeker. She feels understood and thinks “that’s me”.<br><b>In the ads:</b> each type becomes its own short video series.</p></div>
+    <div class="card"><span class="pill g">Own it</span><h4 style="margin-top:10px">Include women whose periods have stopped</h4><p><b>What others do:</b> talk about life stages or cycle tracking, which can leave out women without periods. Menopause is one topic among many.<br><b>What SHEIQ can do:</b> speak to women with or without a cycle, and focus only on this life stage.<br><b>In the ads:</b> say plainly that no period does not mean no pattern.</p></div>
+    <div class="card"><span class="pill g">Own it</span><h4 style="margin-top:10px">A calm voice in a loud market</h4><p><b>What others do:</b> shout “No.1”, “% off” and use emoji lists.<br><b>What SHEIQ can do:</b> sound warm, precise and unhurried, which stands out in a busy feed and fits the brand promise.<br><b>In the ads:</b> short, clear lines and calm visuals.</p></div>
+    <div class="card"><span class="pill g">Borrow it</span><h4 style="margin-top:10px">Borrow what already works</h4><p><b>What the competitors use:</b> a free chat with an expert, a money-back style guarantee, helpful articles as ad landing pages, and a separate page for each offer.<br><b>What SHEIQ can do:</b> use the same tools, written in its own calm voice and within its brand rules.</p></div>
+  </div>
+  <p class="note">Sources: Meta Ad Library scrapes and website reviews of Health &amp; Her and Wild Nutrition, October 2026, supplied by Emveto; sheiq.uk; SHEIQ Brand Messaging Framework and Growth Asset &amp; Messaging Map.</p>
+</section>
+
+<!-- ============ 3. FOCUS GROUPS ============ -->
+<section class="panel" id="p-focus" role="tabpanel" hidden>
+  <h2>Focus groups and ad angles</h2>
+  <p class="lede">On Meta today, the ad itself decides who sees it. Audience settings still matter, but as signals. That is why SHEIQ’s top-of-funnel ads are built for specific women, one focus group at a time.</p>
+
+  <div class="card tint">
+    <p class="eyebrow">Why focus groups matter now</p>
+    <h4>Andromeda and GEM reward creative that speaks to a specific person</h4>
+    <div class="grid g3" style="margin:14px 0 0">
+      <div><b>Creative is the targeting.</b><p>Andromeda is Meta’s ad retrieval system. It narrows tens of millions of ads to a few thousand candidates for each person. What the ad says and shows is a major input to that choice.</p></div>
+      <div><b>Audience settings are signals.</b><p>Age, interests and lookalikes now steer delivery instead of fencing it. Meta advises broad ad sets, with the creative finding the people who respond.</p></div>
+      <div><b>GEM ranks what is left.</b><p>GEM is Meta’s large ads recommendation model. It learns from ad content and viewer behaviour to rank which ad suits which person, so a clear message for a clear person earns better placement.</p></div>
+    </div>
+    <p style="margin:14px 0 0"><b>What this means for SHEIQ:</b> a single “perimenopause kit” ad aimed at women 40 to 55 gives Meta very little to work with. Instead we write a separate ad for each focus group below, with its own moment of recognition, hook and proof. Personalised ads are how the right women are reached at the top of the funnel. The audiences in the 30-day plan (working professionals, fitness, Adv+ and healthy habits) stay as starting signals.</p>
+  </div>
+
+  <div class="callout warn"><p><b>Guardrails for every angle.</b> Meta’s personal attributes policy does not allow ads that imply you know a viewer’s health condition, so no “Are you in perimenopause?” or “Your hot flushes…”. Write about the moment, not the diagnosis. SHEIQ’s own framework applies too: no cure, treat, fix or heal; no claim to balance hormones; no fear words; “rhythm” over “cycle”; authorised ingredient claims only. Angles below are directions. Final wording goes through SHEIQ’s claims check.</p></div>
+
+  <h3>The six focus groups</h3>
+
+  <article class="fg">
+    <div class="fg-h"><h4>1. The “not quite myself” woman</h4><span class="pill">Early perimenopause</span><span class="via">Entry: Clarity Quotient™ quiz</span></div>
+    <div class="fg-b">
+      <div><h5>Who she is</h5><p>Aged 40 to 48, still having periods, often irregular. Sleeping badly and cannot tell whether it is stress or hormones. She does not feel ill. She feels unlike herself.</p></div>
+      <div><h5>Why she wants to buy</h5><p>She wants a name for what is happening and something that makes sense of it. She has tried scattered products and has no logic connecting them.</p></div>
+      <div><h5>How she compares</h5><p>She compares a quiz and a free app (Health &amp; Her) with single supplements. SHEIQ wins on recognition: an archetype and a plan written back to her, then a system that follows.</p></div>
+      <div><h5>Ad angles that can work</h5><ul><li>“The fatigue that arrives before anything else does. That one.”</li><li>“What you feel has a name.”</li><li>Archetype reveal reels: Dawn Seeker, Twilight Keeper</li></ul></div>
+    </div>
+    <div class="fg-f"><b>Best formats:</b> founder video, archetype reveal reel, CQ result card as a static.</div>
+  </article>
+
+  <article class="fg">
+    <div class="fg-h"><h4>2. The woman who no longer bleeds</h4><span class="pill">Menopause</span><span class="via">Entry: quiz or kit page</span></div>
+    <div class="fg-b">
+      <div><h5>Who she is</h5><p>Aged 49 to 58. Her periods have stopped, but her days still rise and fall. Most products assume she has a cycle, so she feels left out of the conversation.</p></div>
+      <div><h5>Why she wants to buy</h5><p>She wants to be treated as equally in scope. The idea that her rhythm continues without a period is new to her and feels like relief.</p></div>
+      <div><h5>How she compares</h5><p>Competitors frame by life stage or by tracking a cycle. SHEIQ wins as the system built for every woman in this life stage, “whether your cycle is still active or not”.</p></div>
+      <div><h5>Ad angles that can work</h5><ul><li>“No period doesn’t mean no rhythm.”</li><li>“Your low days have a pattern. We help you read it.”</li><li>Low day, high day: the same woman, one ritual</li></ul></div>
+    </div>
+    <div class="fg-f"><b>Best formats:</b> talking-head creator reel, App screen recording of Emotional Forecast, carousel on rhythm versus cycle.</div>
+  </article>
+
+  <article class="fg">
+    <div class="fg-h"><h4>3. The scattered supplement shopper</h4><span class="pill">Product buyer</span><span class="via">Entry: kit page or Essence Discovery</span></div>
+    <div class="fg-b">
+      <div><h5>Who she is</h5><p>Aged 42 to 55. Has bought three supplements from three shelves. Reads labels, keeps a drawer of half-finished bottles and wonders which one is doing anything.</p></div>
+      <div><h5>Why she wants to buy</h5><p>She wants one logic instead of a drawer. A single morning anchor and an evening blend that changes with the month is easy to follow.</p></div>
+      <div><h5>How she compares</h5><p>She compares against Health &amp; Her’s multi-nutrient at about £22 and Wild Nutrition’s single products. SHEIQ wins on the system and on being UK-made and built with a pharmacist.</p></div>
+      <div><h5>Ad angles that can work</h5><ul><li>“You’ve tried scattered. This is a system.”</li><li>“Your body changes throughout the month. Most supplements do not.”</li><li>Hatbox reveal: four blends, one rhythm</li></ul></div>
+    </div>
+    <div class="fg-f"><b>Best formats:</b> hatbox reveal, drawer-versus-kit comparison reel, UGC with product handling.</div>
+  </article>
+
+  <article class="fg">
+    <div class="fg-h"><h4>4. The GP-appointment preparer</h4><span class="pill">HRT-curious</span><span class="via">Entry: App, quiz or kit page</span></div>
+    <div class="fg-b">
+      <div><h5>Who she is</h5><p>Aged 43 to 56. Considering HRT or already on it. Has sat in a ten-minute appointment and struggled to describe ten months of symptoms.</p></div>
+      <div><h5>Why she wants to buy</h5><p>She wants to walk in prepared, with her words already written. She also needs reassurance that the kit works alongside HRT.</p></div>
+      <div><h5>How she compares</h5><p>Other apps export data. SHEIQ’s GP-ready notes show when symptoms clustered and what drove them, in plain language. SHEIQ is HRT-friendly and never positioned against it.</p></div>
+      <div><h5>Ad angles that can work</h5><ul><li>“Walk into your appointment with your words already written.”</li><li>“Your GP appointment. Your notes. Your words.”</li><li>Ten minutes on the clock, then the notes on the phone</li></ul></div>
+    </div>
+    <div class="fg-f"><b>Best formats:</b> screen-recording demo of GP-ready notes, creator story about the appointment, FAQ carousel on HRT. No medical advice or treatment claims.</div>
+  </article>
+
+  <article class="fg">
+    <div class="fg-h"><h4>5. The tracker-weary woman</h4><span class="pill">App abandoner</span><span class="via">Entry: free App</span></div>
+    <div class="fg-b">
+      <div><h5>Who she is</h5><p>Aged 40 to 54. Has downloaded two apps and abandoned both because logging felt like homework on top of a full day.</p></div>
+      <div><h5>Why she wants to buy</h5><p>She wants to be understood, not scored. Three taps, no streaks and no scores is a relief.</p></div>
+      <div><h5>How she compares</h5><p>Competitor apps lead with tracking and free access. SHEIQ leads with meaning: Emotional Forecast, Reflections and a shaped day.</p></div>
+      <div><h5>Ad angles that can work</h5><ul><li>“Three taps. That’s all your body needs from you today.”</li><li>“Know your tomorrow. Arrange your week around it.”</li><li>“A letter from the woman you are becoming, written from everything you have already carried.”</li></ul></div>
+    </div>
+    <div class="fg-f"><b>Best formats:</b> App screen recordings, visual typography of Reflections lines. Describe Reflections only in the approved language.</div>
+  </article>
+
+  <article class="fg">
+    <div class="fg-h"><h4>6. The partner or daughter who wants to help</h4><span class="pill">Gifter</span><span class="via">Entry: kit page</span></div>
+    <div class="fg-b">
+      <div><h5>Who they are</h5><p>Husbands, partners and adult daughters aged 28 to 60 who have watched someone struggle and have searched for answers that cohere. SHEIQ itself began with a husband’s search.</p></div>
+      <div><h5>Why they want to buy</h5><p>They want a considered gift that says “I noticed”. The hatbox, the note inside and the App make it feel thoughtful.</p></div>
+      <div><h5>How they compare</h5><p>They compare against generic wellness gifts. SHEIQ wins as a gift with a purpose that arrives as a gift feels: considered and unhurried.</p></div>
+      <div><h5>Ad angles that can work</h5><ul><li>“You noticed. Now give her something that listens.”</li><li>Unboxing of the hatbox and the note inside</li><li>The founder story: a husband’s search for answers</li></ul></div>
+    </div>
+    <div class="fg-f"><b>Best formats:</b> founder story reel, unboxing, gifting carousel. Peaks around Christmas, Valentine’s Day and Mothering Sunday. The gift should be a surprise only if she is likely to welcome it, so copy leads with listening, not with symptoms.</div>
+  </article>
+
+  <div class="callout"><p><b>One cross-cutting series.</b> The five Clarity Quotient™ archetypes (Dawn Seeker, Flame Keeper, Horizon Drifter, Storm Dancer, Twilight Keeper) give a repeatable creative format that can sit under focus groups 1, 2 and 5. Each archetype is a separate hook, so one series produces five distinct ads.</p></div>
+  <p class="note">Sources: <a href="https://www.jonloomer.com/meta-andromeda/" target="_blank" rel="noopener">Jon Loomer on Meta Andromeda</a>. GEM is described from Meta’s public announcements about its ads recommendation model. Focus groups are built from SHEIQ’s Brand Messaging Framework, Growth Asset &amp; Messaging Map and sheiq.uk.</p>
+</section>
+<!-- ============ 4. CONTENT PILLARS ============ -->
+<section class="panel" id="p-pillars" role="tabpanel" hidden>
+  <h2>Content pillars</h2>
+  <p class="lede">Content is organised by funnel stage. Each stage has a different job, a different media type and a different kind of proof.</p>
+
+  <div class="card tint">
+    <p class="eyebrow">Why creative diversification matters</p>
+    <h4>One idea in ten formats is still one idea</h4>
+    <p>Andromeda looks at what each ad communicates. Ads that look and say nearly the same thing are treated as near-duplicates, so extra copies add cost without adding reach. Meta’s own guidance points to real differences between ads: different concepts and angles, different formats, and different personas. GEM then matches each viewer to the version that suits her, so the winning ad changes from person to person.</p>
+    <p style="margin:8px 0 0"><b>For SHEIQ:</b> every month needs several distinct angles across the six focus groups, in more than one format, with fresh creative landing every week. That is the reason for the 3 to 4 reels a week in the pre-requisites.</p>
+  </div>
+
+  <div class="tier"><span class="pill">TOF</span><h3>Top of funnel: personalised product videos</h3></div>
+  <p class="lede s">Goal: reach the right new women. A separate video is made for each focus group. Campaign in the 30-day plan: Founder Videos, Personalised Ads (excluding custom audiences), £40 a day.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pillar</th><th>Content topics</th><th>Media type</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Focus-group product videos</b></td><td class="w">One video per focus group: the “not quite myself” moment, rhythm without a period, the drawer of scattered supplements, the ten-minute GP appointment, three taps instead of homework, the gift that listens.</td><td>Reels</td></tr>
+      <tr><td class="nw"><b>Founder videos</b></td><td class="w">A husband’s search for answers that cohere, why women are “not failing, they are being failed”, and how Cyclic Intelligence™ came to be. Cut as a short and a longer version.</td><td>Reels</td></tr>
+      <tr><td class="nw"><b>Archetype series</b></td><td class="w">Five reels, one per Clarity Quotient™ archetype, each naming a pattern in recognisable language and inviting her to find hers.</td><td>Reels</td></tr>
+    </tbody></table></div>
+
+  <div class="tier"><span class="pill g">MOF</span><h3>Middle of funnel: ASC campaigns that nurture</h3></div>
+  <p class="lede s">Goal: give interested women more reasons to believe. The ASC campaign (£40 a day in the plan) shows more benefits, the product sourcing story and how SHEIQ differs from the other players, using reviews, testimonials and UGC.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pillar</th><th>Content topics</th><th>Media type</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>More benefits</b></td><td class="w">What each blend is for in plain words (Essence AM every morning; Elevate, Ignite and Radiate by phase), what the App does with three taps, Emotional Forecast, GP-ready notes, and a day in the ritual.</td><td>Reels, static</td></tr>
+      <tr><td class="nw"><b>Product sourcing story</b></td><td class="w">Made in the UK, built with a consultant gynaecologist and a UK-registered pharmacist, how the formulas were chosen, where the botanicals come from and how the kit is packed. Facts supplied and approved by SHEIQ.</td><td>Reels, static</td></tr>
+      <tr><td class="nw"><b>How SHEIQ differs</b></td><td class="w">A system versus single bottles, phase-aligned versus one static formula, App that explains versus an app that only logs, non-hormonal and HRT-friendly. Comparisons are about approach, not named competitors.</td><td>Carousel, static</td></tr>
+      <tr><td class="nw"><b>Reviews, testimonials and UGC</b></td><td class="w">Real women describing a moment of recognition, ritual use and App utility. Creators say only what is true for them.</td><td>Reels, static</td></tr>
+    </tbody></table></div>
+
+  <div class="tier"><span class="pill r">BOF</span><h3>Bottom of funnel: urgency communication</h3></div>
+  <p class="lede s">Goal: help women who are already interested to take the next step. Audiences: website visitors, social engagers, video viewers, and people who abandoned a cart or checkout. Campaign in the plan: Urgency Comms, £20 a day.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pillar</th><th>Content topics</th><th>Media type</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Limited pieces</b></td><td class="w">Real stock or batch limits when they exist, shown as a plain statement of what is available. Founding Circle places are the clearest example.</td><td>Offer static, offer catalog</td></tr>
+      <tr><td class="nw"><b>Limited-time offers</b></td><td class="w">A dated benefit with an end date: the £25 Welcome Kit credit window, a founding price held for 12 months, a gift-by date for Christmas and Mothering Sunday.</td><td>Offer carousel, offer static</td></tr>
+      <tr><td class="nw"><b>Cart and checkout nudges</b></td><td class="w">“Your ritual is waiting” with the exact kit shown, price per day, delivery time, cancel-anytime and the GP-friendly FAQ.</td><td>Offer catalog</td></tr>
+    </tbody></table></div>
+  <div class="callout warn"><p><b>Decision needed from SHEIQ.</b> The Brand Messaging Framework rules out “Limited time”, “Only X left”, “Act now” and “Don’t miss out”, and the Growth Map says not to lock discount mechanics into creative yet. We therefore write urgency as dated facts (“The £25 credit applies until [end date]”), not as pressure. If SHEIQ wants to use limited-pieces or limited-time wording directly, that needs approval first, and any offer must be real and honoured.</p></div>
+
+</section>
+
+<!-- ============ 5. WEBSITE ============ -->
+<section class="panel" id="p-website" role="tabpanel" hidden>
+  <h2>Website recommendations</h2>
+  <p class="lede">SHEIQ sells a kit that costs £89, with a £79 refill after it. A woman spending that on a new brand needs to trust the people behind it, understand what is in the box, and see how it fits her month. These recommendations are built around those three needs, in the order we suggest doing them.</p>
+
+  <h3>Correct first: inconsistencies on the live site</h3>
+  <p class="lede s">These came up when we read the live pages against SHEIQ’s own documents. Each one can cost a sale when a careful buyer notices it.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Where</th><th>What we found</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Entry offer price</b></td><td class="w">The home page showed £45 for the morning ritual. The Growth Map confirms £38.</td><td class="w">Update the site to the confirmed price.</td></tr>
+      <tr><td class="nw"><b>Price per day</b></td><td class="w">The kit page says £89 is “about £2.82 a day”. £2.82 a day matches £79 over 28 days. £89 is about £3.18.</td><td class="w">Correct the per-day figure for each price shown.</td></tr>
+      <tr><td class="nw"><b>Blend pages</b></td><td class="w">Essence AM is described both as a beverage and as capsules, its ingredient list matches Radiate’s, Radiate shows one capsule in one place and two in another, and Ignite carries bone claims that appear copied from Elevate.</td><td class="w">Re-check each blend page against the final formulation and authorised claims.</td></tr>
+      <tr><td class="nw"><b>Reviews</b></td><td class="w">The home page shows 4.90★ from 10 reviews. The kit page shows “No reviews”.</td><td class="w">Show the same verified reviews on both, with dates.</td></tr>
+      <tr><td class="nw"><b>Returns and guarantee</b></td><td class="w">The kit page covers delivery only.</td><td class="w">Add a returns and satisfaction policy beside the buy button.</td></tr>
+      <tr><td class="nw"><b>Terminology</b></td><td class="w">The site says “supplement kit” and “capsules”. The brand documents say “Ritual Kit” and “blends”. The App page mentions SHEIQ AI™, while the Growth Map treats guided Aura and AI as future.</td><td class="w">Align copy to confirmed current products. Remove the “CAP-safe” label as a customer-facing claim.</td></tr>
+      <tr><td class="nw"><b>App access</b></td><td class="w">The one-time kit page says 60 days of App access. Other pages say 30 days or the plan period.</td><td class="w">State one clear access term per offer.</td></tr>
+    </tbody></table></div>
+
+  <h3>Information that builds credibility for a kit</h3>
+  <div class="grid g3">
+    <div class="card"><h4>The people behind it</h4><p>Photos, credentials and a short note from the consultant gynaecologist and the UK-registered pharmacist, on the kit page and not only the About page. What each of them did on the product.</p></div>
+    <div class="card"><h4>What is in each blend</h4><p>For every blend: days, serving, ingredients, amounts per serving, the authorised nutrient claims and who it is not for. One consistent layout across all four.</p></div>
+    <div class="card"><h4>How the month works</h4><p>A simple 28-day graphic: Essence AM every morning, Elevate, Ignite and Radiate by phase, with the App matching each day. Explain what “day 1” means for a woman without a period.</p></div>
+    <div class="card"><h4>What arrives</h4><p>The hatbox, four reusable canisters and four refill pouches, with real photos and a short unboxing video. State delivery time, packaging and the note inside.</p></div>
+    <div class="card"><h4>Proof from real users</h4><p>Verified reviews with dates, photos and the woman’s first name. Early feedback only where consent is documented.</p></div>
+    <div class="card"><h4>Safety and fit</h4><p>A plain FAQ: works alongside HRT, anticoagulants and vitamin K2, pregnancy and breastfeeding, allergens, GP questions. Link the safety and red-flag guidance.</p></div>
+    <div class="card"><h4>Risk reversal</h4><p>Cancel in a minute, no minimum term, and a clear returns or satisfaction policy. Price per day and what is included at each price.</p></div>
+    <div class="card"><h4>Sample GP-ready notes</h4><p>Show a real example page from the App. It is the proof of the claim competitors cannot make.</p></div>
+    <div class="card"><h4>Independent signals</h4><p>Press mentions, third-party assurance and manufacturing standards, once SHEIQ holds them and is allowed to show them.</p></div>
+  </div>
+
+  <h3>Navigation and visuals</h3>
+  <div class="grid g2">
+    <div class="card">
+      <span class="pill">Navigation</span>
+      <ul style="margin-top:12px">
+        <li><b>Five top-level links:</b> Ritual Kit, App, Clarity Quotient™, Learn, About. Move Science, Partner with us, Sign in and Orders to a secondary row or the footer.</li>
+        <li><b>One primary button</b> on every page: “Discover your Clarity Quotient™”, with “Begin the complete ritual” as the second.</li>
+        <li><b>Sticky buy bar</b> on the kit page for mobile.</li>
+        <li><b>Quiz results link</b> straight to the kit page with the woman’s archetype carried across.</li>
+        <li><b>Learn articles</b> end with the connected ritual and a path to the quiz or kit.</li>
+        <li><b>Search and breadcrumbs</b> on Learn, which is a large library.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill g">Visuals</span>
+      <ul style="margin-top:12px">
+        <li><b>Hatbox hero</b> with the four canisters laid out in order of the month.</li>
+        <li><b>Phase symbols</b> (moon or phase marks) used the same way on the site, the pack and the App.</li>
+        <li><b>Real women aged 40 to 60</b> in calm, natural settings. Avoid clinical stock images and anything that suggests decline.</li>
+        <li><b>App screens</b> in context: Emotional Forecast, a GP-ready note, a Reflections letter.</li>
+        <li><b>Short product video</b> as the first item in the kit page gallery.</li>
+        <li><b>Calm layout:</b> generous spacing and restrained type, as the brand voice asks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Page by page</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Page</th><th>Must-haves</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Clarity Quotient™ landing</b></td><td class="w">One promise, 2 minutes, 15 questions, privacy and consent in plain words, WhatsApp and email options as separate choices, a progress bar, and one question per screen on mobile.</td><td class="w">Most Meta traffic is mobile. Fewer fields and clear consent raise completion.</td></tr>
+      <tr><td class="nw"><b>Kit product page</b></td><td class="w">Video first, three benefits, price per day, what arrives, the 28-day graphic, clinicians, reviews, FAQ, returns policy, sticky buy button.</td><td class="w">This is where the £89 decision is made.</td></tr>
+      <tr><td class="nw"><b>Offer choice</b></td><td class="w">Three options side by side: £38 morning ritual, £89 complete ritual (marked most recommended), £99 one-time. Say exactly what each includes.</td><td class="w">Clear options reduce hesitation and set up the £25 credit path.</td></tr>
+      <tr><td class="nw"><b>Cart and checkout</b></td><td class="w">Cart drawer, delivery and VAT shown as included, Apple Pay, Google Pay and Shop Pay, cancel-anytime and returns beside the pay button, no surprise charges.</td><td class="w">Fewer steps and visible reassurance cut drop-off.</td></tr>
+      <tr><td class="nw"><b>Thank-you page</b></td><td class="w">Download the App, what happens next, first-week guide, and the Founding Circle invitation.</td><td class="w">Starts retention on day zero.</td></tr>
+    </tbody></table></div>
+
+  <h3>Suggested build order across the 30 days</h3>
+  <div class="tw"><table>
+    <thead><tr><th>When</th><th>What ships</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Week 1</b></td><td>Correct the inconsistencies above. Add reviews, returns policy and the clinician block to the kit page.</td></tr>
+      <tr><td class="nw"><b>Week 2</b></td><td>28-day graphic, what-arrives section, sample GP-ready notes and the FAQ.</td></tr>
+      <tr><td class="nw"><b>Week 3</b></td><td>Clarity Quotient™ landing page and consent flow, plus the quiz-to-kit link by archetype.</td></tr>
+      <tr><td class="nw"><b>Week 4</b></td><td>Navigation clean-up and offer choice section. Review conversion data.</td></tr>
+    </tbody></table></div>
+  <p class="note">Metrics to watch for each change: quiz completion rate, add-to-cart rate, checkout start rate, cart-to-purchase rate and mobile load time.</p>
+</section>
+
+<!-- ============ 6. FUNNEL ============ -->
+<section class="panel" id="p-funnel" role="tabpanel" hidden>
+  <h2>Funnel strategy</h2>
+  <p class="lede">Two routes lead to the same sale. The questionnaire route suits women who need recognition before they buy. The direct route suits women who are already close to a decision. Both run on Meta and both feed the retention flows in Tab 7.</p>
+
+  <div class="tier"><span class="pill">Funnel A</span><h3>Website questionnaire</h3></div>
+  <p class="lede s">Ads → Website landing page → Questionnaire → Fills up basic details → Nurturing on WhatsApp and email → Closed</p>
+  <div class="flow f5">
+    <div class="step"><span class="pill tag">Step 1</span><h4>Ads</h4><p>Personalised TOF reels for each focus group, ending on one promise: “Discover your Clarity Quotient™”. Free and 2 minutes.</p></div>
+    <div class="step"><span class="pill tag">Step 2</span><h4>Website landing page</h4><p>A dedicated quiz landing page, not the home page. One promise, how it works, privacy note, one button.</p></div>
+    <div class="step"><span class="pill tag">Step 3</span><h4>Questionnaire</h4><p>15 questions across 7 domains, one per screen. Ends with her score, zone and archetype.</p></div>
+    <div class="step"><span class="pill tag">Step 4</span><h4>Basic details</h4><p>Name, email and, as a separate choice, WhatsApp number. Clear consent for each channel, explained in plain words.</p></div>
+    <div class="step"><span class="pill tag">Step 5</span><h4>Nurture and close</h4><p>Result card and 3-step plan by email, a personal WhatsApp follow-up, then the right offer for her archetype. Closed when she orders.</p></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Stage</th><th>What it must do</th><th>What we measure</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Ads</b></td><td class="w">Create recognition with a named moment, not a feature list. Use the personal-attribute-safe wording from Tab 3.</td><td class="w">Thumb-stop rate, watch-through, click-through rate</td></tr>
+      <tr><td class="nw"><b>Landing page</b></td><td class="w">Match the ad’s moment in the headline. Load fast on mobile. One button.</td><td class="w">Landing page view to quiz start rate</td></tr>
+      <tr><td class="nw"><b>Questionnaire</b></td><td class="w">Feel like a conversation, not a form. Show progress. Never ask more than needed.</td><td class="w">Quiz start to completion rate, drop-off by question</td></tr>
+      <tr><td class="nw"><b>Basic details</b></td><td class="w">Offer the result in return for the details, with separate consent for email and WhatsApp. Quiz answers can reveal health information, so the privacy wording must say how they are used.</td><td class="w">Detail capture rate, WhatsApp opt-in rate</td></tr>
+      <tr><td class="nw"><b>Nurture</b></td><td class="w">Deliver the result at once, then education and a gentle next step. See Tab 7 for the sequence.</td><td class="w">Email and WhatsApp reply and click rates, lead to purchase rate, time to purchase</td></tr>
+      <tr><td class="nw"><b>Closed</b></td><td class="w">Route her to the £38 entry, the £89 complete ritual or the free App, according to her signals.</td><td class="w">Cost per quiz completion, cost per purchase, revenue per lead</td></tr>
+    </tbody></table></div>
+
+  <div class="tier"><span class="pill g">Funnel B</span><h3>Direct website sales</h3></div>
+  <p class="lede s">Ads → Website product page → Add to cart → Payment</p>
+  <div class="flow">
+    <div class="step"><span class="pill g tag">Step 1</span><h4>Ads</h4><p>Reviews, testimonials and UGC through ASC, and retargeting for visitors, engagers, video viewers and abandoners.</p></div>
+    <div class="step"><span class="pill g tag">Step 2</span><h4>Product page</h4><p>The Ritual Kit page: video, clinicians, what arrives, the 28-day graphic, reviews, FAQ and returns policy.</p></div>
+    <div class="step"><span class="pill g tag">Step 3</span><h4>Add to cart</h4><p>Cart drawer with the chosen offer, delivery and VAT included, price per day and cancel-anytime.</p></div>
+    <div class="step"><span class="pill g tag">Step 4</span><h4>Payment</h4><p>Apple Pay, Google Pay, Shop Pay, PayPal and cards. Order confirmation leads straight to the App.</p></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Stage</th><th>What it must do</th><th>What we measure</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Ads</b></td><td class="w">Prove one value per ad: the system, the GP-ready notes, the morning ritual. Match each ad to its landing page.</td><td class="w">Click-through rate, cost per landing page view</td></tr>
+      <tr><td class="nw"><b>Product page</b></td><td class="w">Answer the three questions: who made this, what exactly is in it, what if it is not for me.</td><td class="w">Add-to-cart rate, scroll depth, video plays</td></tr>
+      <tr><td class="nw"><b>Add to cart</b></td><td class="w">Make the offer clear. Show £38, £89 and £99 as distinct choices, never mixed.</td><td class="w">Checkout start rate, offer mix</td></tr>
+      <tr><td class="nw"><b>Payment</b></td><td class="w">Remove friction and surprises. Saved wallets and clear terms.</td><td class="w">Cart-to-purchase rate, cost per purchase, AOV</td></tr>
+    </tbody></table></div>
+
+  <h3>Which funnel for which woman</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Funnel A: she needs to be understood first</h4><p>Cold audiences from focus groups 1, 2 and 5. The quiz gives her recognition and gives SHEIQ a contact to nurture on WhatsApp and email, so cost is spread across a longer relationship.</p></div>
+    <div class="card"><h4>Funnel B: she is ready to decide</h4><p>Warm audiences, reviews and testimonial ads, and focus groups 3, 4 and 6. A shorter path with higher intent. Abandoners from both funnels re-enter through the urgency campaign.</p></div>
+  </div>
+  <div class="callout"><p><b>How this ties to the 30-day plan.</b> The plan optimises all three campaigns for Purchase. The founder-video TOF campaign can send some traffic to the quiz and some to the kit page, and we recommend testing both in the first two weeks. To judge Funnel A fairly, we also track quiz completions and lead-to-purchase over a longer window than seven days.</p></div>
+
+  <h3>Tracking to set up before launch</h3>
+  <ul>
+    <li>Meta Pixel and server-side events for ViewContent, quiz start, quiz complete (as a Lead), AddToCart, InitiateCheckout and Purchase.</li>
+    <li>UTM tags by focus group, archetype and ad, so each hook can be tied to revenue.</li>
+    <li>Consent and opt-in captured and stored for email, WhatsApp and SMS, in line with UK rules.</li>
+  </ul>
+</section>
+<!-- ============ 7. RETENTION ============ -->
+<section class="panel" id="p-retention" role="tabpanel" hidden>
+  <h2>Retention marketing</h2>
+  <p class="lede">Retention does three jobs for SHEIQ. It turns women who completed the questionnaire into customers, it recovers women who nearly bought, and it keeps buyers on the monthly ritual. All three cost less than finding a new customer on Meta.</p>
+
+  <div class="card tint">
+    <p class="eyebrow">Recommended setup (to confirm against SHEIQ’s current tools)</p>
+    <h4>Shopify store data, email and SMS flows, and WhatsApp Business messaging</h4>
+    <p>One platform holds the customer list, quiz answers and order data. Email and SMS flows run from it, and WhatsApp runs through an approved Business API provider with pre-approved message templates. Every message goes only to women who opted in to that channel.</p>
+  </div>
+
+  <h3>Part 1: Nurture women who filled in the questionnaire</h3>
+  <p class="lede s">The goal is to move a woman from “that sounds like me” to her first purchase without pressure. Content changes by archetype. The sequence stops after two messages with no engagement and moves her to the monthly email.</p>
+  <div class="flow f5">
+    <div class="step"><h4>WhatsApp</h4><p>Personal and two-way. Short messages, a person replies. Best for the follow-up after the result and for questions about the kit.</p></div>
+    <div class="step"><h4>Email</h4><p>Longer and visual. The result card, plan, Learn articles, reviews and the sourcing story.</p></div>
+    <div class="step"><h4>SMS</h4><p>Very short and used sparingly, for dated reminders and order updates, only with SMS consent.</p></div>
+    <div class="step"><h4>Archetype</h4><p>Dawn Seeker, Flame Keeper, Horizon Drifter, Storm Dancer or Twilight Keeper. Each gets its own articles and its own first ritual.</p></div>
+    <div class="step"><h4>Human reply</h4><p>A named team member answers WhatsApp questions, with no medical advice and a clear route to her GP for anything clinical.</p></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>When</th><th>Channel</th><th>Message</th><th>Goal</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Straight away</b></td><td class="nw">Email</td><td class="w">Her result card, score, zone and archetype, with the 3-step plan (Awaken, Nourish, Drift) written as a personal note.</td><td class="w">Deliver what she was promised and prove the value.</td></tr>
+      <tr><td class="nw"><b>+10 minutes</b></td><td class="nw">WhatsApp</td><td class="w">A warm hello, “your result is in your inbox”, and an invitation to reply if she wants help making sense of it.</td><td class="w">Open a conversation.</td></tr>
+      <tr><td class="nw"><b>Day 1</b></td><td class="nw">Email</td><td class="w">What her archetype pattern means, with one connected ritual to try this morning or tonight.</td><td class="w">Education that leads to action.</td></tr>
+      <tr><td class="nw"><b>Day 2</b></td><td class="nw">WhatsApp</td><td class="w">One short Quick Read about her biggest pressure point, with an image.</td><td class="w">Keep it light and useful.</td></tr>
+      <tr><td class="nw"><b>Day 4</b></td><td class="nw">Email</td><td class="w">The GP-ready notes story and a free App download.</td><td class="w">Bring her into the App.</td></tr>
+      <tr><td class="nw"><b>Day 6</b></td><td class="nw">Email, then WhatsApp</td><td class="w">The morning ritual: Essence AM, 30 days of the App and the £25 Welcome Kit credit, with the confirmed price and what it includes.</td><td class="w">First purchase.</td></tr>
+      <tr><td class="nw"><b>Day 9</b></td><td class="nw">Email</td><td class="w">Reviews, the clinicians behind SHEIQ and the UK-made story.</td><td class="w">Trust.</td></tr>
+      <tr><td class="nw"><b>Day 12</b></td><td class="nw">WhatsApp</td><td class="w">“Questions about the kit?” with answers on HRT, safety and how the month works.</td><td class="w">Remove the last objection.</td></tr>
+      <tr><td class="nw"><b>Day 14</b></td><td class="nw">Email, SMS if opted in</td><td class="w">Founding Circle invitation, with the founding price and its end date stated plainly.</td><td class="w">Dated, factual next step.</td></tr>
+      <tr><td class="nw"><b>Day 21 and 30</b></td><td class="nw">Email</td><td class="w">A new Learn article for her archetype, then she moves to the monthly email.</td><td class="w">Stay in touch without pushing.</td></tr>
+    </tbody></table></div>
+  <p class="note">If she clicks the kit page but does not buy, she moves to the cart recovery flow below. If she buys, the post-purchase flow takes over and nurture messages stop.</p>
+
+  <h3>Part 2: Win back women who left before paying</h3>
+  <div class="flow">
+    <div class="step"><h4>Browse abandonment</h4><p>Viewed the kit page but did not add to cart.</p></div>
+    <div class="step"><h4>Cart abandonment</h4><p>Added a kit but did not begin checkout.</p></div>
+    <div class="step"><h4>Checkout abandonment</h4><p>Began checkout but did not pay.</p></div>
+    <div class="step"><h4>Quiz but no purchase</h4><p>Completed the questionnaire and did not order after the first week.</p></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Flow</th><th>Timing</th><th>Message</th><th>Incentive</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Browse</b></td><td class="w">Email at 2 hours and 24 hours; WhatsApp at 72 hours if opted in</td><td class="w">The kit she viewed, one review and the 28-day graphic in a single image.</td><td class="w">None. Reassurance on cancel-anytime and returns.</td></tr>
+      <tr><td class="nw"><b>Cart</b></td><td class="w">WhatsApp at 30 minutes, email at 3 hours, WhatsApp at 24 hours</td><td class="w">“Your ritual is waiting.” Cart image, price per day, delivery time and return-to-cart link.</td><td class="w">The £25 credit reminder on the last message, with its end date, where the offer applies.</td></tr>
+      <tr><td class="nw"><b>Checkout</b></td><td class="w">WhatsApp at 15 minutes, 2 hours and 24 hours</td><td class="w">“Need help finishing your order?” Payment options, delivery, returns and a person to ask.</td><td class="w">No discount. Remove doubt, not add pressure.</td></tr>
+      <tr><td class="nw"><b>Quiz, no purchase</b></td><td class="w">Day 6 to day 14 of Part 1, then a final check-in at day 30</td><td class="w">Her archetype, a review from a woman with the same pattern and the first step for her.</td><td class="w">£25 credit with a stated window.</td></tr>
+    </tbody></table></div>
+
+  <h3>Part 3: Keep buyers on the monthly ritual</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Flow</th><th>Trigger</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Welcome</b></td><td class="w">Order placed and shipped</td><td class="w">Order updates, App download, and what to expect when the hatbox arrives.</td></tr>
+      <tr><td class="nw"><b>First week</b></td><td class="w">Delivered</td><td class="w">How to start with Essence AM, how to log in three taps, and a note from the team. Aim to get her into the App in 48 hours.</td></tr>
+      <tr><td class="nw"><b>Phase moments</b></td><td class="w">Start of Elevate, Ignite and Radiate</td><td class="w">A short message at each change: which blend is next and what the phase asks of her. How it works for women without a period is explained in the first message.</td></tr>
+      <tr><td class="nw"><b>Refill reminder</b></td><td class="w">About day 21 of 28</td><td class="w">Refill pouches ship for the next 28 days. Easy pause, skip or cancel. The canisters stay.</td></tr>
+      <tr><td class="nw"><b>Review request</b></td><td class="w">About day 28</td><td class="w">Ask for a verified review and a photo. Reviews feed the ads and the kit page.</td></tr>
+      <tr><td class="nw"><b>Rhythm Portrait</b></td><td class="w">Month three</td><td class="w">Her pattern summary, a Founding Circle benefit, as a reason to stay.</td></tr>
+      <tr><td class="nw"><b>Win-back</b></td><td class="w">Paused or cancelled</td><td class="w">A genuine reason to return (a new Learn series, a new App feature). Stops after two attempts.</td></tr>
+    </tbody></table></div>
+
+  <h3>Part 4: Monthly updates and offers</h3>
+  <p class="lede s">Each month carries one update and, where SHEIQ approves it, one offer. All offers are stated plainly with an end date.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Month</th><th>Broadcast theme</th><th>Offer idea (needs SHEIQ approval)</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Nov 2026</b></td><td class="w">Darker evenings and Radiate; a calm answer to Black Friday</td><td class="w">£25 credit window with an end date</td></tr>
+      <tr><td class="nw"><b>Dec 2026</b></td><td class="w">Gifting and hosting while tired</td><td class="w">Gift-by date for Christmas delivery, gift note</td></tr>
+      <tr><td class="nw"><b>Jan 2027</b></td><td class="w">“Not a resolution. A rhythm.” Morning ritual</td><td class="w">Essence AM morning ritual step</td></tr>
+      <tr><td class="nw"><b>Feb 2027</b></td><td class="w">Time to Talk Day; GP-ready notes</td><td class="w">Invitation to a Rhythm Conversation</td></tr>
+      <tr><td class="nw"><b>Mar 2027</b></td><td class="w">Women’s Day, Mothering Sunday, World Sleep Day</td><td class="w">Gift from a daughter, Drift and sleep series</td></tr>
+      <tr><td class="nw"><b>Apr 2027</b></td><td class="w">Stress Awareness Month; first-year story</td><td class="w">Reminder of the founding price end date</td></tr>
+    </tbody></table></div>
+
+  <h3>What we track</h3>
+  <div class="grid g4">
+    <div class="kpi t"><b>Lead-to-purchase</b><span>Share of quiz completers who order, by archetype</span></div>
+    <div class="kpi t"><b>Opt-in rate</b><span>Email and WhatsApp consent at the questionnaire</span></div>
+    <div class="kpi t"><b>Recovery rate</b><span>Abandoned carts and checkouts that convert</span></div>
+    <div class="kpi t"><b>Repeat rate</b><span>Buyers who refill. The projection assumes 10% rising to 20%.</span></div>
+  </div>
+  <div class="callout warn"><p><b>Consent and privacy.</b> Questionnaire answers can reveal health information, so the result page should state how answers are used and ask for clear opt-in to email and WhatsApp, as separate choices. UK data protection and marketing rules apply to every channel. WhatsApp templates need Meta approval. Messages carry no health claims beyond authorised wording, and no message promises to change how a woman feels. SHEIQ should confirm the wording with its compliance adviser.</p></div>
+</section>
+
+<!-- ============ 8. NEXT 30 DAYS ============ -->
+<section class="panel" id="p-plan" role="tabpanel" hidden>
+  <h2>Next 30 days plan</h2>
+  <p class="lede">A Meta-led first month in the UK, built to learn which focus groups and angles sell the Ritual Kit and the £38 morning ritual. All figures come from the SHEIQ 30-day plan supplied by Emveto.</p>
+
+  <div class="grid g4">
+    <div class="kpi"><b>£3,000</b><span>Monthly budget (£100 a day)</span></div>
+    <div class="kpi"><b>47</b><span>Expected purchases</span></div>
+    <div class="kpi"><b>£2,841</b><span>Expected revenue at £60 AOV</span></div>
+    <div class="kpi"><b>0.95x</b><span>Blended ROAS at £63 CAC</span></div>
+  </div>
+
+  <h3>Campaign plan</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Platform</th><th>Audiences</th><th>Funnel</th><th>Campaign type</th><th>Media type</th><th>KPI</th><th class="n">Daily budget</th><th class="n">Monthly budget</th><th class="n">AOV</th><th class="n">CAC</th><th class="n">Conversions</th><th class="n">Revenue</th><th class="n">ROAS</th></tr></thead>
+    <tbody><tr><td class="nw">Meta</td><td class="w">Location: United Kingdom<br>Age group: 40 to 55<br>Gender: Women<br><br>1. Working professionals<br>2. Fitness<br>3. Adv+ audience<br>4. Healthy habits</td><td class="nw"><b>TOF</b><br><span class="small">Interest and behaviour based</span></td><td class="w">Founder videos: personalised ads (excluding custom audiences)</td><td class="nw">Reels</td><td class="nw">Purchase</td><td class="n">£40</td><td class="n">£1,200</td><td class="n">£60</td><td class="n">£72</td><td class="n">17</td><td class="n">£1,000</td><td class="n">0.83</td></tr><tr><td class="nw">Meta</td><td class="w">As above</td><td class="nw"><b>ASC</b><br><span class="small">Interest based</span></td><td class="w">Reviews + testimonials + UGC</td><td class="nw">Reels<br>Statics</td><td class="nw">Purchase</td><td class="n">£40</td><td class="n">£1,200</td><td class="n">£60</td><td class="n">£66</td><td class="n">18</td><td class="n">£1,091</td><td class="n">0.91</td></tr><tr><td class="nw">Meta</td><td class="w">1. Website visitors<br>2. Social media engagers<br>3. Video viewers<br>4. Abandoned cart users<br>5. Abandoned checkout users</td><td class="nw"><b>MOF + BOF</b></td><td class="w">Urgency comms</td><td class="nw">Offer carousel<br>Offer static<br>Offer catalog</td><td class="nw">Purchase</td><td class="n">£20</td><td class="n">£600</td><td class="n">£60</td><td class="n">£48</td><td class="n">13</td><td class="n">£750</td><td class="n">1.25</td></tr><tr class="tot"><td>Total</td><td></td><td></td><td></td><td></td><td></td><td class="n">£100</td><td class="n">£3,000</td><td class="n">£60</td><td class="n">£63.36</td><td class="n">47</td><td class="n">£2,841</td><td class="n">0.95</td></tr></tbody></table></div>
+  <p class="note">Conversions are rounded for each campaign, so the rows add to 48 against 47 in the total row. Revenue rows add to the £2,841 total.</p>
+
+  <h3>Where the budget goes</h3>
+  <div class="bar" role="img" aria-label="Budget split: TOF founder videos 40 percent, ASC reviews and UGC 40 percent, MOF plus BOF urgency 20 percent">
+    <i class="c1" style="width:40.00%"></i><i class="c2" style="width:40.00%"></i><i class="c4" style="width:20.00%"></i>
+  </div>
+  <div class="legend">
+    <span style="--c:var(--accent)">TOF founder videos: £1,200 (40%)</span>
+    <span style="--c:var(--green)">ASC reviews + UGC: £1,200 (40%)</span>
+    <span style="--c:var(--violet)">MOF + BOF urgency: £600 (20%)</span>
+  </div>
+
+  <h3>How to read the plan</h3>
+  <div class="grid g2">
+    <div class="card"><h4>A learning month</h4><p>At a £60 AOV and a £63 blended CAC, first-order revenue of £2,841 comes close to, but does not cover, the £3,000 ad spend (0.95x). Month one tests which hooks and focus groups work. Revenue from repeat orders starts in month two, and the 6-month tab shows how that lifts overall ROAS.</p></div>
+    <div class="card"><h4>Retargeting is the most efficient line</h4><p>The urgency campaign shows the lowest CAC (£48) and the best ROAS (1.25x) on 20% of the budget. It depends on enough visitors, quiz completers and abandoners, so we check it at day 10 and move budget if volume is short.</p></div>
+    <div class="card"><h4>What £60 AOV tells us</h4><p>The £60 average sits between the £38 morning ritual and the £89 Welcome Kit, so the plan assumes a mix of both. If more buyers choose the £89 kit, ROAS rises without more spend. We track the offer mix from week one.</p></div>
+    <div class="card"><h4>Quiz leads sit outside these numbers</h4><p>All three campaigns are optimised for Purchase. Women who complete the questionnaire and buy later through WhatsApp and email are not captured in the 30-day figures, so they show up as extra revenue in the retention reports.</p></div>
+  </div>
+
+  <h3>Week by week</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Week</th><th>Focus</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>Week 1</b></td><td class="w">Set up and launch</td><td class="w">Check Pixel and server events, correct the website inconsistencies (Tab 5), and set up the questionnaire landing page and consent. Launch founder videos and ASC with the first reels from the six focus groups. Build the retargeting audiences.</td></tr>
+      <tr><td class="nw"><b>Week 2</b></td><td class="w">First read</td><td class="w">Review day 7 and day 10 results. Pause ads that spent about twice the target CAC (around £125) with no purchase. Add new concepts for the groups that respond. Switch on the quiz nurture and cart recovery flows.</td></tr>
+      <tr><td class="nw"><b>Week 3</b></td><td class="w">Scale what works</td><td class="w">Shift budget to the best angles. Launch the urgency campaign with dated, factual offers. Move reviews and UGC into ads.</td></tr>
+      <tr><td class="nw"><b>Week 4</b></td><td class="w">Readout</td><td class="w">Day 30 report: results by focus group, creative, funnel stage and offer mix, with a recommendation for month two.</td></tr>
+    </tbody></table></div>
+</section>
+<!-- ============ 9. PROJECTIONS ============ -->
+<section class="panel" id="p-proj" role="tabpanel" hidden>
+  <h2>6-month projections</h2>
+  <p class="lede">The plan scales spend gradually from £3,000 to £3,829 a month as creative learning lowers the cost of winning an order, order value rises and repeat buying builds. All figures come from the SHEIQ 6-month projection supplied by Emveto.</p>
+
+  <div class="grid g4">
+    <div class="kpi"><b>£20,407</b><span>Total ad spend, Nov to Apr</span></div>
+    <div class="kpi"><b>£46,990</b><span>Total sales, including repeat orders</span></div>
+    <div class="kpi"><b>2.30x</b><span>Overall ROAS across six months</span></div>
+    <div class="kpi"><b>573</b><span>First-order transactions</span></div>
+  </div>
+
+  <h3>Month by month</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Metric</th><th class="n">Nov 2026</th><th class="n">Dec 2026</th><th class="n">Jan 2027</th><th class="n">Feb 2027</th><th class="n">Mar 2027</th><th class="n">Apr 2027</th></tr></thead>
+    <tbody><tr><td class="nw"><b>Ad spend</b></td><td class="n">£3,000</td><td class="n">£3,150</td><td class="n">£3,308</td><td class="n">£3,473</td><td class="n">£3,647</td><td class="n">£3,829</td></tr><tr><td class="nw"><b>First-order revenue</b></td><td class="n">£2,841</td><td class="n">£4,474</td><td class="n">£6,891</td><td class="n">£8,441</td><td class="n">£8,460</td><td class="n">£9,920</td></tr><tr><td class="nw"><b>First-order ROAS</b></td><td class="n">0.95</td><td class="n">1.42</td><td class="n">2.08</td><td class="n">2.43</td><td class="n">2.32</td><td class="n">2.59</td></tr><tr><td class="nw"><b>Transactions</b></td><td class="n">47</td><td class="n">71</td><td class="n">99</td><td class="n">116</td><td class="n">111</td><td class="n">129</td></tr><tr><td class="nw"><b>CAC</b></td><td class="n">£63</td><td class="n">£44</td><td class="n">£33</td><td class="n">£30</td><td class="n">£33</td><td class="n">£30</td></tr><tr><td class="nw"><b>AOV</b></td><td class="n">£60</td><td class="n">£63</td><td class="n">£69</td><td class="n">£73</td><td class="n">£76</td><td class="n">£77</td></tr><tr><td class="nw"><b>Repeat rate</b></td><td class="n">0%</td><td class="n">10%</td><td class="n">12%</td><td class="n">15%</td><td class="n">17%</td><td class="n">20%</td></tr><tr><td class="nw"><b>Repeat sales</b></td><td class="n">£0</td><td class="n">£447</td><td class="n">£827</td><td class="n">£1,266</td><td class="n">£1,438</td><td class="n">£1,984</td></tr><tr class="tot"><td class="nw"><b>Total sales</b></td><td class="n">£2,841</td><td class="n">£4,922</td><td class="n">£7,718</td><td class="n">£9,707</td><td class="n">£9,898</td><td class="n">£11,904</td></tr><tr class="tot"><td class="nw"><b>Overall ROAS</b></td><td class="n">0.95</td><td class="n">1.56</td><td class="n">2.33</td><td class="n">2.80</td><td class="n">2.71</td><td class="n">3.11</td></tr></tbody></table></div>
+  <p class="note">First-order ROAS counts revenue from first orders only. Overall ROAS adds repeat sales. In the source file, AOV and repeat sales carry a rupee sign while every other money figure is in pounds. We have shown them in pounds, consistent with the rest of the plan; please confirm.</p>
+
+  <h3>The trend</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Sales against ad spend</h4>
+      <div class="legend" style="margin-bottom:6px"><span style="--c:var(--accent)">First-order revenue</span><span style="--c:var(--gold)">Repeat sales</span><span style="--c:var(--green)">Ad spend (line)</span></div><svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Stacked first-order and repeat sales per month against ad spend: sales rise from £2.8k in November to £11.9k in April while spend rises from £3.0k to £3.8k" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="48" x2="506" y1="236.0" y2="236.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="240.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£0</text><line x1="48" x2="506" y1="181.5" y2="181.5" style="stroke:var(--line);stroke-width:1"/><text x="42" y="185.5" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£3,000</text><line x1="48" x2="506" y1="127.0" y2="127.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="131.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£6,000</text><line x1="48" x2="506" y1="72.5" y2="72.5" style="stroke:var(--line);stroke-width:1"/><text x="42" y="76.5" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£9,000</text><line x1="48" x2="506" y1="18.0" y2="18.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="22.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£12,000</text><rect x="69.2" y="184.4" width="34" height="51.6" rx="3" style="fill:var(--accent)"/><text x="86.2" y="178.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£2.8k</text><rect x="145.5" y="154.7" width="34" height="81.3" rx="3" style="fill:var(--accent)"/><rect x="145.5" y="146.6" width="34" height="8.1" rx="3" style="fill:var(--gold)"/><text x="162.5" y="140.6" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£4.9k</text><rect x="221.8" y="110.8" width="34" height="125.2" rx="3" style="fill:var(--accent)"/><rect x="221.8" y="95.8" width="34" height="15.0" rx="3" style="fill:var(--gold)"/><text x="238.8" y="89.8" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£7.7k</text><rect x="298.1" y="82.7" width="34" height="153.3" rx="3" style="fill:var(--accent)"/><rect x="298.1" y="59.7" width="34" height="23.0" rx="3" style="fill:var(--gold)"/><text x="315.1" y="53.7" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£9.7k</text><rect x="374.4" y="82.3" width="34" height="153.7" rx="3" style="fill:var(--accent)"/><rect x="374.4" y="56.2" width="34" height="26.1" rx="3" style="fill:var(--gold)"/><text x="391.4" y="50.2" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£9.9k</text><rect x="450.7" y="55.8" width="34" height="180.2" rx="3" style="fill:var(--accent)"/><rect x="450.7" y="19.7" width="34" height="36.0" rx="3" style="fill:var(--gold)"/><text x="467.7" y="13.7" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£11.9k</text><polyline points="86.2,181.5 162.5,178.8 238.8,175.9 315.1,172.9 391.4,169.7 467.7,166.4" fill="none" style="stroke:var(--green);stroke-width:2.5"/><circle cx="86.2" cy="181.5" r="4" style="fill:var(--green)"/><circle cx="162.5" cy="178.8" r="4" style="fill:var(--green)"/><circle cx="238.8" cy="175.9" r="4" style="fill:var(--green)"/><circle cx="315.1" cy="172.9" r="4" style="fill:var(--green)"/><circle cx="391.4" cy="169.7" r="4" style="fill:var(--green)"/><circle cx="467.7" cy="166.4" r="4" style="fill:var(--green)"/><text x="86.2" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Nov</text><text x="162.5" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Dec</text><text x="238.8" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Jan</text><text x="315.1" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Feb</text><text x="391.4" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Mar</text><text x="467.7" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Apr</text></svg></div>
+    <div class="card"><h4>ROAS: first order and overall</h4>
+      <div class="legend" style="margin-bottom:6px"><span style="--c:var(--accent)">First-order ROAS</span><span style="--c:var(--gold)">Overall ROAS</span></div><svg viewBox="0 0 520 270" width="100%" role="img" aria-label="First-order ROAS rises from 0.95 to 2.59 and overall ROAS including repeat sales from 0.95 to 3.11" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="48" x2="506" y1="236.0" y2="236.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="240.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">0x</text><line x1="48" x2="506" y1="168.9" y2="168.9" style="stroke:var(--line);stroke-width:1"/><text x="42" y="172.9" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">1x</text><line x1="48" x2="506" y1="101.8" y2="101.8" style="stroke:var(--line);stroke-width:1"/><text x="42" y="105.8" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">2x</text><line x1="48" x2="506" y1="34.8" y2="34.8" style="stroke:var(--line);stroke-width:1"/><text x="42" y="38.8" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">3x</text><line x1="48" x2="506" y1="168.9" y2="168.9" style="stroke:var(--bad);stroke-width:1.5;stroke-dasharray:5 4"/><text x="506" y="163.9" text-anchor="end" style="fill:var(--bad);font:700 11.5px Figtree,sans-serif">break-even 1.0x</text><polyline points="86.2,172.3 162.5,140.8 238.8,96.5 315.1,73.0 391.4,80.4 467.7,62.3" fill="none" style="stroke:var(--accent);stroke-width:2.5"/><circle cx="86.2" cy="172.3" r="4" style="fill:var(--accent)"/><text x="86.2" y="189.3" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">0.95</text><circle cx="162.5" cy="140.8" r="4" style="fill:var(--accent)"/><text x="162.5" y="157.8" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">1.42</text><circle cx="238.8" cy="96.5" r="4" style="fill:var(--accent)"/><text x="238.8" y="113.5" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.08</text><circle cx="315.1" cy="73.0" r="4" style="fill:var(--accent)"/><text x="315.1" y="90.0" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.43</text><circle cx="391.4" cy="80.4" r="4" style="fill:var(--accent)"/><text x="391.4" y="97.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.32</text><circle cx="467.7" cy="62.3" r="4" style="fill:var(--accent)"/><text x="467.7" y="79.3" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.59</text><polyline points="86.2,172.3 162.5,131.4 238.8,79.7 315.1,48.2 391.4,54.2 467.7,27.4" fill="none" style="stroke:var(--gold);stroke-width:2.5"/><circle cx="86.2" cy="172.3" r="4" style="fill:var(--gold)"/><text x="86.2" y="163.3" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">0.95</text><circle cx="162.5" cy="131.4" r="4" style="fill:var(--gold)"/><text x="162.5" y="122.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">1.56</text><circle cx="238.8" cy="79.7" r="4" style="fill:var(--gold)"/><text x="238.8" y="70.7" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.33</text><circle cx="315.1" cy="48.2" r="4" style="fill:var(--gold)"/><text x="315.1" y="39.2" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.80</text><circle cx="391.4" cy="54.2" r="4" style="fill:var(--gold)"/><text x="391.4" y="45.2" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">2.71</text><circle cx="467.7" cy="27.4" r="4" style="fill:var(--gold)"/><text x="467.7" y="18.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">3.11</text><text x="86.2" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Nov</text><text x="162.5" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Dec</text><text x="238.8" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Jan</text><text x="315.1" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Feb</text><text x="391.4" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Mar</text><text x="467.7" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Apr</text></svg></div>
+    <div class="card"><h4>Cost to win an order and order value</h4>
+      <div class="legend" style="margin-bottom:6px"><span style="--c:var(--green)">CAC</span><span style="--c:var(--accent)">AOV</span></div><svg viewBox="0 0 520 270" width="100%" role="img" aria-label="Cost to win an order falls from £63 to £30 while average order value rises from £60 to £77" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="48" x2="506" y1="236.0" y2="236.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="240.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£0</text><line x1="48" x2="506" y1="163.3" y2="163.3" style="stroke:var(--line);stroke-width:1"/><text x="42" y="167.3" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£30</text><line x1="48" x2="506" y1="90.7" y2="90.7" style="stroke:var(--line);stroke-width:1"/><text x="42" y="94.7" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£60</text><line x1="48" x2="506" y1="18.0" y2="18.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="22.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">£90</text><polyline points="86.2,83.4 162.5,129.4 238.8,156.1 315.1,163.3 391.4,156.1 467.7,163.3" fill="none" style="stroke:var(--green);stroke-width:2.5"/><circle cx="86.2" cy="83.4" r="4" style="fill:var(--green)"/><text x="86.2" y="66.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£63</text><circle cx="162.5" cy="129.4" r="4" style="fill:var(--green)"/><text x="162.5" y="146.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£44</text><circle cx="238.8" cy="156.1" r="4" style="fill:var(--green)"/><text x="238.8" y="173.1" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£33</text><circle cx="315.1" cy="163.3" r="4" style="fill:var(--green)"/><text x="315.1" y="180.3" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£30</text><circle cx="391.4" cy="156.1" r="4" style="fill:var(--green)"/><text x="391.4" y="173.1" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£33</text><circle cx="467.7" cy="163.3" r="4" style="fill:var(--green)"/><text x="467.7" y="180.3" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£30</text><polyline points="86.2,90.7 162.5,83.4 238.8,68.9 315.1,59.2 391.4,51.9 467.7,49.5" fill="none" style="stroke:var(--accent);stroke-width:2.5"/><circle cx="86.2" cy="90.7" r="4" style="fill:var(--accent)"/><text x="86.2" y="107.7" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£60</text><circle cx="162.5" cy="83.4" r="4" style="fill:var(--accent)"/><text x="162.5" y="74.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£63</text><circle cx="238.8" cy="68.9" r="4" style="fill:var(--accent)"/><text x="238.8" y="59.9" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£69</text><circle cx="315.1" cy="59.2" r="4" style="fill:var(--accent)"/><text x="315.1" y="50.2" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£73</text><circle cx="391.4" cy="51.9" r="4" style="fill:var(--accent)"/><text x="391.4" y="42.9" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£76</text><circle cx="467.7" cy="49.5" r="4" style="fill:var(--accent)"/><text x="467.7" y="40.5" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">£77</text><text x="86.2" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Nov</text><text x="162.5" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Dec</text><text x="238.8" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Jan</text><text x="315.1" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Feb</text><text x="391.4" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Mar</text><text x="467.7" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Apr</text></svg></div>
+    <div class="card"><h4>First orders each month</h4>
+      <div class="legend" style="margin-bottom:6px"><span style="--c:var(--violet)">Transactions</span></div><svg viewBox="0 0 520 270" width="100%" role="img" aria-label="First orders per month, 47 in November rising to 129 in April" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg"><line x1="48" x2="506" y1="236.0" y2="236.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="240.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">0</text><line x1="48" x2="506" y1="163.3" y2="163.3" style="stroke:var(--line);stroke-width:1"/><text x="42" y="167.3" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">50</text><line x1="48" x2="506" y1="90.7" y2="90.7" style="stroke:var(--line);stroke-width:1"/><text x="42" y="94.7" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">100</text><line x1="48" x2="506" y1="18.0" y2="18.0" style="stroke:var(--line);stroke-width:1"/><text x="42" y="22.0" text-anchor="end" style="fill:var(--muted);font:12px Figtree,sans-serif">150</text><rect x="69.2" y="167.7" width="34" height="68.3" rx="3" style="fill:var(--violet)"/><text x="86.2" y="161.7" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">47</text><rect x="145.5" y="132.8" width="34" height="103.2" rx="3" style="fill:var(--violet)"/><text x="162.5" y="126.8" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">71</text><rect x="221.8" y="92.1" width="34" height="143.9" rx="3" style="fill:var(--violet)"/><text x="238.8" y="86.1" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">99</text><rect x="298.1" y="67.4" width="34" height="168.6" rx="3" style="fill:var(--violet)"/><text x="315.1" y="61.4" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">116</text><rect x="374.4" y="74.7" width="34" height="161.3" rx="3" style="fill:var(--violet)"/><text x="391.4" y="68.7" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">111</text><rect x="450.7" y="48.5" width="34" height="187.5" rx="3" style="fill:var(--violet)"/><text x="467.7" y="42.5" text-anchor="middle" style="fill:var(--ink);font:700 11.5px Figtree,sans-serif">129</text><text x="86.2" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Nov</text><text x="162.5" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Dec</text><text x="238.8" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Jan</text><text x="315.1" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Feb</text><text x="391.4" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Mar</text><text x="467.7" y="258" text-anchor="middle" style="fill:var(--muted);font:12px Figtree,sans-serif">Apr</text></svg></div>
+  </div>
+
+  <h3>What drives the movement</h3>
+  <div class="grid g3">
+    <div class="card"><h4>Lower CAC: £63 to £30</h4><p>More creative variety across focus groups, a stronger kit page and reviews, and a retargeting pool that grows each month. Month one is the most expensive because there is no history to learn from.</p></div>
+    <div class="card"><h4>Higher AOV: £60 to £77</h4><p>More buyers choose the complete ritual over the morning-only entry, supported by the offer choice section, price per day and the £25 credit path.</p></div>
+    <div class="card"><h4>Repeat rate: 0% to 20%</h4><p>Refill reminders, phase messages and Founding Circle benefits in Tab 7 drive the second and third months. This is why overall ROAS (3.11x in April) runs ahead of first-order ROAS (2.59x).</p></div>
+  </div>
+  <div class="callout"><p><b>What we will report.</b> Each month: spend, first-order and overall ROAS, CAC, AOV, offer mix, repeat rate, quiz completions and quiz-to-purchase rate. Projections are targets built on the 30-day plan, not guarantees, and we revise them with real data after the first 30 days.</p></div>
+</section>
+
+<!-- ============ 10. PRE-REQUISITES ============ -->
+<section class="panel" id="p-prereq" role="tabpanel" hidden>
+  <h2>Pre-requisites</h2>
+  <p class="lede">What we need from SHEIQ for the plan to run on time. Four inputs matter most, because only the brand can supply them.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">1. Reels</h3><span class="pill r">3 to 4 a week</span></div>
+      <ul>
+        <li>3 to 4 reels every week, which is 12 to 16 across the 30 days.</li>
+        <li>Finished videos or raw footage: founder clips, product and hatbox shots, App screen recordings and customer content.</li>
+        <li>Each reel is planned for one of the six focus groups, so the mix stays varied.</li>
+        <li>Founder and clinician available for a shoot session each month.</li>
+        <li>Creators say only what is true for them. No invented lived experience.</li>
+        <li>Approvals within 24 to 48 hours, so ads go live on schedule.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">2. Meta audiences</h3><span class="pill">Uploaded and refreshed regularly</span></div>
+      <ul>
+        <li>Customer list uploaded at kick-off, then refreshed every two weeks.</li>
+        <li>Lists of purchasers, repeat buyers, quiz completers, App sign-ups and Founding Circle members, kept separate.</li>
+        <li>Website and social engagers rebuilt as data grows.</li>
+        <li>Pixel and server-side events live and checked, including the quiz completion event.</li>
+        <li>Only people with the right consent are uploaded, in line with UK data rules.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">3. Retention</h3><span class="pill g">Offers and updates every month</span></div>
+      <ul>
+        <li>A confirmed offer or value-add each month, tied to the seasonal moments in the year, with an end date.</li>
+        <li>Updates shared early: new Learn content, App features, Founding Circle moments, restock dates.</li>
+        <li>Sign-off on WhatsApp, SMS and email templates, which need Meta approval for WhatsApp.</li>
+        <li>Access for the Emveto team to the email, SMS and WhatsApp tools.</li>
+        <li>A named person to answer WhatsApp replies, within an agreed time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><h3 style="margin:0">4. Website</h3><span class="pill v">Changes as and when required</span></div>
+      <ul>
+        <li>Shopify collaborator access for the Emveto team, or a named developer with an agreed turnaround.</li>
+        <li>Willingness to ship changes on a rolling basis, starting with the corrections in Tab 5.</li>
+        <li>Approval for small monthly app costs such as reviews and the cart drawer.</li>
+        <li>A dedicated questionnaire landing page and a clear returns policy.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Also needed to launch</h3>
+    <ul>
+      <li>Confirmed prices and offer terms: £38 morning ritual, £89 Welcome Kit, £79 refill, £99 one-time, the £25 credit and what App access each includes.</li>
+      <li>A claims approval step for every ad, email and WhatsApp template, covering authorised ingredient claims, HRT-friendly wording and “first” and “only” statements.</li>
+      <li>Documented consent for any customer feedback, review or photo used in ads.</li>
+      <li>Clinician and team details cleared for use in ads and on the site.</li>
+      <li>Facebook and Instagram page access, ad account and Business Manager access, and a Shopify, GA4 and Meta Pixel check.</li>
+    </ul>
+  </div>
+
+  <div class="callout"><p><b>The short version.</b> Send us 3 to 4 reels a week, keep Meta audiences fresh, give us one offer and one update a month, and give us a route to ship website changes. Everything else in this dashboard is ours to run.</p></div>
+</section>
+
+<!-- ============ 11. COMMERCIALS ============ -->
+<section class="panel" id="p-commercials" role="tabpanel" hidden>
+  <h2>Commercials</h2>
+  <p class="lede">The monthly retainer scales with the ad spend under management. Every slab from ₹3 Lacs upward includes creatives, retention marketing and website management alongside core performance marketing.</p>
+
+  <h3>1. Performance marketing services</h3>
+  <p>Priced against total monthly ad budget under management (Meta and Google Ads combined).</p>
+  <div class="tw"><table>
+    <thead><tr><th>Ad budget slab</th><th>Monthly fee</th><th>What’s included</th></tr></thead>
+    <tbody>
+      <tr class="tot"><td class="nw">₹0 – 3 Lacs</td><td class="nw">₹40,000/mo</td><td class="w">Meta &amp; Google Ads management · reporting · campaign execution &amp; optimisation · dedicated POC + supervisor, plus retention marketing services and 30 statics + 10 video edits/month</td></tr>
+      <tr class="tot"><td class="nw">₹0 – 3 Lacs</td><td class="nw">₹45,000/mo</td><td class="w">Everything in the ₹40,000 tier, plus 10 hours of website management per month</td></tr>
+      <tr><td class="nw"><b>₹3 – 7 Lacs</b></td><td class="nw"><b>₹50,000/mo</b></td><td class="w">All base services + creatives + retention marketing services + website management</td></tr>
+      <tr><td class="nw"><b>₹7 – 10 Lacs</b></td><td class="nw"><b>₹69,000/mo</b></td><td class="w">All base services + creatives + retention marketing services + website management</td></tr>
+      <tr><td class="nw"><b>₹10 – 15 Lacs</b></td><td class="nw"><b>₹88,000/mo</b></td><td class="w">All base services + creatives + retention marketing services + website management</td></tr>
+      <tr><td class="nw"><b>₹15 – 20 Lacs</b></td><td class="nw"><b>₹1,05,000/mo</b></td><td class="w">All base services + creatives + retention marketing services + website management</td></tr>
+      <tr><td class="nw"><b>₹20+ Lacs</b></td><td class="nw"><b>Custom pricing</b></td><td class="w">Scoped individually based on budget, channel mix, creative volume and website management needs</td></tr>
+    </tbody></table></div>
+  <p class="note">The ₹0–3 Lacs slab has two tiers. The ₹40,000 package covers full performance marketing management plus retention marketing and a fixed monthly creative allowance of 30 statics and 10 video edits. The ₹45,000 package adds 10 hours of website management per month on top of that. From ₹3 Lacs upward, creatives, retention marketing and website management are bundled into every slab by default.</p>
+
+  <div class="callout"><p><b>Where SHEIQ sits.</b> The plan’s Meta budget is £3,000 a month, rising to £3,829 by April. Converted to rupees that is around ₹3 Lacs or a little above, so SHEIQ sits at the border of the ₹0 – 3 Lacs and ₹3 – 7 Lacs slabs. The plan relies on retention marketing, a steady supply of creatives and website changes, which are all included from the ₹45,000/month tier. The final slab is confirmed from the budget and exchange rate when the agreement is signed.</p></div>
+
+  <h3>2. How engagement works</h3>
+  <ul>
+    <li><b>Performance marketing:</b> monthly retainer billed against the ad-budget slab above, reviewed and adjusted if the account’s spend moves into a different slab.</li>
+    <li><b>Website management:</b> included as a fixed monthly hour allowance from the ₹45,000 tier upward (10 hours a month at ₹0–3 Lacs, scaling with each higher slab). Work is planned against this monthly allowance rather than billed per task.</li>
+  </ul>
+
+  <h3>3. Next steps</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td class="nw"><b>1</b></td><td>If you decide to go ahead with any of the above packages, we will send an agreement.</td></tr>
+      <tr><td class="nw"><b>2</b></td><td>Once the agreement is signed, we will raise an invoice.</td></tr>
+      <tr><td class="nw"><b>3</b></td><td>Once the invoice is cleared, we will add our team members and run an onboarding meeting to set expectations.</td></tr>
+      <tr><td class="nw"><b>4</b></td><td>Within the next 3 days, we will share the campaign plan, creative plan, website docs and retention plan.</td></tr>
+      <tr><td class="nw"><b>5</b></td><td>Once everything is approved by you, we kick start the campaign.</td></tr>
+    </tbody></table></div>
+</section>
+
+</main>
+
+<footer class="foot">Emveto · <a href="https://www.tryemveto.com" target="_blank" rel="noopener">tryemveto.com</a> · Prepared for SHEIQ</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.nav button'));
+  var panels={};
+  tabs.forEach(function(b){panels[b.dataset.tab]=document.getElementById('p-'+b.dataset.tab)});
+  function show(id,focus){
+    if(!panels[id])id='about';
+    tabs.forEach(function(b){
+      var on=b.dataset.tab===id;
+      b.setAttribute('aria-selected',on?'true':'false');
+      b.tabIndex=on?0:-1;
+      panels[b.dataset.tab].hidden=!on;
+      if(on){ if(focus)b.focus(); try{b.scrollIntoView({block:'nearest',inline:'center'})}catch(e){} }
+    });
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+    window.scrollTo({top:0});
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(b.dataset.tab)});
+    b.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length].dataset.tab,true)}
+    });
+  });
+  var h=(location.hash||'').replace('#','');
+  show(panels[h]?h:'about');
+})();
+</script>
+
+</body>
+</html>
