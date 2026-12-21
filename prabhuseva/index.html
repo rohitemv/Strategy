@@ -947,7 +947,7 @@ function compPanel(){
  return `<h2>Competition analysis: US market</h2>
  <p class="lede">Fifteen players selling online puja, seva and devotional goods to the US diaspora, what each one runs on Meta, and the angles left open for Prabhu Seva.</p>
  ${kpis([['Players analysed','15'],['Meta ads read (US)','160+'],['Collected','21 Dec 2026'],['Not collected','Prices · Google ads · Canada']])}
- ${call('<b>How this was built.</b> Meta Ad Library, country set to the United States, active ads, searched by brand name and by “puja”, “havan” and “online puja”. Counts are keyword-search results or the sample opened, not complete totals, and Meta shows no spend or results. Sri Mandir, Instaastro and a few others were first read on 12 Dec and re-read on 21 Dec. The Google Ads Transparency Center and Canada were not collected. <b>Competitor prices were not collected</b> (the pages did not show them in a form we could read), so no price comparison is made. Claims marked “site claims” are the brands’ own and unverified. Descriptions of who an ad speaks to are inferred from the copy.','Method.')}
+ ${call('<b>How this was built.</b> Meta Ad Library, country set to the United States, active ads, searched by brand name and by “puja”, “havan” and “online puja”. Counts are keyword-search results or the sample opened (the long-running test is a separate date-filtered search, below), not complete totals, and Meta shows no spend or results. Sri Mandir, Instaastro and a few others were first read on 12 Dec and re-read on 21 Dec. The Google Ads Transparency Center and Canada were not collected. <b>Competitor prices were not collected</b> (the pages did not show them in a form we could read), so no price comparison is made. Claims marked “site claims” are the brands’ own and unverified. Descriptions of who an ad speaks to are inferred from the copy.','Method.')}
  <h3>The 15 players at a glance</h3>
  ${W(['#','Player','Type','US Meta ads seen','Formats','Main angle','CTA and landing'],rows,[1,2,3,4,5,6],{note:'“Direct” means it sells puja or seva online to the diaspora; “adjacent” sells goods or astrology that overlap with the same buyer.'})}
  <h3>What the field is doing</h3>
@@ -970,6 +970,25 @@ function compPanel(){
   ['Subscription','Not collected','Not collected','Nirantar Seva monthly (claim)','Not collected','Not collected','Not yet'],
   ['Proof of the ritual','Not collected','Not collected','Not collected','Video within 48 hours (claim)','Video in 24–48 hours (earlier read)','WhatsApp updates and YouTube live (brand material)']
  ],[1,2,3,4,5,6],{note:'“Not collected” means we did not see it on the page, not that it is absent.'})}
+ <h3>Long-running players: 10+ active ads and 2+ years</h3>
+ ${call('<b>Test applied.</b> Meta Ad Library, United States, active ads only, with the date filter set to ads that already had impressions on or before 19 Dec 2024 (two years or more). We ran it on ten searches: pandit, astrology, kundli, vedic, and the names Astrotalk, Sri Mandir, InstaAstro, AstroSage, Astroyogi and GaneshaSpeaks, on 21 Dec 2026. <b>Only one player passes both tests: InstaAstro.</b> The Library shows only ads that are still active, so long-running ads that were later stopped are not visible.','Method and result.')}
+ ${W(['Player','Active US ads older than 2 years','Oldest seen','Meets both tests?'],[
+  ['<b>InstaAstro</b>','<b>12</b> (about 290 active in the wider keyword search)','29 Sep 2023 (about 3 years)','<b>Yes</b>'],
+  ['Astrotalk','0 (“No ads match” with the filter on)','None','No: all its US ads are newer'],
+  ['Sri Mandir, AstroSage, Astroyogi, GaneshaSpeaks','No count returned with the filter on','None seen','No'],
+  ['Vedic Experts / Gokarna Puja','1 listing (a multi-card ad)','3 Dec 2023','No: under 10 ads'],
+  ['Divine Rudraksha','1','16 Mar 2020 (about 6.5 years)','No: under 10 ads'],
+  ['Sai Guru Astrology; Astrologer Sai Guruji','1 each','Feb 2024; Jun 2023','No: under 10 ads']
+ ],[1,2,3],{note:'Puja and seva advertisers are all recent in the US: none of the puja players in the 15 has a 10-ad set older than two years. This is the one long-running playbook in the category.'})}
+ <h3>InstaAstro: what a 3-year US winner looks like</h3>
+ ${W(['Launched','Ads','What the ad does','CTA and landing'],[
+  ['29 Sep 2023','1','Testimonial-style static: a user “got married last month” as the astrologer predicted; first consultation free','Not extracted'],
+  ['5–6 Jan 2024','2','Offer card: private session with a certified tarot reader or astrologer at ₹1; Hindi creative on mangalik dosh','Book now; instaastro.com'],
+  ['2 Feb 2024','2','Videos: “Love or arranged marriage?” and “Love problem?” with a free first consultation','Google Play (app install)'],
+  ['25 Aug 2024','6 or more, same day','A burst of marriage and relationship hooks: marriage timing, problems in married life, future of a relationship, perfect partner, a Hinglish line on delayed marriage; two more testimonial statics','Use App; app stores']
+ ],[1,2,3],{note:'11 of the 12 ads were read in full; one more is in the Library count. Dates are Library start dates; the ads have run continuously since, per the Library.'})}
+ ${notes(['<b>One emotional job.</b> Nine of the eleven ads read are about marriage, love or relationships. The other two sell the ₹1 first session.','<b>A zero-risk first step.</b> Every ad lowers the cost of trying (first call free, or ₹1). The paid product comes after the first session.','<b>Proof as a social post.</b> Two ads use a “got married last month” post as the image. These are the brand’s own claims, and prediction claims are policy-risky; Prabhu Seva should not copy them.','<b>Few survive.</b> Only 12 of about 290 active ads have run two years or more, roughly 4%. Most are refreshed; a handful are left alone.','<b>Launch in batches.</b> Six ads started on one day (25 Aug 2024), each a different hook for the same job, then they were left running.','<b>Hindi and Hinglish creative to US viewers</b>, with app install as a main goal.'])}
+ ${call('<b>What Prabhu Seva can use.</b> Pick one emotional job (the ancestors you cannot visit), add a low-risk first step (the proposed ₹501 starter seva), launch four to six genuinely different hooks together, then leave the ones that hold. Do not copy prediction, “problem” or testimonial-of-outcome copy. Since no puja player has a proven two-year US winner, the first to find one owns the lane.','Takeaway.')}
  <h3>The fifteen, one by one</h3>
  <div class="grid2">${cards}</div>
  <h3>Other US names found, ad data not collected</h3>
