@@ -492,17 +492,14 @@ const card=(t,pill,h)=>`<div class="card"><div class="tier" style="margin-top:0"
 const flow=a=>`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px">${a.map((x,i)=>`<span style="background:${i===a.length-1?'#5E17EB':'#F3EDFF'};color:${i===a.length-1?'#fff':'#14082E'};border:1px solid #CDB8F7;border-radius:12px;padding:9px 13px;font-weight:700;font-size:13px">${x}</span>${i<a.length-1?'<span style="color:#5E17EB;font-weight:800">→</span>':''}`).join('')}</div>`;
 /* ================= PRABHU SEVA DATA + CALCS ================= */
 const CAMP=[
- {p:'Meta',a:'India · age 25–60 · Hindi and English · Advantage+ audience',f:'TOF',n:'IN | Festive prospecting',pu:'Personalised festival and seva creatives for Gita Jayanti, Annapurna Jayanti, Pausha Amavasya',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:42000,aov:1900,cac:400},
- {p:'Meta',a:'India · site visitors 30d, IG and video engagers 30d · buyers excluded',f:'BOF',n:'IN | Festive conversion burst',pu:'Dated “last day to book” seva ads (Saphala Ekadashi, Pausha Amavasya, Sankranti daan)',au:'Engaged',m:'Reels, statics',k:'Purchase',b:16000,aov:1900,cac:330},
- {p:'Meta',a:'US, Canada, UK, Australia · age 28–60 · English captions, Hindi audio · Advantage+ audience',f:'TOF',n:'INTL | Prospecting test',pu:'Persona-led creatives for diaspora: ancestors, family festivals, seva for parents',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:15000,aov:2600,cac:800},
- {p:'Meta',a:'All markets · visitors, engagers, past buyers (separate list for buyers)',f:'MOF',n:'ALL | Advantage+ sales (ASC) nurture',pu:'Benefits, about the Acharya and the Trust, differentiation, FAQs; past buyers get the next seva',au:'Engaged + past buyers',m:'Reels, carousel, statics',k:'Purchase',b:27000,aov:2100,cac:350}
+ {p:'Meta',a:'India · age 25–60 · Hindi and English · Advantage+ audience',f:'TOF',n:'IN | Festive prospecting',pu:'Personalised festival and seva creatives for Gita Jayanti, Annapurna Jayanti, Pausha Amavasya',au:'New',m:'Reels, statics, carousel',k:'Purchase',b:50000,aov:1900,cac:400},
+ {p:'Meta',a:'India · site visitors 30d, IG and video engagers 30d · buyers excluded',f:'BOF',n:'IN | Festive conversion burst',pu:'Dated “last day to book” seva ads (Saphala Ekadashi, Pausha Amavasya, Sankranti daan)',au:'Engaged',m:'Reels, statics',k:'Purchase',b:19000,aov:1900,cac:330},
+ {p:'Meta',a:'India · visitors, engagers, past buyers (separate list for buyers)',f:'MOF',n:'IN | Advantage+ sales (ASC) nurture',pu:'Benefits, about the Acharya and the Trust, differentiation, FAQs; past buyers get the next seva',au:'Engaged + past buyers',m:'Reels, carousel, statics',k:'Purchase',b:31000,aov:2100,cac:350}
 ];
 const PT=(()=>{const mo=CAMP.reduce((s,c)=>s+c.b,0);let orders=0,rev=0;CAMP.forEach(c=>{c.o=c.b/c.cac;c.r=c.o*c.aov;orders+=c.o;rev+=c.r;});
  return{mo,orders,rev,roas:rev/mo,aov:rev/orders,cac:mo/orders,need:5*mo,cap:(rev/orders)/5};})();
 const scen=m=>CAMP.reduce((s,c)=>s+c.b/(c.cac*m)*c.aov,0)/PT.mo;
 const SC={cons:scen(1.25),exp:PT.roas,str:scen(0.85)};
-const SHx=(()=>{const oth=CAMP.filter((c,i)=>i!==2),ob=oth.reduce((t,c)=>t+c.b,0),orev=oth.reduce((t,c)=>t+c.r,0),ro=orev/ob,ri=CAMP[2].aov/CAMP[2].cac;
- const f=sh=>sh*ri+(1-sh)*ro;return{s5:(ro-5)/(ro-ri),r30:f(.3),rows:[.15,.2,.25,.3,.4].map(sh=>{const r=f(sh);return[(sh*100).toFixed(0)+'%',inr(sh*PT.mo),'<b>'+x2(r)+'</b>',inr(r*PT.mo),r>=5?'Yes':'No'];})};})();
 const SAT=.04;
 const PRJ_I=(()=>{const o=[];for(let i=0;i<6;i++){const s=PT.mo*Math.pow(1.2,i),c=PT.cac*Math.pow(.95,i),a=PT.aov*Math.pow(1.05,i);o.push(a/c);}return o;})();
 const PRJ=(()=>{const n=6,r=[0,.025,.05,.075,.10,.125],o={m:[],spend:[],cac:[],aov:[],orders:[],rev:[],roas:[],rep:[],rr:r,tot:[],oroas:[],cum:[]};let cum=0;
@@ -514,7 +511,8 @@ const PRJ_C=(()=>{const r=[0,.01,.02,.03,.04,.05];const o={roas:[],oroas:[],spen
  return o;})();
 const MONTHS=['M1 · Jan 2027','M2 · Feb 2027','M3 · Mar 2027','M4 · Apr 2027','M5 · May 2027','M6 · Jun 2027'];
 const MS=['M1','M2','M3','M4','M5','M6'];
-const lakh=n=>'₹'+(n/100000).toFixed(2)+' L';
+const lakh=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':'₹'+(n/100000).toFixed(2)+' L';
+const ord=n=>Math.round(n).toLocaleString('en-IN');
 
 /* ================= TAB 3: FOCUS GROUPS ================= */
 const FG=[
@@ -524,296 +522,25 @@ const FG=[
  {k:'4',n:'Annadaan and sadhu seva givers',pr:'Test first',who:'Giving-minded devotees, 28–65, in India and abroad, who prefer a clear, visible act of seva with a defined count (51 or 101 sadhus).',inc:'Mixed. Ticket is ₹1,500–2,500, so intent matters more than income. <i>Inferred.</i>',pain:['Unsure who actually gets the food','Want to see it happen','Want a defined, simple amount'],why:['Kartik and Shraddh Sadhu Seva at ₹1,500 / ₹2,100 / ₹2,500','Brand claims of seva at Vrindavan','Annapurna Jayanti falls on 23 Dec'],diff:'Sri Mandir does 101 kg khichdi at low tickets. Prabhu Seva can show <b>named sadhus, the Vrindavan setting and a live view</b>.',tof:['51 sadhus, one meal, one name on the sankalp.','Annapurna Jayanti: who eats because of your seva?'],tofC:'Reel: a sadhu meal in Vrindavan from arrival to the first plate.',mof:['What the Trust does with the seva','How many sadhus, how often'],mofC:'Carousel with a short Trust story. Confirm all numbers first.',bof:['Slots for the date (state only if capacity is real)'],bofC:'Static with the slot count only if confirmed.',met:'Cost per purchase; share choosing 101 sadhus.',find:'Meta: broad; signals from donors and past Sadhu Seva buyers. Google (phase 2): “annadaan online”, “feed sadhus Vrindavan”.'},
  {k:'5',n:'Vrindavan-bound devotees',pr:'Later',who:'Devotees who plan or dream of a Vrindavan or Braj trip, 35–65, including families planning with elders.',inc:'About US$80–200k household; yatra is ₹20,000 per person.',pain:['Planning a trip without a trusted contact','Elders need accompaniment','Unclear costs'],why:['Braj 84 Kos Yatra (₹20,000, ₹5,000 advance)','Trust-linked local team'],diff:'<b>Same team for the seva and the yatra</b>, so trust carries over.',tof:['Braj, 84 kos, one group.','The first time at Banke Bihari, with someone who knows the way.'],tofC:'Reel: footage from the 7–15 Dec yatra, with permission.',mof:['Itinerary, stay, cost per person'],mofC:'Carousel: day-by-day plan.',bof:['Seats left for the next yatra (confirm date and count)'],bofC:'Static with the next yatra date.',met:'Cost per ₹5,000 advance.',find:'Meta: past seva buyers as seed. Google (phase 2): “Braj yatra package”, “Vrindavan tour from USA”. Not part of the ₹1 L plan; use only if a yatra date is confirmed.'}
 ];
-function focusPanel(){
- const card2=g=>card(g.k+'. '+g.n,g.pr,
-  `<div class="lab">Who they are</div><p>${g.who}</p>
-   <div class="lab">Income (estimate)</div><p>${g.inc}</p>
-   <div class="lab">Why they would book (brand perspective)</div>${ul(g.why)}
-   <div class="lab">What holds them back <span class="pill">inferred</span></div>${ul(g.pain)}
-   <div class="lab">How Prabhu Seva differs</div><p>${g.diff}</p>
-   <div class="lab">TOF: ad angles</div>${ul(g.tof)}<p><b>Concept:</b> ${g.tofC}</p>
-   <div class="lab">MOF: nurture</div>${ul(g.mof)}<p><b>Concept:</b> ${g.mofC}</p>
-   <div class="lab">BOF: convert</div>${ul(g.bof)}<p><b>Concept:</b> ${g.bofC}</p>
-   <div class="lab">Metric</div><p>${g.met}</p>
-   <div class="lab">How to find them</div><p>${g.find}</p>`);
- return `<h2>Focus groups and ad angles</h2>
- <p class="lede">Five focus groups for the international plan, each with its own reason to book and its own opening line.</p>
- <h3>Why focus groups matter now</h3>
- ${call('<b>Audience targeting now works as a hint, not a rule.</b> Meta’s ad system first picks a shortlist of ads for each person (Andromeda), then ranks that shortlist (GEM, its ads-recommendation model). Both read the creative itself: the theme, the message and the visuals. The creative is what tells the system who to show the ad to. So at the top of the funnel the way to reach the right person is to <b>make a different ad for each group</b>, and let each ad find its own audience.','The change in one paragraph.')}
- ${notes(['<b>Ads that look alike are treated as one.</b> A new headline on the same video is not a new idea. Five focus groups mean five genuinely different ideas.','<b>Meta publishes no required number of ads.</b> Our volume is a planning estimate (see Content pillars).','<b>“Andromeda 2.0”</b> is an industry nickname for the next-generation retrieval system Meta described in late October 2026, not a Meta product name.','<b>Do not address the viewer’s religion, health or situation.</b> Write about the seva, not “Are you a Hindu living abroad?”. The copy below follows that rule.'])}
- <h3>Priority order</h3>
- ${T(['#','Focus group','Why this order','First test'],[
-  ['1','Ancestral duty keepers','Highest-intent, clearest window (Pausha Amavasya, 6–7 Jan), weakest competitor activity right now','Pitru seva reel and carousel'],
-  ['2','Festival families abroad','Sankranti and Lohri fall just after the window; the brand already has strong festival explainers','Sankranti daan explainer'],
-  ['4','Annadaan and sadhu seva givers','Annapurna Jayanti (23 Dec); Sri Mandir is loud here, so it needs a sharper angle','Named-sadhu meal reel'],
-  ['3','Seva for parents and loved ones','Good for AOV (multiple names, prasad box); needs the WhatsApp flow ready','Gift-a-seva carousel'],
-  ['5','Vrindavan-bound devotees','Needs a confirmed next yatra date; not in the ₹1 L plan','Hold']
- ])}
- <h3>The five focus groups</h3>
- <div class="grid2">${FG.map(card2).join('')}</div>
- ${call('Sources for claims: <b>brand material</b> (prices, tiers, sankalp, WhatsApp updates, YouTube live, yatra) is from prabhuseva.com; <b>inferred</b> (income, pains, motivations) is our estimate and should be checked against the first 30 days of Ads Manager and GA4 data and customer calls.','Provenance.')}`;
-}
-
 /* ================= TAB 4: CONTENT PILLARS ================= */
-const VOL=(()=>{const wk=PT.mo/4.3,test=wk*.2,c2=test/(PT.cac*2),c25=test/(PT.cac*2.5),c3=test/(PT.cac*3);return{wk,test,c2,c25,c3};})();
 const CON=[
  ['C1','Ancestral duty keepers','TOF','Reel 9:16','“Your name in a Vrindavan sankalp”','Distance does not cancel a sankalp.','Book on web or WhatsApp','New'],
  ['C2','Ancestral duty keepers','TOF','Static 4:5','The calendar card: next tithi, what the seva includes','The tithi is on Monday. Your name and gotra can still be spoken in Vrindavan.','Book the seva','New'],
- ['C3','Festival families abroad','TOF','Reel 9:16','Sankranti daan explained in 30 seconds','What is Makar Sankranti daan, and why do families give on this day?','Learn more','New'],
+ ['C3','Festival families abroad','TOF','Reel 9:16','A Braj festival explained in 30 seconds','What is this festival in Vrindavan, and why do families take part?','Learn more','New'],
  ['C4','Annadaan and sadhu seva givers','TOF','Reel 9:16','Follow one sadhu meal from kitchen to plate','51 sadhus, one meal, one name on the sankalp.','Book Sadhu Seva','New'],
  ['C5','Seva for parents and loved ones','TOF','Carousel','Gift a seva: 4 steps from order to prasad at the door','The gift that reaches your parents’ hands as prasad.','Gift a seva','Second'],
  ['C6','All','MOF','Reel 9:16','Meet the priests and sadhus who perform your seva','Who is chanting your name?','See how it works','New'],
  ['C7','All','MOF','Carousel','What you get after you book: WhatsApp update, live link, prasad','Your booking, from sankalp to prasad.','See the tiers','New'],
  ['C8','All','MOF','Reel 9:16','The Acharya and the Trust in one minute (confirm all claims)','The seva is run by the Trust. Here is who is behind it.','About us','New'],
  ['C9','All','MOF','Static 4:5','Why Vrindavan: three things we do that apps do not','Same priests. Same place. Same Trust.','Learn more','New'],
- ['C10','All','BOF','Static 4:5','Dated card: “Book by [date] for [tithi]” with tier prices','Sankalp window for Pausha Amavasya: [real cut-off].','Book now','New'],
+ ['C10','All','BOF','Static 4:5','Dated card: “Book by [date] for [tithi]” with tier prices','Sankalp window for [tithi]: [real cut-off].','Book now','New'],
  ['C11','All','BOF','Reel 9:16','60-second booking walk-through on WhatsApp and web','Booking takes two minutes. Here it is.','Book now','New'],
  ['C12','Past buyers','BOF','Static 4:5','“Your next seva” card for past buyers (ASC existing-customer list)','Next on the tithi calendar: [seva].','Book the next seva','New']
 ];
-function pillarsPanel(){
- const v=VOL;
- return `<h2>Content pillars</h2>
- <p class="lede">A mix of genuinely different creative ideas for each stage of the funnel, produced at 3 to 4 reels a week.</p>
- <h3>Why creative diversification matters</h3>
- ${call('<b>Meta now chooses the audience through the ad.</b> Andromeda shortlists ads for each person and treats ads that look or feel alike as one creative. GEM then ranks the shortlist using what people actually watch, click and buy. An account with five versions of one reel competes as one ad; an account with five different ideas competes as five. More distinct ideas give the system more ways to match an ad to a person, and give us cleaner tests.','What changes for Prabhu Seva.')}
- ${notes(['<b>Different theme, message and visual</b> counts as a new idea. A new colour or headline does not.','<b>Meta advises fewer ads per ad set with diverse assets</b> inside them, and no weekly quota is published. Our numbers below are a planning estimate.','<b>Personalised TOF ads</b> are how we reach each focus group: one idea per group, shot in Vrindavan.'])}
- <h3>Three stages, three jobs</h3>
- ${T(['Stage','Job','Content pillars','Media types','Campaign'],[
-  ['<b>TOF</b> · personalised ads','Make each focus group feel the ad was made for them','<b>Vrindavan seva and temple videos</b> (sankalp being written, sadhu meals, aarti); <b>festival and tithi explainers</b>; <b>pitru and ancestor stories</b>; <b>“why we do it”</b> shorts from the Instagram reel library','Reels 9:16, statics, carousels','IN prospecting, INTL prospecting'],
-  ['<b>MOF</b> · nurture with ASC','Build trust in people who have watched or visited','<b>Benefits</b> (what you receive, proof, live link); <b>about the Acharya and priests</b>; <b>brand and Trust story</b>; <b>how we differ</b> from apps and agents; <b>FAQs</b> (gotra, family names, timing, refund)','Reels, carousels, statics with FAQ','Advantage+ sales (ASC)'],
-  ['<b>BOF</b> · urgency','Move the person who is ready to book now','<b>True deadlines</b> (sankalp cut-off, prasad dispatch cut-off); <b>tier price cards</b> with the popular badge; <b>seats left</b> only where capacity is real; <b>next-seva</b> for past buyers','Statics 4:5, short reels','IN conversion burst']
- ])}
- <h3>Concept library</h3>
- ${T(['ID','Focus group','Stage','Format','Concept','Opening line','CTA','Priority'],CON,'Opening lines write about the seva and do not describe the viewer’s religion, health or location. Seats-left and cut-off lines are used only when the Trust confirms them.')}
- <h3>Variations for each concept</h3>
- ${notes(['<b>2 to 3 hooks</b> (the first 3 seconds) per concept, each with a different motivation: duty, belonging, proof, or time.','<b>2 primary texts</b> (English with Hindi terms; Hindi only for India) and <b>2 headlines</b>.','<b>9:16 and 4:5</b> cuts delivered together, grouped inside one ad.','<b>Sample primary text (C1):</b> “A sankalp in your name and gotra, spoken in Vrindavan by our priests. You get updates on WhatsApp and a live link on YouTube.” Headline A: “Pitru seva from anywhere.” Headline B: “Your name, in Vrindavan.”','<b>Sample primary text (C4):</b> “51 sadhus fed in Vrindavan, with your name in the sankalp.” Headline A: “Sadhu Seva from ₹1,500.” Headline B: “Annadaan, with proof.”'])}
- <h3>How many new ads a week</h3>
- ${T(['Step','Working','Result'],[
-  ['Weekly spend',`${inr(PT.mo)} ÷ 4.3`,inr(v.wk)],
-  ['Test budget (about 20%)',`${inr(v.wk)} × 0.20`,inr(v.test)],
-  ['Spend needed to judge one concept',`Blended CAC ${inr(PT.cac)} × 2 to 3`,`${inr(PT.cac*2)} to ${inr(PT.cac*3)}`],
-  ['New concepts a week',`${inr(v.test)} ÷ ${inr(PT.cac*2.5)} (middle case; range ${v.c3.toFixed(1)} to ${v.c2.toFixed(1)})`,`About ${v.c25.toFixed(1)}`],
-  ['Production target','3 to 4 reels a week from Prabhu Seva, plus statics from Emveto','4 concepts a week']
- ])}
- ${T(['Per week','TOF (50%)','MOF (30%)','BOF (20%)','Total'],[['New concepts','2','1','1','4'],['Assets to produce (2 hooks × 2 sizes)','8','4','4','16 cuts']],'The 3 to 4 reels a week are the video concepts. Statics are produced by Emveto from the same shoots.')}
- <h3>4-week production calendar</h3>
- ${T(['Week','Dates','Moment','TOF','MOF','BOF'],[
-  ['1','13–19 Dec','Gita Jayanti, Mokshada Ekadashi (19–20 Dec)','C1 pitru reel, C4 sadhu meal','C6 meet the priests','C10 dated card for Mokshada Ekadashi'],
-  ['2','20–26 Dec','Dattatreya Jayanti and Annapurna Jayanti (23 Dec), Christmas','C4 Annapurna annadaan, C2 tithi card','C7 what you get','C10 annadaan cut-off card'],
-  ['3','27 Dec–2 Jan','New Year, Saphala Ekadashi (2–3 Jan)','C5 gift a seva, C3 Sankranti explainer teaser','C8 Acharya and Trust','C11 booking walk-through'],
-  ['4','3–11 Jan','Pausha Amavasya (6–7 Jan), run-up to Lohri and Sankranti','C1 pitru (second hook), C3 Sankranti daan','C9 why Vrindavan','C10 Amavasya cut-off, C12 next seva for buyers']
- ],'Festival dates differ by a day between Drik Panchang (US times) and Indian calendars. Fix each ad date from the panchang for the target market before scheduling.')}
- <h3>Keep, iterate, stop</h3>
- ${notes(['<b>Keep</b> a concept when its cost per purchase is at or under the campaign target after about 2 to 3 times the target CAC in spend.','<b>Iterate</b> (new hooks on the same idea) only after a concept has proved itself; do not multiply a weak one.','<b>Stop</b> when spend passes 3 times target CAC with no purchase, or when the 3-second hold rate falls steadily over a week.','<b>Fatigue signs:</b> frequency rising while click-through falls week over week, and the same people seeing the ad repeatedly.'])}`;
-}
-
 /* ================= TAB 5: WEBSITE CRO + AOV ================= */
-function webPanel(){
- const aov0=PT.aov, add=.3*500;
- return `<h2>Website CRO and AOV hacks</h2>
- <p class="lede">What prabhuseva.com should look like to turn international and festive traffic into more bookings, and how to raise the value of each booking.</p>
- ${call('<b>Scope of this read.</b> Based on the live site as reviewed on 12 Dec 2026 (pages, prices, policies, booking steps and page source). We did not place an order or submit any personal data, did not run a speed test, and did not check which tags fire. Anything we could not observe is marked not checked. The standard ecom checklist was adapted for a booking site; cart, size and delivery checks that do not apply are left out.','Method.','warn')}
- <h3>Biggest strengths</h3>
- ${notes(['Clear tiers (₹1,500 and ₹2,100) with a popular badge, a named sankalp and a Trust link.','Countdowns and dated events on key pages; WhatsApp updates after booking; YouTube live.','Razorpay checkout and GTM already installed, so tracking can be extended.'])}
- <h3>Top fixes to convert better</h3>
- ${T(['#','Fix','What we saw','What to change','Goal it moves'],[
-  ['1','English and bilingual pages','The site is in Hindi','Add an English version of the home page, the top 4 seva pages and checkout, with a language switch. Use these as the ad landing pages for US, Canada, UK and Australia','Bounce rate, conversion rate'],
-  ['2','Pricing and payment for the diaspora','Prices in rupees only','Show the rupee price with a USD, CAD, GBP and AUD estimate; confirm international cards and wallets work in Razorpay before launch','Conversion rate'],
-  ['3','Time zones','Dates are shown in Indian time','Add “your local time” on live-stream and cut-off lines','Conversion rate, trust'],
-  ['4','Fix “Book” loops and hub pages with no prices','Some Book buttons loop and some hub pages show no price','Every seva card shows price, date and one Book button that goes straight to checkout','Add-to-cart rate'],
-  ['5','One consistent set of facts','Yatra child price (₹11,000 vs ₹5,000 advance), Shraddh Paksh “15 days”, an events page date mismatch, two phone numbers','Audit the pages once and fix every mismatch before sending paid traffic','Trust, conversion rate'],
-  ['6','Proof above the fold','4.9 rating and “30,000+ families” appear as claims','Show where the numbers come from, real devotee reviews with country and a sample update video (only with consent)','Add-to-cart rate'],
-  ['7','Sankalp form that does not stall','Gotra is required','Add “I do not know my gotra” with a help line, and an “add family names” field','Conversion rate, AOV'],
-  ['8','Refund and timing before payment','Refund rule is on a policy page','Show “confirmation within 24 hours; refund if no confirmation” next to the pay button, and the prasad delivery time (7–10 days) where it applies','Conversion rate'],
-  ['9','Tracking and speed','GTM present; tags and speed not checked','Fire purchase events with value and currency to GA4, Meta (pixel + Conversions API) and Google Ads; test mobile speed on 4G','All six goals']
- ])}
- <h3>The six goals</h3>
- ${T(['Goal','Levers for Prabhu Seva','How to measure'],[
-  ['Conversion rate','English checkout, local-currency estimate, visible refund line, WhatsApp as a booking option','Purchases ÷ sessions by country, in GA4'],
-  ['Add-to-cart rate','Price and date on every card, proof near the button, fixed Book buttons','Add-to-cart events ÷ product page views'],
-  ['Engagement rate','One festival hub that links each tithi to its seva','GA4 engaged sessions'],
-  ['Average session duration','Related seva block, tithi calendar, short videos on seva pages','GA4 average engagement time'],
-  ['Bounce rate','English landing pages that match the ad, a clear first screen, no pop-up on arrival','GA4 inverse of engagement rate'],
-  ['Average order value','Tier anchoring, add-ons, family names, bundles, milestones','Revenue ÷ orders, by country']
- ],'We do not promise percentage uplifts. Each change is measured in GA4 against the previous 30 days, or with a split test once traffic allows.')}
- <h3>AOV hacks</h3>
- ${notes([`<b>Starter seva (new low tier).</b> An entry seva (for example a single-name archana, proposed at ₹501) lets a first-time devotee try the service. After the first update, send the upgrade to the ₹1,500 tier. <i>Price and service to be confirmed with the Trust.</i>`,'<b>Tier anchoring that already exists.</b> Keep the “popular” badge on ₹2,100 and show what the extra ₹600 adds (prasad box, consultation). Test a ₹2,500 premium tier for the festival hub.','<b>Pre-bundled kits.</b> “Pitru Month Kit”: Pitru Shanti Anushthan + Sadhu Seva for Amavasya, sold as one price. “Festival Family Kit” for Sankranti. <i>Combinations to be approved by the Trust.</i>','<b>Build-your-own bundle.</b> Pick 2 or 3 sevas on one page for one sankalp, with a small saving that does not cut into the tier price.','<b>Frequently booked together.</b> On the Pitru page show Sadhu Seva and a prasad box; on Sadhu Seva show Gau Seva (if offered).','<b>Milestones in the checkout drawer.</b> “Add ₹400 more to include a prasad box.” “Add a second name for ₹X.” Show the next unlock, not a coupon.','<b>Per-name add-on.</b> “Add a parent’s name” at a small price.',`<b>The arithmetic.</b> If 30% of buyers add a ₹500 add-on, AOV rises by ₹${add.toFixed(0)}: from ${inr(aov0)} to ${inr(aov0+add)}, a ${((add/aov0)*100).toFixed(1)}% lift. That is close to the 5% a month AOV assumption in the projection.`])}
- ${call('Do not use fake counters or invented “seats left” on any page. India’s dark-patterns guidelines and Meta’s ad rules both treat them as misleading. Use real cut-offs, and show the payment total (and any international card fee) before checkout.','Rules for urgency.')}
- <h3>30-day website roadmap</h3>
- ${T(['When','Work','Owner'],[
-  ['Week 1','Fix factual mismatches, hub page prices and Book loops; set up GA4, Meta and Google conversion events','Prabhu Seva team, Emveto'],
-  ['Week 2','English landing page for pitru and one for Sadhu Seva; international card test; “add family names” field','Emveto, Prabhu Seva team'],
-  ['Week 3','Add-on and bundle blocks; checkout drawer milestones; refund line next to pay button','Emveto'],
-  ['Week 4','A/B test one change (hero or tier order) if traffic allows; review by country','Emveto']
- ])}`;
-}
-
 /* ================= TAB 6: RETENTION ================= */
-function retentionPanel(){
- const m1=1000, wa=0.8631*1.18;
- return `<h2>Retention marketing</h2>
- <p class="lede">Win back people who visited and did not book, and bring buyers back for the next seva, using Kwik Engage by GoKwik.</p>
- ${kpis([['Repeat rate, month 1','0%'],['Repeat rate, month 6',pct(PRJ.rr[5]*100)],['First flows to launch','3'],['Rules checked','WhatsApp · TRAI · DPDP']])}
- ${call('<b>Start with three flows:</b> checkout recovery, “after booking” updates that lead to the next seva, and a tithi reminder calendar. Those three cover the people we already paid to reach.','What to launch first.')}
- <h3>Why this business suits retention</h3>
- ${notes(['Rituals come back on a calendar: <b>monthly</b> (Amavasya, Ekadashi, Purnima) and <b>yearly</b> (Pitru Paksh, Navratri, Janmashtami, Diwali, Sankranti). A reminder is more useful than a discount.','<b>Replenishment here is the next ritual</b>: a pitru seva this month leads naturally to the next Amavasya or the yearly shraddh.','<b>Other services</b> (Sadhu Seva, Gau Seva if offered, yatra) can be sold to buyers of one service with a short, relevant message.'])}
- <h3>Cohorts</h3>
- ${T(['Cohort','Enters when','Exits when','Goal','Channel'],[
-  ['Visited, did not book','Viewed a seva page; no purchase in 24h','Buys, or 7 days','Recover','WhatsApp (if consent), email'],
-  ['Checkout abandoned','Started checkout, did not pay','Pays, or 3 days','Recover','WhatsApp, email'],
-  ['Payment failed','Razorpay failure','Pays, or 24h','Recover','WhatsApp (utility)'],
-  ['First booking','Paid once','At 60 days','Update, then second seva','WhatsApp, email'],
-  ['Repeat buyer','2 or more bookings','—','Annual and monthly reminders','WhatsApp, email'],
-  ['Due for annual ritual','Booked same seva last year, 21 days before this year’s date','Books','Repeat','WhatsApp, email'],
-  ['Lapsed','No booking in 180 days','Books, or 12 months','Win back','Email, then WhatsApp'],
-  ['Abroad buyers','Delivery country not India','—','Local-time, local-currency messages','Email first; WhatsApp where opted in'],
-  ['Never engaged','No opens or replies in 90 days','—','Sunset','Remove from broadcasts']
- ],'Day thresholds are starting assumptions. Reset them from real order dates after 60 days.')}
- <h3>Ready-to-use messages</h3>
- ${T(['Cohort','Channel','Message (variables in {{ }}; fallback in brackets)'],[
-  ['Checkout abandoned','WhatsApp (utility or marketing template)','Hari Om {{first_name|friend}}. Your {{seva_name}} sankalp is not yet confirmed. The next date is {{date}}. Complete it here: {{link}}. Reply HELP if you need us.'],
-  ['First booking','WhatsApp (utility)','Hari Om {{first_name}}. Your sankalp for {{names}} has been taken at Vrindavan. Live link: {{youtube}}. We will update you here once it is complete.'],
-  ['Second seva','WhatsApp (marketing)','Hari Om {{first_name}}. Many families add an Amavasya seva after their first. Next one is {{date}}. Book by {{cutoff}}: {{link}}. Reply STOP to opt out.'],
-  ['Annual ritual','Email','Subject: {{ritual}} is on {{date}}. Preview: Your name from last year is saved. Body: one line, one button “Book {{seva}} for {{year}}”.'],
-  ['Lapsed','Email','Subject: A seva for {{upcoming_tithi}}. Preview: Your sankalp details are still on file. Body: short story, one tier card, one button.']
- ])}
- <h3>Automations</h3>
- ${T(['Flow','Trigger','Steps','Stops when','Priority'],[
-  ['Checkout recovery','Checkout started, no payment in 30 min','WhatsApp at 1h; email at 24h; WhatsApp at 48h','Buys','1'],
-  ['After booking','Payment success','Utility update; live link; completion update; review ask at day 3','—','2'],
-  ['Tithi reminders','21 days before a ritual date, and 3 days before','Email then WhatsApp','Buys, or the date passes','3'],
-  ['Browse recovery','Seva page viewed twice, no cart','Email at 24h','Buys','4'],
-  ['Win back','180 days with no booking','Email, then WhatsApp','Buys, or no opens in 90 days','5']
- ],'If a person qualifies for several flows, the transactional update goes first, then the reminder, then recovery. One marketing message a day across all channels at most.')}
- <h3>Tool: Kwik Engage by GoKwik</h3>
- ${T(['Item','Detail'],[
-  ['What it does','WhatsApp marketing, broadcasts, abandoned cart recovery, order updates and automated journeys (per its Shopify App Store listing, seen Dec 2026)'],
-  ['Plan and price','Listed from <b>$40 a month</b> (Growth, India); free trial. Confirm the plan on GoKwik’s site before signing'],
-  ['<b>One thing to check</b>','Its public listing is for Shopify stores. prabhuseva.com is a custom site (Next.js with Razorpay). Confirm with GoKwik that purchase and cart events can be sent by API before committing'],
-  ['WhatsApp message cost','Meta charges India marketing messages at about ₹0.8631 each, plus 18% GST, which is about ₹'+wa.toFixed(2)+' a message. A 1,000-message broadcast to Indian numbers costs about ₹'+(m1*wa).toFixed(0)+'. Rates for the US, UK, Canada and Australia are different. Check Meta’s rate card'],
-  ['Why this one','The brand asked for it. It sits on WhatsApp, which Prabhu Seva already uses for updates']
- ],'Prices seen on 12 Dec 2026; vendors change them.')}
- <h3>Rules to follow</h3>
- ${notes(['<b>WhatsApp:</b> marketing messages need opt-in and an approved template, are billed per delivered message, and must give an opt-out.','<b>India SMS:</b> TRAI DLT registration of sender and template if SMS is added.','<b>India data protection:</b> the main consent and notice duties of the DPDP Act start on <b>13 May 2027</b>. Record consent per channel now.','<b>Abroad:</b> check CAN-SPAM and TCPA (US), CASL (Canada), PECR and GDPR (UK), and the Spam Act (Australia) before messaging by email, SMS or WhatsApp.','No bought or scraped lists. Never message a devotee about a death, loss or personal need unless they raised it themselves.'])}
- <h3>30, 60 and 90 days</h3>
- ${T(['Period','Do','Measure'],[
-  ['Days 1–30','Confirm Kwik Engage fit; collect opt-in on the booking form; launch checkout recovery and after-booking updates','Recovery rate, opt-in rate'],
-  ['Days 31–60','Tithi reminder calendar; second-seva message; start a 10% holdout group','Repeat rate, revenue per message'],
-  ['Days 61–90','Annual ritual list; win-back; review opt-outs','Repeat rate (target '+pct(PRJ.rr[2]*100)+' by month 3), opt-out rate']
- ],'Platform-attributed revenue overstates impact; the holdout shows the true lift.')}`;
-}
-
 /* ================= TAB 7: NEXT 30 DAYS ================= */
-function plan30Panel(){
- const bp=CAMP.map((c,i)=>({l:c.n.split('|')[0].trim()+' '+c.f,v:c.b,c:PAL[i%PAL.length]}));
- const bf=['TOF','MOF','BOF'].map((f,i)=>({l:f,v:CAMP.filter(c=>c.f===f).reduce((s,c)=>s+c.b,0),c:PAL[i]}));
- const sm=ix=>ix.reduce((t,i)=>t+CAMP[i].b,0);const bm=[['India',sm([0,1])],['International',sm([2])],['All markets',sm([3])]].map((x,i)=>({l:x[0],v:x[1],c:PAL[i]}));
- const rows=CAMP.map(c=>[c.p,c.a,c.f,'<b>'+c.n+'</b>',c.pu,c.au,c.m,c.k,inr(c.b/30),inr(c.b),inr(c.aov),inr(c.cac),x2(c.aov/c.cac)]);
- rows.push({cls:'tot',cells:['<b>Total</b>','','','','','','','',inr(PT.mo/30),'<b>'+inr(PT.mo)+'</b>','<b>'+inr(PT.aov)+'</b>','<b>'+inr(PT.cac)+'</b>','<b>'+x2(PT.roas)+'</b>']});
- return `<h2>Next 30 days plan</h2>
- <p class="lede">13 December 2026 to 11 January 2027: ${inr(PT.mo)} of ad spend, on Meta only, with a target return of 5x or better.</p>
- ${kpis([['Budget',inr(PT.mo)],['Revenue needed at 5x',inr(PT.need)],['Plan revenue',inr(PT.rev)],['Plan ROAS',x2(PT.roas)]])}
- <h3>Is 5x realistic?</h3>
- ${T(['Test','Working','Result'],[
-  ['Revenue needed','5 × '+inr(PT.mo),inr(PT.need)],
-  ['Plan AOV','Plan revenue ÷ plan orders',inr(PT.aov)],
-  ['Highest affordable CAC','AOV ÷ 5',inr(PT.cap)],
-  ['Plan blended CAC',inr(PT.mo)+' ÷ '+PT.orders.toFixed(0)+' orders',inr(PT.cac)],
-  ['Plan ROAS',inr(PT.rev)+' ÷ '+inr(PT.mo),x2(PT.roas)]
- ])}
- ${call(`<b>${PT.roas>=5?'Meets 5x.':'Below 5x.'}</b> The plan reaches <b>${x2(PT.roas)}</b> against the 5x target. International takes <b>${inr(CAMP[2].b)} (${(CAMP[2].b/PT.mo*100).toFixed(0)}%)</b> in month 1, about ${inr(CAMP[2].b/30)} a day across the US, Canada, UK and Australia. That is the most international budget that still holds 5x: the test is planned at a ${inr(CAMP[2].cac)} CAC and a ${x2(CAMP[2].aov/CAMP[2].cac)} return, below India and the nurture campaign (both above 4.7x), so each extra rupee there lowers the blended return. At ${inr(30000)} (30%) the plan would fall to ${x2(SHx.r30)} (table below). <b>No CAC or AOV was changed.</b> International can take a bigger share from month 2 as its CAC improves, as long as blended ROAS stays at 5x or better. If every CAC is 25% worse than planned, ROAS falls to <b>${x2(SC.cons)}</b>; if 15% better, it reaches <b>${x2(SC.str)}</b>. The nurture campaign (${inr(CAMP[3].b)}, about ${inr(CAMP[3].b/30)} a day) needs a large enough pool of visitors, engagers and past buyers or frequency will climb. The CAC and AOV inputs are assumptions from the client’s earlier results and the price points; replace them with Ads Manager data from the last 90 days when the team shares it.`,'Read this first.','warn')}
- <h3>International share against ROAS</h3>
- ${T(['International share','International budget','Plan ROAS','Revenue','Meets 5x?'],SHx.rows,'The other three campaigns are scaled in proportion to fill the rest of the budget. Same CAC and AOV as the campaign table.')}
- ${T(['Scenario','CAC change','Plan ROAS','Revenue'],[
-  ['Conservative','25% higher on every campaign',x2(SC.cons),inr(SC.cons*PT.mo)],
-  ['<b>Plan</b>','As in the table below',x2(SC.exp),inr(PT.rev)],
-  ['Stretch','15% lower on every campaign',x2(SC.str),inr(SC.str*PT.mo)]
- ])}
- <h3>Campaign structure</h3>
- ${W(['Platform','Audience','Funnel','Campaign','Purpose and pillars','New or engaged','Media','KPI','Daily','30-day budget','AOV','CAC','ROAS'],rows,[1,3,4,6],{})}
- <h3>Budget split</h3>
- <div class="grid2">
-  ${barChart('By campaign','Meta only · share of '+inr(PT.mo),bp.map(x=>({l:x.l,v:x.v,c:x.c})),inr)}
-  ${barChart('By funnel stage','TOF builds, MOF nurtures, BOF closes',bf.map(x=>({l:x.l,v:x.v,c:x.c})),inr)}
- </div>
- ${barChart('By market','India festive, international test, shared',bm.map(x=>({l:x.l,v:x.v,c:x.c})),inr)}
- <h3>Events in the next month we can use</h3>
- ${T(['Date','Moment','Who it speaks to','Use'],[
-  ['19–20 Dec','Gita Jayanti · Mokshada Ekadashi','Ancestral duty keepers, festival families','Mokshada Ekadashi is linked to ancestors’ liberation. Pitru seva reel and a dated BOF card'],
-  ['23 Dec','Dattatreya Jayanti · Margashirsha Purnima · Annapurna Jayanti','Annadaan and sadhu seva givers','Annapurna means food: run Sadhu Seva with the named-sadhu meal reel'],
-  ['25 Dec · 31 Dec–1 Jan','Christmas break · New Year','Diaspora with time off','Seva for the new year, in family names; best time for gift-a-seva'],
-  ['2–3 Jan','Saphala Ekadashi','All groups','Reminder and BOF card'],
-  ['6–7 Jan','Pausha Amavasya','Ancestral duty keepers','Strongest pitru window of the month; no NRI pitru ads seen from the sampled competitors'],
-  ['13 Jan','Lohri · Skanda Sashti','Festival families','Run-up begins on 10 Jan'],
-  ['14–15 Jan','Makar Sankranti · Pongal','Festival families, givers','Daan seva. Campaigns peak just after this plan ends; start the first creatives on 8 Jan'],
-  ['16–22 Jan','Shakambhari Navratri · Pausha Putrada Ekadashi (18–19 Jan) · Pausha Purnima (21–22 Jan)','All groups','Plan for month 2']
- ],'Dates from Drik Panchang and Indian calendars; they differ by a day depending on the place. Confirm each date for the target market before scheduling. Braj 84 Kos Yatra (7–15 Dec) is already running, with registration closed.')}
- <h3>Week by week</h3>
- ${T(['Week','Actions','Decision rule'],[
-  ['1 · 13–19 Dec','Launch IN prospecting, the INTL test (one Advantage+ campaign covering US, CA, UK and AU), the India conversion burst and ASC nurture; verify all conversion events','No budget moves for 3 days. After 3 days, pause a creative with no purchase after 3 × target CAC'],
-  ['2 · 20–26 Dec','Annapurna and Christmas creatives; add first winners to ASC; read INTL by country','Move 20% of the INTL budget to the country with the lowest CAC'],
-  ['3 · 27 Dec–2 Jan','New Year gift-a-seva; Saphala Ekadashi BOF burst; first buyer WhatsApp flows','Scale the winning IN campaign by up to 20% every 3 days if CAC is under the cap'],
-  ['4 · 3–11 Jan','Pausha Amavasya push; Sankranti run-up; start month-2 plan','If INTL CAC is still above '+inr(PT.cap*1.6)+', shrink it to a test and add the budget to India']
- ])}
- <h3>Google Ads: held for phase 2</h3>
- ${notes(['<b>Not in this media plan.</b> The '+inr(PT.mo)+' runs on Meta only.','<b>When to add it:</b> once Meta has held its CAC for 2 weeks and the purchase events from the website match bank-settled bookings.','<b>First Google campaigns, ready to launch:</b> brand search (to guard the name), then English intent search for the US, Canada, UK and Australia (online puja, pitru puja online, sadhu seva online), then India festive intent.','<b>Budget:</b> start with about 15% of spend, taken from the weakest Meta campaign, and judge it on its own CAC.'])}
- <h3>Creative needed and tracking checks</h3>
- ${notes(['<b>Creative:</b> 16 new cuts a week (see Content pillars), with 3 to 4 reels a week from the Vrindavan team.','<b>Tracking before launch:</b> purchase events with value and currency in GA4, Meta Pixel with Conversions API; one test booking checked end to end by the team.','<b>Meta setup:</b> Advantage+ audience with the audience list as a signal; exclusions for buyers on the prospecting campaigns; Advantage+ sales (ASC) for nurture.','<b>Google Ads:</b> held for a later phase (see below).','<b>Reporting:</b> platform ROAS and bank-settled revenue shown separately every Monday.'])}
- ${call('Campaign names follow Meta’s current ones (Advantage+ sales campaigns, which replaced “Advantage+ Shopping”, shortened to ASC here).','Naming.')}`;
-}
-
 /* ================= TAB 8: NEXT 6 MONTHS ================= */
-function projPanel(){
- const P=PRJ;
- const hd=['Metric'].concat(MS);
- const R=(l,arr,f)=>[l].concat(arr.map(f));
- const body=[
-  R('Month',MONTHS,x=>x),
-  R('Ad spend',P.spend,inr),
-  R('CAC',P.cac,inr),
-  R('Orders',P.orders,n=>n.toFixed(0)),
-  R('AOV',P.aov,inr),
-  R('Ad revenue',P.rev,inr),
-  R('<b>Ad ROAS</b>',P.roas,x=>'<b>'+x2(x)+'</b>'),
-  R('Repeat rate',P.rr,x=>pct(x*100)),
-  R('Repeat revenue',P.rep,inr),
-  R('Total revenue',P.tot,inr),
-  R('<b>Overall ROAS</b> (with repeat)',P.oroas,x=>'<b>'+x2(x)+'</b>'),
-  R('Cumulative spend',P.cum,inr)
- ];
- const tot=P.rev.reduce((a,b)=>a+b,0), tr=P.tot.reduce((a,b)=>a+b,0), ts=P.cum[5];
- return `<h2>Next 6 months plan</h2>
- <p class="lede">From 1 January 2027 to 30 June 2027: what the six months could look like if spend grows 20% a month, CAC improves 5% a month before scaling pressure, AOV rises 5% over the period and repeat purchase improves 2.5 points a month from zero. Scaling pressure is built in, so the path is realistic, not a best case.</p>
- ${kpis([['Spend, month 6',inr(P.spend[5])],['Ad ROAS, month 6',x2(P.roas[5])],['Repeat rate, month 6',pct(P.rr[5]*100)],['Six-month spend',lakh(ts)]])}
- <h3>Assumptions</h3>
- ${T(['Input','Value','Basis'],[
-  ['Month 1 (January 2027)','The 30-day plan’s run rate: '+inr(PT.mo)+', CAC '+inr(PT.cac)+', AOV '+inr(PT.aov),'From the plan. The 30-day plan runs 13 Dec–11 Jan; the projection counts calendar months from 1 Jan'],
-  ['Spend','+20% every month','Instruction. Month 6: '+inr(P.spend[5])],
-  ['CAC','−5% a month from creative and learning gains, offset by +'+(SAT*100).toFixed(0)+'% a month scaling pressure (net about '+(((.95*(1+SAT))-1)*100).toFixed(1).replace('-','−')+'% a month)','Instruction (−5%) plus our assumption on saturation: 20% more spend each month reaches colder audiences and pushes CAC up. Replace with Ads Manager data after month 2'],
-  ['AOV','+5% in total over the six months (about 1% a month)','Instruction, read as a total rise. A 5% rise every month would add 28% by month 6 and is not realistic for a seva catalogue'],
-  ['Retention','Repeat rate 0% in month 1, then +2.5 points a month (the middle of 2–3)','Instruction. Repeat revenue = that month’s ad revenue × repeat rate']
- ])}
- <h3>Projection</h3>
- ${tbl(hd,body.map(r=>r),{left:[0]})}
- ${call(`<b>Realistic path, not a best case.</b> Ad ROAS moves from ${x2(P.roas[0])} to ${x2(P.roas[5])} by month 6 (overall ${x2(P.oroas[5])} with repeat). Month 6 stays close to the 5.5x the client has seen in festival peaks. Without the scaling pressure, the same inputs would give ${x2(PRJ_I[5])}, which we do not plan on. Festival months may beat the average and quiet months may fall below it.`,'Reality check.','warn')}
- <div class="grid2">
-  ${lineChart('Ad spend and total revenue','Month 1 to 6',MS,[{n:'Ad spend',d:P.spend,c:PAL[1]},{n:'Total revenue (with repeat)',d:P.tot,c:PAL[0]}],n=>'₹'+(n/100000).toFixed(1)+'L')}
-  ${lineChart('Ad ROAS and overall ROAS','Overall includes repeat sales',MS,[{n:'Ad ROAS',d:P.roas,c:PAL[1]},{n:'Overall ROAS',d:P.oroas,c:PAL[0]}],n=>n.toFixed(1)+'x')}
- </div>
- ${colChart('Repeat revenue each month','Repeat rate × ad revenue',MS,P.rep,n=>'₹'+(n/1000).toFixed(0)+'k',PAL[2])}
- <h3>Cautious case and reference</h3>
- ${T(['Month']. concat(MS),[
-  ['Spend (same)'].concat(PRJ_C.spend.map(inr)),
-  ['<b>Ad ROAS</b>'].concat(PRJ_C.roas.map(x=>'<b>'+x2(x)+'</b>')),
-  ['<b>Overall ROAS</b>'].concat(PRJ_C.oroas.map(x=>'<b>'+x2(x)+'</b>')),
-  ['Reference: instructed inputs with no scaling pressure (not planned on)'].concat(PRJ_I.map(x=>x2(x*PT.cac/PT.cac)))
- ],'Cautious: scaling pressure of +6% a month against the 5% gain (CAC drifts up about 0.7% a month), AOV +2.5% in total, repeat grows 1 point a month. Shown to bracket the expected path.')}
- <h3>Reasons for each assumption</h3>
- ${notes(['<b>Spend +20%:</b> only after the previous month holds its CAC; if CAC rises more than 15% above plan, hold spend flat for a month.','<b>CAC −5% a month, less scaling pressure:</b> the gain comes from more distinct creatives, better landing pages and ASC learning. A 4% a month offset is assumed because spend rises 20% a month.','<b>AOV +5% in total:</b> from tiers, add-ons, bundles and family names (see Website tab).','<b>Repeat +2.5 points:</b> from tithi reminders, second-seva messages and annual ritual reminders (see Retention tab).','<b>Seasonality:</b> the plan does not model it. Pitru Paksh, Navratri and Janmashtami are likely to beat the average month. Recalculate after each festival.'])}
- <h3>Totals</h3>
- ${T(['Six-month view','Amount'],[['Total ad spend',inr(ts)],['Ad revenue',inr(tot)],['Repeat revenue',inr(tr-tot)],['Total revenue',inr(tr)],['Overall ROAS',x2(tr/ts)]])}`;
-}
-
 /* ================= TAB 9: PRE-REQUISITES ================= */
 function prereqPanel(){
  return `<h2>Pre-requisites</h2>
@@ -851,7 +578,7 @@ function commercialsPanel(){
   <div class="card"><div class="tier" style="margin-top:0"><h3>Package 2</h3><span class="pill">₹40,000/mo</span></div>
    <div class="lab">Performance marketing</div>${notes(['Meta and Google Ads management','Campaign set-up, execution and ongoing optimisation','Regular performance reporting','Dedicated point of contact plus a supervisor'])}
    <div class="lab">Creatives</div>${notes(['Unlimited creatives for the campaigns in this plan'])}${off(40000)}</div>
-  <div class="card"><div class="tier" style="margin-top:0"><h3>Package 3</h3><span class="pill">₹50,000/mo</span><span class="pill warn">Fits this plan</span></div>
+  <div class="card"><div class="tier" style="margin-top:0"><h3>Package 3</h3><span class="pill">₹50,000/mo</span><span class="pill warn">Fits India alone</span></div>
    <div class="lab">Everything in Package 2, plus</div>${notes(['<b>Retention marketing:</b> the flows and monthly campaigns in the Retention tab (Kwik Engage set-up and management)','<b>Website management:</b> unlimited hours, used for the changes in the Website and AOV tab'])}${off(50000)}</div>
  </div>
  <p class="tnote">The offer applies to the monthly retainer only. Ad spend is paid separately to Meta (and to Google when added) and is not part of the retainer. Kwik Engage and WhatsApp channel charges are separate.</p>
@@ -876,7 +603,8 @@ function commercialsPanel(){
   ${B('','Social media','₹30,000<small>/mo</small>','15 posts a month: 5 reels and 10 posts. Stories posted every alternate day.')}
   ${B('','Social media','₹45,000<small>/mo</small>','20 posts a month: 8 reels and 12 posts. Stories posted every day.')}
  </div>
- ${call(`The 30 day plan is ${inr(PT.mo)} a month of ad spend and the projection peaks at ${inr(PRJ.spend[5])} in month 6, both inside the <b>₹0 to 3 Lacs</b> slab. This strategy includes retention and website changes, which <b>Package 3 (₹50,000)</b> covers. With Package 1 (₹25,000), Prabhu Seva would supply all creatives and run the retention flows and website changes itself. If spend passes ₹3 lakh a month, the engagement moves to the ₹3 to 7 Lacs slab at ₹60,000 a month. Kwik Engage fees, GST and ad spend are extra.`,'Where Prabhu Seva sits.')}
+ ${call((()=>{const slab=n=>n<=300000?'the <b>₹0 to 3 Lacs</b> slab (Packages 1 to 3)':n<=700000?'the <b>₹3 to 7 Lacs</b> slab at ₹60,000 a month':n<=1000000?'the <b>₹7 to 10 Lacs</b> slab at ₹78,000 a month':n<=1500000?'the <b>₹10 to 15 Lacs</b> slab at ₹95,000 a month':n<=2500000?'the <b>₹15 to 25 Lacs</b> slab at ₹1,20,000 a month':'the <b>₹25+ Lacs</b> slab, which is scoped individually';const m25=ALL.spend.findIndex(x=>x>2500000);const jan=PT.mo+SUMB(W1K);
+ return `India alone is ${inr(PT.mo)} a month and fits Packages 1 to 3. With the international markets in the plan, ad spend is about ${lakh(jan)} in January 2027 (India plus the four Wave 1 markets), which is ${slab(jan)}, and reaches ${lakh(ALL.spend[5])} in month 6${m25>=0?', passing ₹25 Lacs in '+MS[m25]+' (the ₹25+ Lacs slab, scoped individually)':''}. The engagement therefore moves to the higher slab once the international budgets start. This strategy includes retention and website changes. If spend is limited to India, Package 3 (₹50,000) covers them; with Package 1 (₹25,000) Prabhu Seva would supply all creatives and run the retention flows and website changes itself. Kwik Engage fees, GST and ad spend are extra.`;})(),'Where Prabhu Seva sits.')}
  <h3>5. How the engagement works</h3>
  ${notes(['<b>Performance marketing:</b> a monthly retainer billed against the ad budget slab above, reviewed if spend moves into a different slab.','<b>Website management:</b> included with unlimited hours. Work is planned and prioritised together, not billed per task.','<b>Website changes without the package:</b> if the client does not opt for the website management package and still wants changes made to the website, that work is billed according to the hours of work done.'])}
  <h3>6. Next steps</h3>
@@ -885,20 +613,15 @@ function commercialsPanel(){
 
 /* ================= MARKET MODEL (shared by the new tabs) ================= */
 const FX=93; /* planning rate, INR per US$; rate sites showed about 92.5 to 93 in early Dec 2026 */
-const usd=r=>'US$'+(r/FX>=10?Math.round(r/FX):(r/FX).toFixed(1));
+const usd=r=>'US$'+(r/FX>=10?Math.round(r/FX).toLocaleString('en-US'):(r/FX).toFixed(1));
 const flg=k=>`<span class="fl">${flagSvg(k)}</span>`;
 const MKS=[
  {k:'us',n:'United States',fl:'us',w:'Wave 1 · Jan 2027'},
  {k:'uk',n:'United Kingdom',fl:'uk',w:'Wave 1 · Jan 2027'},
- {k:'ca',n:'Canada',fl:'ca',w:'Wave 1b · Jan 2027, small test'},
- {k:'au',n:'Australia',fl:'au',w:'Wave 1b · Jan 2027, small test'},
+ {k:'ca',n:'Canada',fl:'ca',w:'Wave 1 · Jan 2027'},
+ {k:'au',n:'Australia',fl:'au',w:'Wave 1 · Jan 2027'},
  {k:'ae',n:'UAE',fl:'ae',w:'Wave 2 · from Mar 2027, after checks'}
 ];
-/* share of the international budget by month index 0..5 (each month sums to 100%) */
-const MSH={us:[7/15,7/15,.40,.40,.36,.36],uk:[.30,.30,.25,.25,.24,.24],ca:[2/15,2/15,.15,.15,.15,.15],au:[.10,.10,.10,.10,.10,.10],ae:[0,0,.10,.10,.15,.15]};
-const INTLB=CAMP[2].b;
-const intlSpend=i=>INTLB*Math.pow(1.2,i);
-const mBud=(k,i)=>intlSpend(i)*MSH[k][i];
 /* planning scenarios per market (US$): [favourable, middle, hard] */
 const MD={
  us:{cpm:[16,18,23],cpc:[1.24,1.90,2.69],cvr:[.030,.020,.012]},
@@ -908,11 +631,45 @@ const MD={
  ae:{cpm:[5.4,8,12],cpc:[.45,.65,.90],cvr:[.025,.015,.009]}
 };
 const mCac=(k,s)=>MD[k].cpc[s]/MD[k].cvr[s]*FX;           /* INR per purchase */
-const AOVI=CAMP[2].aov;                                    /* international AOV used in the plan */
-const SHARE=INTLB/PT.mo;                                   /* international share of the month-1 budget */
-const OTH=(()=>{const o=CAMP.filter((c,i)=>i!==2);const b=o.reduce((t,c)=>t+c.b,0),r=o.reduce((t,c)=>t+c.r,0);return {b,r,roas:r/b};})();
-const blend=(share,cac)=>OTH.roas*(1-share)+(AOVI/cac)*share;
-const cacFor5=(()=>{const need=5-OTH.roas*(1-SHARE);return need>0?AOVI*SHARE/need:Infinity;})();
+/* ================= V2 MODEL: 50 ORDERS PER MARKET, BUILT FROM THE BENCHMARKS ================= */
+const ORD=50;                                   /* target orders in each market's first month */
+const ST={us:0,uk:0,ca:0,au:0,ae:2};            /* month index in which each market starts (UAE from March) */
+const rnd=(n,u)=>Math.round(n/u)*u;
+const B1=k=>rnd(ORD*mCac(k,1),1000);            /* first-month budget = 50 x middle cost per order, to the nearest Rs 1,000 */
+const AOVI=2600;                                /* international AOV used in the plan (unchanged) */
+const RR=[0,.025,.05,.075,.10,.125];            /* repeat rate by month since a market starts */
+const SIX=a=>a.reduce((s,x)=>s+x,0);
+const MK=k=>MKS.find(m=>m.k===k);
+const M1=k=>{const b=B1(k),c=mCac(k,1),od=ORD,rv=ORD*AOVI;return{b,c,od,rv,roas:rv/b,day:b/31};};
+const ALLK=MKS.map(m=>m.k), W1K=['us','uk','ca','au'];
+const SUMB=ks=>ks.reduce((t,k)=>t+B1(k),0);
+const SUMV=(ks,s)=>ks.reduce((t,k)=>t+ORD*mCac(k,s),0);
+const mProj=k=>{const o={on:[],spend:[],cac:[],aov:[],orders:[],rev:[],roas:[],rr:[],rep:[],tot:[],oroas:[],cum:[]};let cum=0;
+ for(let i=0;i<6;i++){const j=i-ST[k];
+  if(j<0){['spend','cac','aov','orders','rev','roas','rr','rep','tot','oroas'].forEach(x=>o[x].push(0));o.on.push(false);o.cum.push(cum);continue;}
+  const s=B1(k)*Math.pow(1.2,j),c=mCac(k,1)*Math.pow(.95*(1+SAT),j),a=AOVI*Math.pow(1.05,i/5),od=s/c,rv=od*a,r=RR[j],rp=rv*r;cum+=s;
+  o.on.push(true);o.spend.push(s);o.cac.push(c);o.aov.push(a);o.orders.push(od);o.rev.push(rv);o.roas.push(rv/s);o.rr.push(r);o.rep.push(rp);o.tot.push(rv+rp);o.oroas.push((rv+rp)/s);o.cum.push(cum);}
+ return o;};
+const MP={};MKS.forEach(m=>MP[m.k]=mProj(m.k));
+const ALL=(()=>{const o={spend:[],ispend:[],orders:[],rev:[],rep:[],tot:[],roas:[],oroas:[],cum:[]};let cum=0;
+ for(let i=0;i<6;i++){let sp=PRJ.spend[i],od=PRJ.orders[i],rv=PRJ.rev[i],rp=PRJ.rep[i],isp=0;
+  ALLK.forEach(k=>{sp+=MP[k].spend[i];od+=MP[k].orders[i];rv+=MP[k].rev[i];rp+=MP[k].rep[i];isp+=MP[k].spend[i];});cum+=sp;
+  o.spend.push(sp);o.ispend.push(isp);o.orders.push(od);o.rev.push(rv);o.rep.push(rp);o.tot.push(rv+rp);o.roas.push(rv/sp);o.oroas.push((rv+rp)/sp);o.cum.push(cum);}
+ return o;})();
+const COL6=['#5E17EB','#D98E1F','#2F6F8F','#B5533C','#B9A6F2','#2E8B57'];
+const AUD={
+ us:'United States · age 28–60 · English captions, Hindi audio · Advantage+ audience; buyers excluded',
+ uk:'United Kingdom · age 28–60 · English captions, Hindi audio · Advantage+ audience; buyers excluded',
+ ca:'Canada, Quebec excluded · age 28–60 · English captions, Hindi audio · Advantage+ audience; buyers excluded',
+ au:'Australia · age 28–60 · English captions, Hindi audio · Advantage+ audience; buyers excluded',
+ ae:'UAE · age 28–60 · English captions, devotional creative only · Advantage+ audience; buyers excluded'};
+const ROLE={
+ us:'The largest and most competitive market and the dearest to reach. It is planned as its own market with a full budget, because 50 orders here cost more than anywhere else.',
+ uk:'The most efficient of the four English-language markets: about a third cheaper to reach than the US per thousand views, and conversion rates close to the US.',
+ ca:'A mid-priced market with benchmarks close to the UK. Runs as its own ad set with its own budget; Quebec is left out until a French page exists.',
+ au:'A mid-priced market with a friendly time zone for a live link. Runs as its own ad set. No food prasad by post.',
+ ae:'The cheapest media and the closest time zone, but the highest legal risk. Its first month starts only after the compliance checks; the conversion rate for this market was not collected.'};
+const tot1=()=>{const b=SUMB(ALLK);let rv=0;ALLK.forEach(k=>rv+=M1(k).rv);return{b,rv,roas:rv/b};};
 const mcard=(m,pill,h)=>card(`${flg(m.fl)}${m.n}`,pill,h);
 const tag=(t,c)=>`<span class="pill${c?' '+c:''}">${t}</span>`;
 
@@ -1110,8 +867,6 @@ function compliancePanel(){
 function benchPanel(){
  const k5=MKS.map(m=>m.k);
  const cacRows=MKS.map(m=>{const d=MD[m.k];return [`<b>${m.n}</b>`,'US$'+d.cpc[0].toFixed(2)+' · '+(d.cvr[0]*100).toFixed(1)+'%','US$'+d.cpc[1].toFixed(2)+' · '+(d.cvr[1]*100).toFixed(1)+'%','US$'+d.cpc[2].toFixed(2)+' · '+(d.cvr[2]*100).toFixed(1)+'%',inr(mCac(m.k,0)),inr(mCac(m.k,1)),inr(mCac(m.k,2))];});
- const need=[5,3,2].map(r=>[`${r}x`,inr(AOVI/r),usd(AOVI/r)]);
- const grid=[[.05],[.10],[.15]].map(([s])=>[`<b>${Math.round(s*100)}% international</b>`].concat([800,2000,4000,8000].map(c=>x2(blend(s,c)))));
  const cpmItems=[{l:'United States',v:18,c:PAL[0]},{l:'Australia',v:14,c:PAL[1]},{l:'Canada',v:12.5,c:PAL[2]},{l:'United Kingdom',v:11.5,c:PAL[3]},{l:'UAE',v:8,c:PAL[4]},{l:'India (for scale)',v:1.36,c:'#9A9A9A'}];
  return `<h2>Benchmark metrics by market</h2>
  <p class="lede">What it costs to reach and convert people in each market: CPM, CPC and conversion rate, with the ranges we found, the gaps, and what they imply for Prabhu Seva.</p>
@@ -1147,195 +902,119 @@ function benchPanel(){
  ],[1,2])}
  <h3>What those ranges imply for cost per purchase</h3>
  ${W(['Market','Favourable: CPC · conversion','Middle','Hard','CAC favourable','CAC middle','CAC hard'],cacRows,[1,2,3,4,5,6],{note:'CAC = CPC ÷ conversion rate × ₹'+FX+'. “Favourable” pairs the lowest CPC with the highest conversion rate in the range; “hard” pairs the highest CPC with a low rate. The CPC and conversion inputs are Emveto planning assumptions anchored on the ranges above; they are not forecasts.'})}
- ${call('<b>The honest read.</b> The plan assumes an international CAC of <b>'+inr(CAMP[2].cac)+'</b> and an AOV of <b>'+inr(AOVI)+'</b> ('+x2(AOVI/CAMP[2].cac)+'). At benchmark costs, cold-traffic cost per purchase in the US, UK, Canada and Australia lands in the thousands of rupees, even in the favourable case. International therefore has to be run as a <b>learning budget</b> and judged on blended ROAS, new customers and repeat seva, not on a 5x in-platform return.','Where the plan and the benchmarks disagree.','warn')}
+ ${call('<b>The honest read.</b> At the middle planning inputs, one purchase costs between <b>'+inr(Math.min(...ALLK.map(k=>mCac(k,1))))+'</b> and <b>'+inr(Math.max(...ALLK.map(k=>mCac(k,1))))+'</b>, against an average order of <b>'+inr(AOVI)+'</b>. A first order does not pay for itself in any of the five markets ('+x2(Math.min(...ALLK.map(k=>AOVI/mCac(k,1))))+' to '+x2(Math.max(...ALLK.map(k=>AOVI/mCac(k,1))))+'). That is normal for diaspora seva acquisition. It is why the plan budgets each market for 50 orders from these costs, and why repeat seva is built in from the start.','Where the order value and the benchmarks disagree.','warn')}
  <h3>What would have to be true</h3>
- ${T(['Target ROAS','Highest CAC the plan can afford at AOV '+inr(AOVI),'In US dollars'],need,'Margin was not provided; ROAS 1x means spend equals revenue.')}
- ${T(['Blended plan ROAS if international is…','CAC ₹800 (the plan)','CAC ₹2,000','CAC ₹4,000','CAC ₹8,000'],grid,'Blended = India and nurture campaigns at their planned '+x2(OTH.roas)+' on the rest of the budget, plus international at AOV ÷ CAC. The 5x target holds only while international CAC stays at or below about '+inr(cacFor5)+' at a '+Math.round(SHARE*100)+'% share.')}
- ${notes(['<b>The downside is capped.</b> With international at '+Math.round(SHARE*100)+'% of spend, blended ROAS stays near '+x2(blend(SHARE,8000))+' even if international costs ₹8,000 a purchase.','<b>Four levers move international CAC:</b> a creative that earns a cheaper click (CPC), a page that converts better (English site, local prices, WhatsApp option), a higher first order (family-name packs lift AOV), and warm audiences (viewers, visitors, past buyers) that convert far better than cold ones.','<b>The real prize is repeat.</b> A shraddh is annual and Amavasya is monthly. Lifetime value, not the first order, is what makes a US click worth buying. The retention tab builds for it.','<b>Decision for the client:</b> keep '+Math.round(SHARE*100)+'% international as a learning budget and accept a blended ROAS around '+x2(blend(SHARE,4000))+' to '+x2(blend(SHARE,2000))+' in the first months, or cap international near 5% to protect 5x. We recommend the first.'])}
+ ${T(['Market','Cost per order, middle','AOV for 1x (break-even)','AOV for 2x','AOV for 3x','AOV for 5x'],MKS.map(m=>{const c=mCac(m.k,1);return [`${flg(m.fl)}<b>${m.n}</b>`,inr(c),inr(c),inr(2*c),inr(3*c),inr(5*c)];}),'The plan’s international order value is '+inr(AOVI)+'. Margin was not provided; ROAS 1x means spend equals revenue.')}
+ ${notes(['<b>Four levers move cost per order:</b> a creative that earns a cheaper click (CPC), a page that converts better (English site, local prices, WhatsApp option), a higher first order (family-name packs and gift-a-seva lift AOV), and warm audiences (viewers, visitors, past buyers) that convert far better than cold ones.','<b>The real prize is repeat.</b> A shraddh is annual and Amavasya is monthly. Lifetime value, not the first order, is what makes a US click worth buying. The retention tabs build for it.','<b>The budgets are built from this page.</b> Market entry strategy multiplies the middle cost per order by 50 for each market; the Next 30 days tabs then set the campaigns. At favourable costs the five markets need '+lakh(SUMV(ALLK,0))+', at middle about '+lakh(SUMV(ALLK,1))+', at hard '+lakh(SUMV(ALLK,2))+'.'])}
  <h3>How to use this</h3>
  ${notes(['Judge month 1 on <b>leading signals</b>: 3-second view rate, link CTR, cost per landing-page view, add to cart, WhatsApp starts.','At week 2 replace every figure above with Prabhu Seva’s own CPM, CPC and conversion rate by country (Ads Manager breakdown by country).','Re-run the CAC table monthly. Scale a market only when its measured CAC is under the ceiling the client sets.'])}
  <p class="tnote">Sources: Lebesgue 2026 ecommerce benchmark; AdMake; Adligator; Stackmatix; Adamigo; Feedbird; Triple Whale (Aug 2026); WordStream 2026; Metricool; IRP Commerce (UK and Ireland rate). Exchange rate from poundsterlinglive and univest (early Dec 2026). Figures were read from the search results of 21 Dec 2026.</p>`;
 }
 
 /* ================= TAB 6: MARKET ENTRY STRATEGY ================= */
+/* ================= TAB 6: MARKET ENTRY STRATEGY AND BUDGET ================= */
+const budTxt=k=>{const m=MK(k),d=MD[k],M=M1(k);
+ return `<b>${inr(M.b)}</b> in the first month (${usd(M.b)}): 50 orders × ${inr(M.c)} per order, from a US$${d.cpc[1].toFixed(2)} click and a ${(d.cvr[1]*100).toFixed(1)}% conversion rate. About ${inr(M.day)} a day. At the planned ${inr(AOVI)} order value the first order returns ${x2(M.roas)}.`;};
 function entryPanel(){
- const sum=MKS.map(m=>{const i0=0,i2=2,i5=5;return [`${flg(m.fl)}<b>${m.n}</b>`,m.w,inr(mBud(m.k,0)),inr(mBud(m.k,2)),inr(mBud(m.k,5)),(MSH[m.k][0]*100).toFixed(0)+'% → '+(MSH[m.k][5]*100).toFixed(0)+'%'];});
- const tot=i=>inr(MKS.reduce((t,m)=>t+mBud(m.k,i),0));
- sum.push(['<b>Total international</b>','',tot(0),tot(2),tot(5),'100%']);
- const learn=MKS.filter(m=>m.k!=='ae').map(m=>{const b=mBud(m.k,0)/FX,d=MD[m.k];const clicks=b/d.cpc[1];return [`<b>${m.n}</b>`,inr(mBud(m.k,0)),usd(mBud(m.k,0)),'~'+Math.round(clicks),'~'+(clicks*d.cvr[1]).toFixed(1)];});
+ const T1=tot1();
+ const rows=MKS.map(m=>{const d=MD[m.k],M=M1(m.k);return [`${flg(m.fl)}<b>${m.n}</b>`,m.w,'US$'+d.cpc[1].toFixed(2),(d.cvr[1]*100).toFixed(1)+'%',inr(M.c),String(ORD),'<b>'+inr(M.b)+'</b>',inr(M.day)];});
+ rows.push({cls:'tot',cells:['<b>Five markets</b>','','','','','<b>'+(ORD*5)+'</b>','<b>'+inr(T1.b)+'</b>',inr(T1.b/31)]});
+ const ret=MKS.map(m=>{const M=M1(m.k);return [`${flg(m.fl)}<b>${m.n}</b>`,inr(M.b),String(ORD),inr(AOVI),inr(M.rv),'<b>'+x2(M.roas)+'</b>',inr(M.c)];});
+ ret.push({cls:'tot',cells:['<b>Five markets</b>','<b>'+inr(T1.b)+'</b>',String(ORD*5),inr(AOVI),'<b>'+inr(T1.rv)+'</b>','<b>'+x2(T1.roas)+'</b>','']});
+ const sc=MKS.map(m=>{const k=m.k,M=M1(k);return [`<b>${m.n}</b>`,inr(mCac(k,0)),inr(ORD*mCac(k,0)),inr(mCac(k,1)),'<b>'+inr(M.b)+'</b>',inr(mCac(k,2)),inr(ORD*mCac(k,2)),(M.b/mCac(k,0)).toFixed(0),(M.b/mCac(k,2)).toFixed(0)];});
+ sc.push({cls:'tot',cells:['<b>Five markets</b>','',inr(SUMV(ALLK,0)),'','<b>'+inr(T1.b)+'</b>','',inr(SUMV(ALLK,2)),'','']});
  const P=(m,pill,rows)=>mcard(m,pill,rows.map(r=>`<div class="lab">${r[0]}</div>${Array.isArray(r[1])?ul(r[1]):'<p>'+r[1]+'</p>'}`).join(''));
  const cards=[
   P(MKS[0],'Wave 1',[
-   ['Role','The largest and most competitive market. Use it to learn which angle and hook work.'],
-   ['How to position','“A sankalp in your family’s name, performed in Vrindavan, with proof you can watch.” Lead with ancestors (the clearest need, and the nearest rival is seasonal). Festivals second. Do not lead with problems or remedies.'],
+   ['Role',ROLE.us],
+   ['How to position','“A sankalp in your family’s name, performed in Vrindavan, with proof you can watch.” Lead with ancestors (the clearest need, and the nearest rival is seasonal). Krishna festivals second. Do not lead with problems or remedies.'],
    ['Prices to show',`Brand tiers in dollars: ₹501 starter ≈ ${usd(501)} (proposed), ₹1,500 ≈ ${usd(1500)}, ₹2,100 ≈ ${usd(2100)}. Final dollar prices are the client’s call.`],
    ['Content and creative',['Reels 9:16: the sankalp being written, a sadhu meal, aarti; Hindi audio with English captions','Dated 4:5 cards with true cut-offs; a 4-step “how it works” carousel','No city-swapped lines; no distress openers','Time: the 6:00 AM IST aarti is 7:30 PM Eastern (the day before) and 4:30 PM Pacific, so a live link works in the US evening']],
-   ['Budget and why',`${inr(mBud('us',0))} in month 1 (${(MSH.us[0]*100).toFixed(0)}% of international). It is the highest-CPM market, so it gets the most to learn from, but not more: at planning costs it buys only a few dozen clicks, enough to read hooks and landing behaviour, not purchases.`],
+   ['Budget and why',budTxt('us')],
    ['On the website',['English home page and checkout; prices in US$; Apple Pay, Google Pay and cards (confirm gateway)','Refund, shipping, privacy and terms pages; cookie banner and Global Privacy Control signal','No physical prasad at launch; proof arrives by WhatsApp and email']],
    ['Retention',['Email first; WhatsApp only after opt-in at checkout; SMS only after written consent (confirm TCPA)','Annual reminder before each saved shraddh date; monthly Amavasya nudge','Proof update after each seva']]]),
   P(MKS[1],'Wave 1',[
-   ['Role','The efficient learning market: about a third cheaper to reach than the US per thousand views.'],
+   ['Role',ROLE.uk],
    ['How to position','Same promise, with a duty-to-elders tone and a clear “your name, said on the day” line. Pitru and a gift-a-seva for Mothering Sunday (7 Mar 2027).'],
    ['Content and creative',['Same reels, new hooks for UK time (6:00 AM IST is about 12:30 AM in the UK, so lead with a morning replay)','A “what you receive, and when” carousel; pounds in the price card','Avoid hidden-fee language; show the total']],
-   ['Budget and why',`${inr(mBud('uk',0))} in month 1 (${(MSH.uk[0]*100).toFixed(0)}%). Lower CPM means more clicks for the money, so the UK is the best place to test a second creative idea.`],
+   ['Budget and why',budTxt('uk')],
    ['On the website',['Prices in £ with the total shown; 14-day cancellation wording that fits a dated service','UK GDPR notice, PECR cookie consent; check whether a UK representative is needed']],
    ['Retention',['Email and WhatsApp with recorded consent (PECR)','Hold the monthly subscription seva until the UK subscription rules settle (start date to confirm)']]]),
-  P(MKS[2],'Wave 1b',[
-   ['Role','A small test with mid-priced media. Shares an ad set with Australia in month 1 so it can spend enough to read.'],
+  P(MKS[2],'Wave 1',[
+   ['Role',ROLE.ca],
    ['How to position','Same promise. Giving-led angles (sadhu meal, cow seva) alongside pitru, since community giving is a strong motive (inferred).'],
    ['Content and creative',['Reuse the US and UK reels; swap price card, date and time zone','English only at launch; Quebec excluded until a French page exists']],
-   ['Budget and why',`${inr(mBud('ca',0))} in month 1 (${(MSH.ca[0]*100).toFixed(0)}%). Too little to run alone, so it sits in a shared ad set with Australia.`],
+   ['Budget and why',budTxt('ca')],
    ['On the website',['Prices in C$; policy pages; cookie notice; consent for every email and text (CASL)','Province-wise refund wording (confirm)']],
    ['Retention',['Email first, with CASL consent records; WhatsApp after opt-in']]]),
-  P(MKS[3],'Wave 1b',[
-   ['Role','A small test. Time zone and summer holidays favour it in January.'],
+  P(MKS[3],'Wave 1',[
+   ['Role',ROLE.au],
    ['How to position','Same promise; a live link works well (6:00 AM IST is 11:30 AM in Sydney in summer). No food prasad by post: proof is digital.'],
-   ['Content and creative',['Reuse reels; summer-holiday framing for Sankranti; Mother’s Day on 9 May 2027 for the gift angle']],
-   ['Budget and why',`${inr(mBud('au',0))} in month 1 (${(MSH.au[0]*100).toFixed(0)}%). A small, steady cell in the shared Canada and Australia ad set.`],
+   ['Content and creative',['Reuse reels; summer-holiday framing; Mother’s Day on 9 May 2027 for the gift angle']],
+   ['Budget and why',budTxt('au')],
    ['On the website',['Prices in A$; refund wording that respects consumer guarantees; no “no refunds” line; no physical prasad or beads (biosecurity)']],
    ['Retention',['Email with Spam Act consent and unsubscribe; WhatsApp after opt-in']]]),
   P(MKS[4],'Wave 2',[
-   ['Role','The cheapest media and the closest time zone, but the highest legal risk. Start only after the compliance checks and a first set of results elsewhere.'],
+   ['Role',ROLE.ae],
    ['How to position','Plain devotion: a seva done in a named place, with proof. <b>No astrology, prediction, remedy or dosha language at all</b>; these are criminal offences there.'],
    ['Content and creative',['Calm, modest creative; care in the Ramadan window (about 8 Feb to 9 Mar 2027, confirm); no “powerful ritual” claims','Mother’s Day in the UAE falls on 21 Mar']],
-   ['Budget and why',`${inr(mBud('ae',2))} in month 3, rising to ${inr(mBud('ae',5))} in month 6 if it earns it. The conversion rate for this market was not collected, so it begins as an experiment.`],
+   ['Budget and why',budTxt('ae')+' Its first month is March 2027 at the earliest. The conversion rate was not collected, so this figure is the least certain of the five.'],
    ['On the website',['Prices in AED with VAT shown (confirm); payments page; English with an optional Arabic page (confirm)','No donation button until fundraising rules are cleared (confirm)']],
    ['Retention',['WhatsApp-first; consent and an approved template; email second']]])
  ];
- return `<h2>Market entry strategy</h2>
- <p class="lede">For each market: how to position the seva, what content and creative to make, how much to spend and why, what the website needs, and how retention should work.</p>
- ${kpis([['Markets','5'],['Month-1 international budget',inr(INTLB)],['Wave 1','US · UK'],['Wave 2','UAE (Mar)']])}
- ${call('<b>The plan in one line.</b> Start with the US and the UK, where the learning is, add Canada and Australia as small cells, and open the UAE only after the legal checks. Month 1 is a <b>signal test</b>: the budget is too small to read purchase cost in any single market.','Entry order.')}
- <h3>How the international budget splits</h3>
- ${T(['Market','Wave','Month 1','Month 3','Month 6','Share, month 1 → 6'],sum,'International spend keeps the '+Math.round(SHARE*100)+'% share and grows 20% a month with the rest of the plan. Shares move as markets earn or fail to earn budget; this is a starting split, not a forecast.')}
- <h3>What month 1 can and cannot teach</h3>
- ${T(['Market','Month-1 budget','In dollars','Link clicks it buys (middle CPC)','Purchases at middle conversion'],learn,'These use the middle planning inputs on the benchmarks tab. Fewer than one purchase per market is the normal result at this budget, which is why month 1 is read on view rate, link CTR, cost per landing-page view, add to cart and WhatsApp starts.')}
- ${notes(['<b>One decision is needed from the client:</b> whether to treat the first months as a signal test (our recommendation) or to raise the international share, which would lower blended ROAS unless CAC proves lower than the benchmarks suggest.','<b>Why not spread evenly?</b> Even ₹15,000 split five ways gives each market too little to learn from. We concentrate on two and pair the rest.'])}
+ return `<h2>Market entry strategy and budget</h2>
+ <p class="lede">For each market: how to position the seva, what content and creative to make, how much to spend and why, what the website needs, and how retention should work. Each budget is sized to win 50 orders in the first month.</p>
+ ${kpis([['Orders to win, per market','50'],['Month-1 budget, five markets',lakh(T1.b)],['At favourable to hard costs',lakh(SUMV(ALLK,0))+' to '+lakh(SUMV(ALLK,2))],['India, separate',inr(PT.mo)]])}
+ ${call('A starting budget of ₹10,000 to ₹12,000 a month cannot show whether a market works: at benchmark costs it buys a handful of clicks and no orders. So every market is planned backwards from the goal: <b>50 orders in its first month</b>, at the benchmark cost per purchase (CPC ÷ conversion rate). The total goes well past ₹1 lakh. That is the cost of a fair test, and it is shown plainly so the client can decide with the real figure.','How the budget is set.')}
+ <h3>How each budget is built</h3>
+ ${T(['Market','Starts','Middle CPC','Middle conversion rate','Cost per order','Orders','Month-1 budget','Per day'],rows,'Budget = 50 × cost per order, rounded to the nearest ₹1,000. CPC and conversion rate are the middle planning inputs on the Benchmark metrics tab (Emveto assumptions anchored on published ranges, not forecasts). UAE’s conversion rate was not collected. Rate: ₹'+FX+' per US$.')}
+ <h3>What 50 orders returns on the first order</h3>
+ ${T(['Market','Budget','Orders','AOV','First-order revenue','Return on first order','AOV needed to break even'],ret,'The AOV of '+inr(AOVI)+' is the plan’s international assumption and has not been adjusted to flatter the result. Repeat orders and higher-value packs are what close the gap; see the Next 6 months tab for the repeat path.')}
+ ${call(`<b>The honest read.</b> At ${inr(AOVI)} per order, every international market returns less than ₹1 for each ₹1 spent on the first order (${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))}). Across the five markets, ${inr(T1.b)} buys 250 first orders and ${inr(T1.rv)} of revenue. With India’s ${inr(PT.mo)} (${x2(PT.roas)}) the first month returns about ${x2((PT.rev+T1.rv)/(PT.mo+T1.b))} overall. The 5x target holds for India; the international markets are a customer-acquisition investment that has to be earned back through repeat seva, family-name packs and gift orders.`,'What the client should know.','warn')}
+ <h3>If costs land somewhere else</h3>
+ ${T(['Market','Cost per order, favourable','Budget for 50 orders, favourable','Cost per order, middle','Planned budget','Cost per order, hard','Budget for 50 orders, hard','Orders from planned budget, favourable','Orders from planned budget, hard'],sc,'Favourable pairs the lowest CPC with the highest conversion rate in each range; hard pairs the highest CPC with a low rate. If costs land in the hard range the planned budget buys well under 50 orders, which is why every market has a stop-loss rule below.')}
+ ${notes(['<b>Stop-loss, per market (starting rules):</b> pause a creative that has spent twice the middle cost per order with no purchase; at day 14, if the market’s cost per purchase is above its hard-case figure, cut spend by half and review before spending more.','<b>Scale rule:</b> raise a market’s budget about 20% every 3 to 4 days only after seven days with cost per purchase at or below its middle figure.','<b>Replace the benchmarks with real numbers:</b> after the first two weeks, rebuild each budget from Prabhu Seva’s own CPM, CPC and conversion rate by country.','<b>Order of launch:</b> the US, UK, Canada and Australia open in January 2027 once the English site and policy pages are live. The UAE opens only after the compliance checks (earliest March 2027).'])}
  <h3>Market by market</h3>
  <div class="grid2">${cards.join('')}</div>`;
 }
 
-/* ================= TAB 11: CAMPAIGN STRUCTURE BY MARKET ================= */
-function campPanel(){
- const f=n=>inr(n);
- const days=31;
- const rows=[
-  ['INTL | US | TOF | Prospecting','US','TOF · new people','Purchase','Ad set “US”. Age 28–60, English captions with Hindi audio. Broad, Advantage+ audience. Buyers excluded.',f(mBud('us',0)),f(mBud('us',0)/days),'Ancestors, festival, gift-a-seva reels and statics'],
-  ['INTL | UK | TOF | Prospecting','UK','TOF · new people','Purchase','Ad set “UK”. Age 28–60. Broad. Buyers excluded.',f(mBud('uk',0)),f(mBud('uk',0)/days),'Same reels; £ price card'],
-  ['INTL | CA+AU | TOF | Prospecting','Canada, Australia','TOF · new people','Purchase','Ad set “CA and AU”, two countries in one ad set so it can spend enough. Quebec excluded.',f(mBud('ca',0)+mBud('au',0)),f((mBud('ca',0)+mBud('au',0))/days),'Same reels; C$ and A$ price cards'],
-  ['ALL | ASC | MOF | Nurture','All markets','MOF · engaged and past buyers','Purchase','Advantage+ sales campaign. Existing-customer list, site visitors 30 days, video and Instagram engagers 30 days. Country shown as a breakdown, not separate ad sets.',f(CAMP[3].b),f(CAMP[3].b/days),'Benefits, Acharya and priests, Trust, FAQs, next seva for past buyers'],
-  ['INTL | UAE | TOF | Prospecting (from Mar)','UAE','TOF · new people','Purchase','Opens only after the compliance checks and a first read from the US and UK.',f(mBud('ae',2))+' (month 3)','','Devotional copy only; no prediction or remedy language']
- ];
- const recon=[
-  ['IN | Festive prospecting',inr(CAMP[0].b),'India only'],
-  ['IN | Festive conversion burst',inr(CAMP[1].b),'India only'],
-  ['INTL | Prospecting (US '+inr(mBud('us',0))+', UK '+inr(mBud('uk',0))+', CA+AU '+inr(mBud('ca',0)+mBud('au',0))+')',inr(CAMP[2].b),'Matches the 30-day plan'],
-  ['ALL | ASC nurture',inr(CAMP[3].b),'Matches the 30-day plan'],
-  ['<b>Total</b>','<b>'+inr(PT.mo)+'</b>','Same as the 30-day plan']
- ];
- return `<h2>Campaign structure by market</h2>
- <p class="lede">How the Meta account is set up for each market, tied to the 30-day plan so the numbers add up.</p>
- ${call('<b>Structure in one line.</b> Keep it consolidated: <b>one international prospecting campaign with three ad sets</b> (US, UK, and Canada with Australia), plus the shared nurture campaign. UAE is added as a fourth ad set from month 3. A market that cannot spend about ₹100 a day does not get its own ad set.','Design.')}
- ${flow(['Meta account','INTL prospecting campaign','Ad set US','Ad set UK','Ad set CA+AU','ASC nurture (all markets)'])}
- <h3>Campaigns and ad sets</h3>
- ${W(['Name','Market','Stage','Optimise for','Audience and setup','Month-1 budget','Per day (31 days)','Creative'],rows,[0,1,2,3,4,7],{note:'Names use one pattern: <b>market | country | stage | purpose</b>, so Ads Manager can be sorted by market. Placements: Advantage+ placements, with Reels and Stories creatives in 9:16 and feed in 4:5.'})}
- <h3>It reconciles to the 30-day plan</h3>
- ${T(['Campaign in the 30-day plan','Month-1 budget','Check'],recon)}
- <h3>Rules for each market</h3>
- ${T(['Rule','What to do','Why'],[
-  ['Exclusions','Exclude past buyers and recent site visitors from prospecting; keep them in ASC','Stops prospecting spend going to people already inside the funnel'],
-  ['Learning read','At day 7 read each ad set on hook rate, link CTR, cost per landing-page view, add to cart, WhatsApp starts; at day 14 add purchase cost','Purchases are too few in week 1'],
-  ['Pause rule (starting rule)','Pause an ad that has spent about twice a typical add-to-cart cost with none; keep ads with a clearly better view rate','Emveto heuristic, not Meta guidance; tune with data'],
-  ['Scale rule (starting rule)','Raise a market’s budget about 20% every 3 to 4 days only after seven days with cost per purchase at or below the ceiling the client sets','Avoids restarting learning on every change'],
-  ['Learning ceiling (placeholder)','Set the international ceiling at AOV ÷ 2 ('+inr(AOVI/2)+') until margin is known','The 5x target is judged on the blended account'],
-  ['Merge rule','If an ad set cannot spend about ₹100 a day, merge it with the nearest market','Thin budgets learn nothing'],
-  ['Reporting','Country breakdown weekly; blended ROAS and new customers monthly','Platform-attributed revenue over-credits Meta; compare with store revenue'],
-  ['Google Ads','Held for phase 2, as in the 30-day plan','Meta first, one channel at a time']
- ])}
- ${call('A market earns budget by <b>measured cost per purchase under the ceiling for seven days</b>, not by being a larger market on paper.','Budget follows evidence.')}`;
-}
-
-/* ================= BY-MARKET: FOCUS GROUPS AND AD ANGLES ================= */
-function focusMktPanel(){
- const g=(n,angle,h1,h2,fmt,proof,kpi)=>[`<b>${n}</b>`,angle,h1,h2,fmt,proof,kpi];
- const cols=['Focus group','Angle for this market','Hook 1 (first 3 seconds)','Hook 2','Formats','Proof to show','Read it by'];
- const data={
+/* ===== per-market data carried over from the earlier by-market tabs ===== */
+const FMCOLS=['Focus group','Angle for this market','Hook 1 (first 3 seconds)','Hook 2','Formats','Proof to show','Read it by'];
+const FMD=(()=>{ const g=(n,angle,h1,h2,fmt,proof,kpi)=>[`<b>${n}</b>`,angle,h1,h2,fmt,proof,kpi];
+ return {
   us:{note:'Evening in the US is early morning in India, so a live aarti works as a same-day moment. Weekday tithis fall on workdays, which is the tension to speak to.',
    rows:[
     g('1 · Ancestral duty keepers','A shraddh date that lands on a workday; a duty that distance does not cancel','“The tithi is Monday. Your family’s name can still be spoken in Vrindavan.”','“Some duties do not wait for a long weekend.”','Reel 9:16, dated 4:5 card','The sankalp being written; priest named; live link','Link CTR; add to cart'),
-    g('2 · Festival families abroad','Festivals kept at home that feel smaller away from where they began','“Makar Sankranti daan, explained in 30 seconds.”','“What the day is for, and how a family can take part from here.”','Reel, carousel','Explainer plus the seva shown','Hook rate; saves and shares'),
+    g('2 · Festival families abroad','Festivals kept at home that feel smaller away from where they began','“A Braj festival, explained in 30 seconds.”','“What the day is for, and how a family can take part from here.”','Reel, carousel','Explainer plus the seva shown','Hook rate; saves and shares'),
     g('3 · Seva for parents and loved ones','A gift that reaches parents in India as a seva and a proof clip, for Mother’s Day (9 May 2027)','“A gift for her that is not a gift card.”','“Add her name. We say it in Vrindavan.”','Carousel, 4:5','Four-step order-to-proof flow','Add to cart; AOV')]},
-  uk:{note:'The UK is the efficient learning market. Mothering Sunday (7 Mar 2027) and Maha Shivaratri (about 6 Mar, confirm) fall on the same weekend.',
+  uk:{note:'The UK is the most efficient of the four English-language markets. Mothering Sunday falls on 7 Mar 2027, a natural moment for a gift-a-seva.',
    rows:[
     g('1 · Ancestral duty keepers','Some days cannot move; the sankalp can still reach Vrindavan','“Some days cannot move. Your name can still reach Vrindavan.”','“Said at dawn in India; sent to you the same day.”','Reel, 4:5 card with £ price','The Acharya and priests named; replay link','Link CTR; cost per landing-page view'),
     g('3 · Seva for parents and loved ones','A gift for Mothering Sunday that arrives as proof','“For Mum: a seva in her name.”','“A gift that is more than flowers.”','Carousel, reel','Proof clip sample; refund terms','Add to cart; AOV'),
-    g('2 · Festival families abroad','Maha Shivaratri and Holi explainers','“Maha Shivaratri: what the night is for.”','“Join the night from wherever you are.”','Reel, live reminder','Explainer plus live link','Hook rate; WhatsApp starts')]},
-  ca:{note:'Canada shares an ad set with Australia in month 1. Leave Quebec out until a French page exists.',
+    g('2 · Festival families abroad','Krishna festival explainers (Holi in Braj, Ekadashi)','“Holi in Vrindavan: the story behind the colours.”','“Take part from wherever you are.”','Reel, live reminder','Explainer plus live link','Hook rate; WhatsApp starts')]},
+  ca:{note:'Canada runs as its own ad set. Leave Quebec out until a French page exists.',
    rows:[
     g('4 · Annadaan and sadhu seva givers','Community-minded giving: a named sadhu meal','“One meal. Fifty-one sadhus. Your name on the sankalp.”','“Follow your seva from kitchen to plate.”','Reel 9:16','Footage from Vrindavan; live or recorded proof','Hook rate; add to cart'),
     g('1 · Ancestral duty keepers','A shraddh date a long way from the family home','“The date has come. The place is far. The sankalp still reaches.”','“A duty you can still keep.”','Reel, 4:5 card','Priest named; WhatsApp update promise','Link CTR; cost per landing-page view'),
-    g('2 · Festival families abroad','Sankranti and Holi explainers','“Makar Sankranti daan, explained in 30 seconds.”','“Holi: the story, and a seva to go with it.”','Reel, carousel','Explainer plus seva shown','Hook rate; saves')]},
+    g('2 · Festival families abroad','Braj festival explainers (Holi, Ekadashi)','“A Braj festival, explained in 30 seconds.”','“Holi: the story, and a seva to go with it.”','Reel, carousel','Explainer plus seva shown','Hook rate; saves')]},
   au:{note:'Summer holidays and a friendly time zone for a live link (6:00 AM IST is 11:30 AM in Sydney). No food prasad by post.',
    rows:[
-    g('2 · Festival families abroad','Sankranti and Pongal explainers timed for the January holidays','“Sankranti daan, explained in 30 seconds.”','“A festival kept in summer. A seva kept in Vrindavan.”','Reel, carousel','Explainer plus live link','Hook rate; saves and shares'),
+    g('2 · Festival families abroad','Braj festival explainers timed for the January holidays','“A Braj festival, explained in 30 seconds.”','“A festival kept in summer. A seva kept in Vrindavan.”','Reel, carousel','Explainer plus live link','Hook rate; saves and shares'),
     g('1 · Ancestral duty keepers','A shraddh date that lands in the holidays or on a workday','“Your family’s date. Our priests. Vrindavan.”','“Said on the day, shown to you the same day.”','Reel, 4:5 card','Priest named; digital proof','Link CTR; add to cart'),
     g('3 · Seva for parents and loved ones','A gift for Mother’s Day on 9 May 2027','“She is far away. Her name does not have to be.”','“A seva in her name, with proof you can share.”','Carousel','Proof clip sample','Add to cart; AOV')]},
   ae:{note:'Only two groups, and copy stays devotional. Fundraising and “remedy” language are out. The sorcery and fortune-telling law makes this the strictest market.',
    rows:[
     g('1 · Ancestral duty keepers','Close to India, far from the family home: a duty that is easy to miss','“A short flight away, and still not there on the day.”','“Your family’s name, said in Vrindavan on the day.”','Reel, 4:5 card','Priest named; WhatsApp updates','Link CTR; WhatsApp starts'),
     g('3 · Seva for parents and loved ones','A seva in a parent’s name (Mother’s Day on 21 Mar)','“Add her name. We say it in Vrindavan.”','“A gift that reaches her as proof.”','Carousel','Four-step flow; refund terms','Add to cart; AOV')]}
- };
- const cards=MKS.map(m=>{const d=data[m.k];return mcard(m,m.w.split(' · ')[0],`<p>${d.note}</p>${W(cols,d.rows,[1,2,3,4,5,6])}`);}).join('');
- return `<h2>Focus groups and ad angles, by market</h2>
- <p class="lede">The five focus groups from the core strategy, chosen and re-angled for each market, with hooks that speak to a situation rather than to a person’s faith or location.</p>
- ${call('<b>Rule for every hook.</b> It describes a situation, a place or a day. It never states or implies the viewer’s religion, health, money or where they live, and no audience is built on religion. This is why the hooks above say “the date” and “Vrindavan”, not “you, as a Hindu in London”.','Policy.')}
- <h3>Which groups lead where</h3>
- ${T(['Focus group','US','UK','Canada','Australia','UAE'],[
-  ['1 · Ancestral duty keepers','<b>Lead</b>','<b>Lead</b>','Second','Second','<b>Lead</b>'],
-  ['2 · Festival families abroad','Second','Third','Third','<b>Lead</b>','Not used'],
-  ['3 · Seva for parents and loved ones','Third (Mother’s Day)','Second (Mothering Sunday)','Not used','Third (Mother’s Day)','Second'],
-  ['4 · Annadaan and sadhu seva givers','Test','Not used','<b>Lead</b>','Not used','Hold (fundraising check)'],
-  ['5 · Vrindavan-bound devotees','Hold','Hold','Hold','Hold','Hold']
- ],'“Lead” means first test in that market. Group 5 needs a confirmed next yatra date and is not part of the ₹1 lakh plan.')}
- <h3>Market by market</h3>
- <div class="grid2" style="grid-template-columns:1fr">${cards}</div>
- ${call('The groups and hooks are <b>inferred</b> from brand material, the competitor ads and benchmarks. They are what to test first, not facts about the buyers. Read the first 30 days of Ads Manager by country and re-order.','Provenance.')}`;
-}
-
-/* ================= BY-MARKET: CONTENT PILLARS ================= */
-function pillarsMktPanel(){
- const cal=[
-  ['6–7 Jan','Pausha Amavasya','All','Pitru reels; dated cut-off card'],
-  ['About 14 Jan','Makar Sankranti (confirm)','US, CA, AU, UK','Sankranti daan explainer; festival reel'],
-  ['About 8 Feb to 9 Mar','Ramadan (confirm)','UAE','Keep creative modest; hold heavy promotion'],
-  ['About 6 Mar','Maha Shivaratri (confirm)','All','Night-of-the-festival reel; live reminder'],
-  ['7 Mar','Mothering Sunday','UK','Gift-a-seva for Mum'],
-  ['21 Mar','Mother’s Day (UAE)','UAE','Seva in a parent’s name'],
-  ['About 22 Mar','Holi (confirm)','CA, US, UK, AU','Festival story plus seva'],
-  ['About 15 Apr','Ram Navami (confirm)','All','Festival reel; live link'],
-  ['9 May','Mother’s Day','US, CA, AU','Gift-a-seva carousel']
- ];
- const rows=[
+ };})();
+const PMR=[
   ['<b>US</b>','Ancestor and tithi reels; Vrindavan seva footage; festival explainers; a “why we do it” short','Acharya and priest profiles; how proof reaches you; Trust story; refund and cut-off FAQ','Dated cut-off cards in US$; next-seva for past buyers','Reels 60%, statics 25%, carousel 15%'],
-  ['<b>UK</b>','Same footage; a morning-replay frame; Mothering Sunday and Shivaratri hooks','Same, with £ pricing on every card; a “what you receive” carousel','Dated cut-off cards in £; 14-day cancellation line','Reels 55%, carousel 25%, statics 20%'],
-  ['<b>Canada</b>','Sadhu-meal reel; pitru reel; Holi and Sankranti explainers','Where the money goes (Trust), proof, WhatsApp updates','Dated cards in C$; consent line on lead capture','Reels 60%, statics 25%, carousel 15%'],
-  ['<b>Australia</b>','Sankranti in summer; a live-link reel at 11:30 AM Sydney time; Mother’s Day','Digital proof samples; “no food parcel, here is why”','Dated cards in A$; clear refund line','Reels 55%, carousel 25%, statics 20%'],
+  ['<b>UK</b>','Same footage; a morning-replay frame; Mothering Sunday hooks','Same, with £ pricing on every card; a “what you receive” carousel','Dated cut-off cards in £; 14-day cancellation line','Reels 55%, carousel 25%, statics 20%'],
+  ['<b>Canada</b>','Sadhu-meal reel; pitru reel; Holi in Braj and Ekadashi explainers','Where the money goes (Trust), proof, WhatsApp updates','Dated cards in C$; consent line on lead capture','Reels 60%, statics 25%, carousel 15%'],
+  ['<b>Australia</b>','Braj festival explainers in summer; a live-link reel at 11:30 AM Sydney time; Mother’s Day','Digital proof samples; “no food parcel, here is why”','Dated cards in A$; clear refund line','Reels 55%, carousel 25%, statics 20%'],
   ['<b>UAE</b>','Devotional seva footage only; pitru reel; Mother’s Day on 21 Mar','Priest profiles; WhatsApp update samples; no claims of outcome','Dated cards in AED; no donation button','Reels 60%, statics 40%']
- ];
- return `<h2>Content pillars, by market</h2>
- <p class="lede">The same TOF, MOF and BOF pillars as the core plan, tuned for each market, with a dated calendar for January to June 2027.</p>
- ${call('<b>How much to make.</b> Production stays at 3 to 4 reels a week. At the planned international budget there is too little spend to judge a separate concept per market every week, so one international reel a week is shot once and <b>cut for each market</b>: price card, currency, time-zone line, cut-off date and hook. Cut-downs of one video are variations; a genuinely new angle (for example sadhu meal against pitru) is a new concept. Meta publishes no required number of ads; these figures are planning estimates.','Production.')}
- <h3>Pillars by market</h3>
- ${W(['Market','TOF: personalised reach','MOF: nurture (ASC)','BOF: convert','Media mix'],rows,[1,2,3,4],{note:'Media mix is a starting split of new assets, not a Meta requirement.'})}
- <h3>Calendar, January to June 2027</h3>
- ${T(['Date','Moment','Markets','Content'],cal,'Festival dates marked (confirm) follow the usual Hindu calendar and should be checked against the panchang; tithis can differ by a day by region. Mother’s Day dates are fixed by each country’s calendar.')}
- <h3>What not to make</h3>
- ${notes(['<b>City-swapped copy</b> (“a family in Dallas”) that implies where the viewer lives.','<b>Distress openers</b> and <b>outcome claims</b> (for example a puja “to cure all illness”).','<b>Food prasad parcels</b> for Australia, and anything resembling astrology in the UAE.','<b>Fake urgency.</b> Every deadline must be the real sankalp or dispatch cut-off.'])}`;
-}
-
-/* ================= BY-MARKET: WEBSITE CRO ================= */
-function croMktPanel(){
- const lines=[
+ ];;
+const LINES=[
   ['Currency and price','US$ prices; Apple Pay, Google Pay, cards (confirm)','£ prices with total shown; Apple Pay, cards','C$ prices; cards','A$ prices; cards, PayPal (confirm)','AED prices; cards, Apple Pay (confirm)'],
   ['Language','English','English','English; French page before targeting Quebec','English','English; Arabic page optional (confirm)'],
   ['Policy pages','Terms, refund, shipping, privacy with state rights, cookie banner','Terms, 14-day cancellation wording, shipping, privacy and PECR cookie consent','Terms, province-wise refund wording, privacy, CASL consent','Terms, consumer-guarantee wording, shipping with no-food note, privacy','Terms, return wording, privacy (PDPL), VAT shown'],
@@ -1344,15 +1023,15 @@ function croMktPanel(){
   ['Trust assets (real only)','Acharya and priests, Vrindavan footage, Trust page, real reviews with labels','Same; any paid or gifted review must be labelled','Same; Trust story','Same; refund route stated','Same; no outcome claims'],
   ['Time zone','Seva date and time shown in the buyer’s time zone','Same','Same','Same','Same'],
   ['Compliance','FTC reviews rule; no deductibility claims','No drip pricing; no fake reviews','No tax receipts unless issued','No “no refunds”','No astrology or remedy language; no donation button']
- ];
- const aov=[
+ ];;
+const AOVH=[
   ['Starter seva','Low-price first order (₹501 is proposed; '+usd(501)+' at ₹'+FX+')','First order; AOV rises later'],
   ['Family-name pack','Add a parent, a grandparent or a child to one sankalp','Raises AOV with little extra effort for the priests'],
   ['Gift-a-seva','Send a seva in a parent’s name with a shareable proof clip','Uses Mother’s Day and Mothering Sunday'],
   ['Frequently bought together','Pitru seva with sadhu meal or cow seva','Set bundle prices in the local currency'],
   ['Cart-drawer milestone','“Add one more name to unlock a proof clip for the family”','Only if the extra proof is real; set the milestone in each currency after the rate is fixed']
- ];
- const build=[
+ ];;
+const BUILD=[
   ['P1','English home page, top four seva pages and checkout','Every rival with a US ad lands on an English page'],
   ['P1','Local-currency prices at checkout and on every price card','A US$ price is easier to trust than a converted rupee price'],
   ['P1','Refund, shipping, privacy and terms pages for each market','Required in the UK, Australia and UAE; good practice elsewhere'],
@@ -1361,62 +1040,400 @@ function croMktPanel(){
   ['P2','Proof sample page (a real clip, labelled as an example)','Meets the proof promise rivals already make'],
   ['P2','Cookie and consent banner by region','UK, Canada and some US states'],
   ['P3','French page for Quebec','Only if Canada earns budget']
- ];
- return `<h2>Website CRO, by market</h2>
- <p class="lede">What the site needs in each market so that a click turns into a booking, and how to lift order value without fake urgency.</p>
- ${call('<b>One site, five settings.</b> Build once, switch by country: currency, policy wording, consent banner and time zone. Keep every claim real; no countdowns, viewer counts or reviews that are not true.','Design.')}
- <h3>What changes by market</h3>
- ${W(['Item','US','UK','Canada','Australia','UAE'],lines,[1,2,3,4,5],{note:'Payment methods depend on what the chosen gateway supports; confirm before listing them.'})}
- <h3>Order value, for every market</h3>
- ${T(['Lever','How','Why'],aov)}
- <h3>Build order</h3>
- ${T(['Priority','Change','Why'],build,'P1 before the first international ad; P2 within the first month; P3 only if the market earns it. The audit of the live site (conversion rate, add to cart, bounce) is in the core CRO tab.')}`;
-}
-
-/* ================= BY-MARKET: RETENTION ================= */
-function retMktPanel(){
- const rows=[
+ ];;
+const RETROWS=[
   ['<b>US</b>','Email first. WhatsApp after opt-in. SMS only after written consent.','CAN-SPAM for email (confirm); TCPA for SMS (confirm); state privacy laws','Annual shraddh reminder; Amavasya nudge; Mother’s Day gift prompt'],
   ['<b>UK</b>','Email and WhatsApp with recorded consent.','PECR consent ✓; UK GDPR ✓','Annual shraddh reminder; Mothering Sunday gift prompt; subscription seva after rules settle'],
-  ['<b>Canada</b>','Email first; WhatsApp after opt-in.','CASL consent and unsubscribe ✓; PIPEDA ✓','Annual shraddh reminder; sadhu-meal repeat; Holi and Sankranti'],
-  ['<b>Australia</b>','Email first; WhatsApp after opt-in.','Spam Act consent and unsubscribe ✓; Privacy Act where it applies ✓','Annual shraddh reminder; Sankranti; Mother’s Day'],
+  ['<b>Canada</b>','Email first; WhatsApp after opt-in.','CASL consent and unsubscribe ✓; PIPEDA ✓','Annual shraddh reminder; sadhu-meal repeat; Holi in Braj and Ekadashi'],
+  ['<b>Australia</b>','Email first; WhatsApp after opt-in.','Spam Act consent and unsubscribe ✓; Privacy Act where it applies ✓','Annual shraddh reminder; Braj festivals; Mother’s Day'],
   ['<b>UAE</b>','WhatsApp first; email second.','PDPL consent ✓; Meta template rules','Annual shraddh reminder; Mother’s Day on 21 Mar']
- ];
- const flows=[
+ ];;
+const FLOWS=[
   ['1','Abandoned checkout','Hour 1 email; day 1 WhatsApp (if opted in); day 3 email with the true cut-off','Stops when they buy','Recovery rate'],
   ['2','After a seva','Proof within the promised window; thank-you; a month-end update','Runs once per order','Review rate; second order'],
   ['3','Annual reminder','30 days before the saved shraddh date, then 7 days before','Stops when they book','Repeat rate'],
   ['4','Amavasya or Ekadashi nudge','Two days before; one message only','Opt-out or booking','Revenue per recipient'],
   ['5','Win-back','90 days after the last seva; festival-led, not discount-led','Stops after 2 messages','Reactivation rate'],
   ['6','Gift-a-seva','Mother’s Day windows by market','Window ends','Gift orders']
- ];
- return `<h2>Retention marketing, by market</h2>
- <p class="lede">The retention plan from the core tab, set for each market: which channels to use, the consent each needs, and the dates that bring people back.</p>
- ${call('<b>Retention is where international pays back.</b> A shraddh is yearly, Amavasya is monthly, and festivals repeat. At benchmark acquisition cost, the second and third order decide whether a US or UK customer was worth buying.','Why it matters.')}
- <h3>Channel and consent by market</h3>
- ${W(['Market','Channel mix','Consent rules','Return reasons'],rows,[1,2,3],{note:'✓ checked against a source this run; (confirm) general knowledge to confirm with a local adviser. Messaging cost by country comes from Meta’s current rate card and was not collected here.'})}
- <h3>Flows, for all markets</h3>
- ${W(['#','Flow','Steps','Exit','Success measure'],flows,[1,2,3,4])}
- ${notes(['<b>Frequency cap:</b> at most two marketing messages a week across channels combined (a starting assumption).','<b>Never message a bought or scraped list.</b> Collect consent at checkout with a clear tick box and keep the record.','<b>Tools:</b> check that Kwik Engage by GoKwik supports overseas numbers, currencies and these consent rules before committing; if not, pair an email tool with a WhatsApp provider that supports international numbers (confirm).','<b>Measure with a holdout group</b> where volume allows, because platform-attributed revenue overstates impact.'])}
- ${call('Do not send any message or switch on a flow without the client’s approval. DPDP duties in India begin on 13 May 2027, so record consent now.','Approvals.')}`;
+ ];;
+/* ================= PER-MARKET TABS: FOCUS GROUPS, CONTENT PILLARS, WEBSITE CRO, RETENTION ================= */
+const THE=k=>({us:'the United States',uk:'the United Kingdom',ca:'Canada',au:'Australia',ae:'the UAE'})[k];
+const WHY_CALL='<b>Audience targeting now works as a hint, not a rule.</b> Meta’s ad system first picks a shortlist of ads for each person (Andromeda), then ranks that shortlist (GEM, its ads-recommendation model). Both read the creative: the theme, the message and the visuals. So at the top of the funnel the way to reach the right person is to make an ad that speaks to them, and let the creative find them. Each focus group below therefore gets its own idea, not just its own audience setting.';
+const WHY_NOTES=['<b>Ads that look alike are treated as one.</b> A new headline on the same video is not a new idea.','<b>Meta publishes no required number of ads.</b> Our volumes are planning estimates.','<b>“Andromeda 2.0”</b> is an industry nickname for the next-generation retrieval system Meta described in late October 2026, not a Meta product name.'];
+const gNum=r=>r[0].replace(/<[^>]+>/g,'')[0];
+const GRP=k=>FMD[k].rows.map(gNum).map(n=>FG.find(f=>f.k===n));
+
+/* ---------- 7. FOCUS GROUPS AND AD ANGLES, ONE MARKET ---------- */
+function focusMkt(k){
+ const m=MK(k),d=FMD[k],M=M1(k);
+ const WH={us:'the United States',uk:'the United Kingdom',ca:'Canada',au:'Australia',ae:'the UAE'};
+ const fx=t=>String(t).replace(/Pausha Amavasya/g,'the next Amavasya').replace(/(the )?US, Canada, UK or Australia/g,WH[k]);
+ const fl=a=>a.map(fx);
+ const cards=d.rows.map((r,i)=>{const g=FG.find(f=>f.k===gNum(r));
+  return card(g.k+'. '+g.n,i===0?'Test first here':i===1?'Second':'Third',
+  `<div class="lab">Who they are</div><p>${fx(g.who)}</p>
+   ${k==='ae'?'':`<div class="lab">Income band (estimate)</div><p>${g.inc}</p>`}
+   <div class="lab">Why they would book (brand perspective)</div>${ul(fl(g.why))}
+   <div class="lab">What holds them back <span class="pill">inferred</span></div>${ul(fl(g.pain))}
+   <div class="lab">How Prabhu Seva differs</div><p>${fx(g.diff)}</p>
+   <div class="lab">Angle in ${THE(k)}</div><p>${r[1]}</p>
+   <div class="lab">Hook 1 (first 3 seconds)</div><p>${r[2]}</p>
+   <div class="lab">Hook 2</div><p>${r[3]}</p>
+   <div class="lab">Formats</div><p>${r[4]}</p>
+   <div class="lab">Proof to show</div><p>${r[5]}</p>
+   <div class="lab">TOF: reach</div>${ul(fl(g.tof))}<p><b>Concept:</b> ${fx(g.tofC)}</p>
+   <div class="lab">MOF: nurture</div>${ul(fl(g.mof))}<p><b>Concept:</b> ${fx(g.mofC)}</p>
+   <div class="lab">BOF: convert</div>${ul(fl(g.bof))}<p><b>Concept:</b> ${fx(g.bofC)}</p>
+   <div class="lab">Read it by</div><p>${r[6]}</p>`);}).join('');
+ return `<h2>Focus groups and ad angles: ${m.n}</h2>
+ <p class="lede">${ROLE[k]}</p>
+ ${kpis([['Month-1 budget',inr(M.b)],['Orders to win','50'],['Cost per order (benchmark)',inr(M.c)],['Focus groups tested',String(d.rows.length)]])}
+ <h3>Why focus groups matter now</h3>
+ ${call(WHY_CALL,'Meta’s Andromeda and GEM.')}
+ ${notes(WHY_NOTES)}
+ <h3>What is different here</h3>
+ ${call(d.note,'Market note.')}
+ <h3>Angles and hooks, in test order</h3>
+ ${W(['Focus group','Angle for this market','Hook 1 (first 3 seconds)','Hook 2','Formats','Proof to show','Read it by'],d.rows,[1,2,3,4,5,6])}
+ <h3>The focus groups in ${THE(k)}</h3>
+ <div class="grid2">${cards}</div>
+ ${call('<b>Rule for every hook.</b> It describes a situation, a place or a day. It never states or implies the viewer’s religion, health, money or where they live, and no audience is built on religion. This is why the hooks say “the date” and “Vrindavan”, not “you, as a Hindu in a city”.','Policy.')}
+ ${call('The groups and hooks are <b>inferred</b> from brand material, the competitor ads and the benchmarks. They are what to test first, not facts about the buyers. Read the first 30 days of Ads Manager for this country and re-order.','Provenance.')}`;
 }
 
+/* ---------- 8. CONTENT PILLARS, ONE MARKET (no calendar) ---------- */
+function pillarsMkt(k){
+ const m=MK(k),M=M1(k),p=PMR[MKS.findIndex(x=>x.k===k)];
+ const names=GRP(k).map(g=>g.n);
+ const lib=CON.filter(c=>c[1]==='All'||c[1]==='Past buyers'||names.includes(c[1]));
+ const wk=M.b/4.3,test=wk*.2,per=M.c*2.5,n=test/per;
+ return `<h2>Content pillars: ${m.n}</h2>
+ <p class="lede">TOF, MOF and BOF pillars for ${THE(k)}, built around Krishna seva in Vrindavan, with the concepts to produce and how many a week the budget can judge.</p>
+ ${kpis([['Month-1 budget',inr(M.b)],['New concepts a week',n.toFixed(1)],['Reels a week (all markets)','3 to 4'],['Concepts in four weeks','4']])}
+ <h3>Why creative diversification matters</h3>
+ ${call('<b>Meta now chooses the audience through the ad.</b> Andromeda shortlists ads for each person and treats ads that look or feel alike as one creative. GEM then ranks the shortlist using what people actually watch, click and buy. An account with five versions of one reel competes as one ad; an account with five different ideas competes as five. More distinct ideas give the system more ways to match an ad to a person, so the plan builds concepts, not copies.','Andromeda and GEM.')}
+ ${notes(['<b>Different theme, message and visual</b> counts as a new idea. A new colour or headline does not.','<b>Meta advises fewer ads per ad set with diverse assets</b> inside them, and publishes no weekly quota. The numbers below are a planning estimate.','<b>Personalised TOF ads</b> reach each focus group: one idea per group, shot in Vrindavan.'])}
+ <h3>Three stages, three jobs</h3>
+ ${W(['Stage','Job','Content pillars and topics','Media types','Campaign'],[
+  ['<b>TOF</b> · personalised ads','Make each focus group feel the ad was made for them',p[1],'Reels 9:16, statics, carousels','INTL | '+m.n+' | TOF | Prospecting'],
+  ['<b>MOF</b> · nurture (ASC)','Build trust in people who have watched or visited',p[2],'Reels, carousels, statics with FAQ','INTL | '+m.n+' | MOF+BOF | Retargeting'],
+  ['<b>BOF</b> · urgency','Move the person who is ready to book now',p[3],'Statics 4:5, short reels','INTL | '+m.n+' | MOF+BOF | Retargeting']
+ ],[1,2,3,4],{note:'Media mix for new assets here: '+p[4]+'. A starting split, not a Meta requirement.'})}
+ <h3>Concept library for ${THE(k)}</h3>
+ ${T(['ID','Focus group','Stage','Format','Concept','Opening line','CTA','Priority'],lib,'Opening lines write about the seva and do not describe the viewer’s religion, health or location. Seats-left and cut-off lines are used only when the Trust confirms them. The same video is cut for each market; a cut-down is a variation, not a new concept.')}
+ <h3>Variations for each concept</h3>
+ ${notes(['<b>2 to 3 hooks</b> (the first 3 seconds) per concept, each with a different motivation: duty, belonging, proof, or time.','<b>2 primary texts</b> and <b>2 headlines</b>, with price and time zone for '+THE(k)+'.','<b>9:16 and 4:5</b> cuts delivered together, grouped inside one ad.'])}
+ <h3>How many new concepts a week</h3>
+ ${T(['Step','Working','Result'],[
+  ['Weekly spend',`${inr(M.b)} ÷ 4.3`,inr(wk)],
+  ['Test budget (about 20%)',`${inr(wk)} × 0.20`,inr(test)],
+  ['Spend needed to judge one concept',`Cost per order ${inr(M.c)} × 2 to 3 (middle 2.5)`,inr(per)],
+  ['New concepts a week',`${inr(test)} ÷ ${inr(per)}`,'About '+n.toFixed(1)],
+  ['Production plan','One genuinely new concept a week for this market, plus cut-downs of the shared reels','Four concepts in four weeks']
+ ])}
+ ${T(['Four weeks','TOF (50%)','MOF (25%)','BOF (25%)','Total'],[['New concepts','2','1','1','4'],['Assets to produce (2 hooks × 2 sizes)','8','4','4','16 cuts']],'Production across all markets stays at 3 to 4 reels a week; one video is shot once and cut for each market (price card, currency, time-zone line, cut-off date, hook).')}
+ <h3>Keep, iterate, stop</h3>
+ ${notes([`<b>Keep</b> a concept when its cost per purchase is at or under ${inr(M.c)} after it has spent about 2 to 3 times that.`,'<b>Iterate</b> (new hooks on the same idea) only after a concept has proved itself.',`<b>Stop</b> when spend passes ${inr(M.c*3)} with no purchase, or when the 3-second hold rate falls steadily over a week.`,'<b>Fatigue signs:</b> frequency rising while click-through falls; refresh with a new idea, not a recolour.'])}
+ <h3>What not to make</h3>
+ ${notes(['<b>City-swapped copy</b> (“a family in Dallas”) that implies where the viewer lives.','<b>Distress openers</b> and <b>outcome claims</b> (for example a puja “to cure all illness”).',(k==='au'?'<b>Food prasad parcels</b> for Australia.':k==='ae'?'<b>Anything resembling astrology, prediction or remedy</b> in the UAE.':'<b>Hidden fees or unclear totals</b> in the price card.'),'<b>Fake urgency.</b> Every deadline must be the real sankalp or dispatch cut-off.'])}`;
+}
+
+/* ---------- 9. WEBSITE CRO AND AOV, ONE MARKET ---------- */
+function croMkt(k){
+ const m=MK(k),M=M1(k),d=MD[k],mi=MKS.findIndex(x=>x.k===k)+1;
+ const mine=LINES.map(r=>[`<b>${r[0]}</b>`,r[mi]]);
+ const aovRows=AOVH.map(r=>[`<b>${r[0]}</b>`,r[1],r[2]]);
+ const fixes=[
+  ['1','Fix “Book” loops and hub pages with no prices','Some Book buttons loop and some hub pages show no price','Every seva card shows price, date and one Book button that goes straight to checkout','Add-to-cart rate'],
+  ['2','One consistent set of facts','Yatra child price (₹11,000 vs ₹5,000 advance), Shraddh Paksh “15 days”, an events page date mismatch, two phone numbers','Audit the pages once and fix every mismatch before paid traffic arrives from '+THE(k),'Trust, conversion rate'],
+  ['3','Proof above the fold','4.9 rating and “30,000+ families” appear as claims','Show where the numbers come from, real devotee reviews with the country shown and a sample update video (only with consent)','Add-to-cart rate'],
+  ['4','Sankalp form that does not stall','Gotra is required','Add “I do not know my gotra” with a help line, and an “add family names” field','Conversion rate, AOV'],
+  ['5','Refund and timing before payment','Refund rule is on a policy page','Show “confirmation within 24 hours; refund if no confirmation” next to the pay button','Conversion rate'],
+  ['6','Tracking and speed',`GTM present; tags and speed not checked`,`Fire purchase events with value and currency (${k==='us'?'US$':k==='uk'?'GBP':k==='ca'?'CAD':k==='au'?'AUD':'AED'}) to GA4, Meta (pixel + Conversions API); test mobile speed on 4G`,'All six goals']
+ ];
+ return `<h2>Website CRO and AOV: ${m.n}</h2>
+ <p class="lede">What prabhuseva.com needs so that a click from ${THE(k)} turns into a booking, and how to lift order value without fake urgency.</p>
+ ${kpis([['Planning conversion rate',(d.cvr[1]*100).toFixed(1)+'%'],['Range',(d.cvr[2]*100).toFixed(1)+'% to '+(d.cvr[0]*100).toFixed(1)+'%'],['Clicks needed for 50 orders',Math.round(ORD/d.cvr[1]).toLocaleString('en-IN')],['Month-1 budget',inr(M.b)]])}
+ ${call('<b>Scope of this read.</b> Based on the live site as reviewed on 12 Dec 2026 (pages, prices, policies, booking steps and page source). We did not place an order or submit personal data, run a speed test, or check which tags fire; anything not observed is marked not checked. Conversion rate is the lever with the most money on it here: every point of conversion rate changes the cost per order, and so the budget, directly (cost per order = CPC ÷ conversion rate).','Scope and why it matters.')}
+ <h3>What ${THE(k)} needs on the site</h3>
+ ${W(['Item','Setting for '+THE(k)],mine,[1],{note:'Payment methods depend on what the chosen gateway supports; confirm before listing them. Local-currency prices are set by the client at the day’s rate.'})}
+ <h3>Biggest strengths already on the site</h3>
+ ${notes(['Clear tiers (₹1,500 and ₹2,100) with a popular badge, a named sankalp and a Trust link.','Countdowns and dated events on key pages; WhatsApp updates after booking; YouTube live.','Razorpay checkout and GTM already installed, so tracking can be extended.'])}
+ <h3>Fixes before paid traffic from ${THE(k)}</h3>
+ ${T(['#','Fix','What we saw','What to change','Goal it moves'],fixes)}
+ <h3>Build order</h3>
+ ${T(['Priority','Change','Why'],BUILD.filter(b=>k==='ca'||b[1].indexOf('French')<0),'P1 before the first ad; P2 within the first month; P3 only if the market earns it.')}
+ <h3>The six goals, for ${THE(k)}</h3>
+ ${T(['Goal','Levers','How to measure'],[
+  ['Conversion rate','Local-currency checkout, visible refund line, WhatsApp as a booking option','Purchases ÷ sessions for '+THE(k)+' in GA4; planning rate '+(d.cvr[1]*100).toFixed(1)+'%'],
+  ['Add-to-cart rate','Price and date on every card, proof near the button, fixed Book buttons','Add-to-cart events ÷ product page views'],
+  ['Engagement rate','One Krishna-festival hub that links each tithi to its seva','GA4 engaged sessions'],
+  ['Average session duration','Related seva block, tithi calendar, short videos on seva pages','GA4 average engagement time'],
+  ['Bounce rate','Landing page that matches the ad, a clear first screen, no pop-up on arrival','GA4 inverse of engagement rate'],
+  ['Average order value','Tier anchoring, add-ons, family names, bundles, milestones','Revenue ÷ orders; plan assumes '+inr(AOVI)]
+ ],'We do not promise percentage uplifts. Each change is measured in GA4 against the previous 30 days, or with a split test once traffic allows.')}
+ <h3>Raising order value</h3>
+ ${T(['Lever','How','Why'],aovRows)}
+ ${call('Do not use fake counters or invented “seats left” on any page. Meta’s ad rules and consumer-protection rules in several markets treat them as misleading. Use real cut-offs, and show the payment total (and any card fee) before checkout.','Rules for urgency.')}
+ <h3>Four weeks before launch in ${THE(k)}</h3>
+ ${T(['When','Work','Owner'],[
+  ['Week 1','Fix factual mismatches, hub prices and Book loops; set up GA4 and Meta conversion events in local currency','Prabhu Seva team, Emveto'],
+  ['Week 2','English landing page for pitru and one for Sadhu Seva; card and currency test'+'; “add family names” field','Emveto, Prabhu Seva team'],
+  ['Week 3','Policy pages and consent banner for '+THE(k)+'; add-on and bundle blocks; refund line next to the pay button','Emveto'],
+  ['Week 4','Test booking end to end from '+THE(k)+'; sign off the launch gate (see Compliance tab)','Emveto, Prabhu Seva team']
+ ])}`;
+}
+
+/* ---------- 10. RETENTION MARKETING, ONE MARKET ---------- */
+function retMkt(k){
+ const m=MK(k),mi=MKS.findIndex(x=>x.k===k),r=RETROWS[mi],P=MP[k],on=P.on.lastIndexOf(true);
+ const first=k==='ae'?'WhatsApp':'email';
+ const msgs=[
+  ['Checkout abandoned',k==='ae'?'WhatsApp (utility template)':'Email, then WhatsApp if opted in','Hari Om {{first_name|friend}}. Your {{seva_name}} sankalp is not yet confirmed. The next date is {{date}} ({{local_time}}). Complete it here: {{link}}. Reply HELP if you need us.'],
+  ['First booking',k==='ae'?'WhatsApp (utility)':'Email, and WhatsApp if opted in','Hari Om {{first_name}}. Your sankalp for {{names}} has been taken at Vrindavan. Live link: {{youtube}} ({{local_time}}). We will send the proof here once it is complete.'],
+  ['Second seva',k==='ae'?'WhatsApp (marketing)':'Email','Subject: The next ekadashi seva is on {{date}}. Preview: Your family’s names are saved. Body: one line, one button “Add this seva”. Opt-out link in the footer.'],
+  ['Annual ritual','Email, then WhatsApp','Subject: {{ritual}} is on {{date}}. Preview: Your name from last year is saved. Body: one line, one button “Book {{seva}} for {{year}}”.']
+ ];
+ return `<h2>Retention marketing: ${m.n}</h2>
+ <p class="lede">How to win back visitors and bring buyers back for the next seva in ${THE(k)}, using Kwik Engage by GoKwik if it supports overseas numbers.</p>
+ ${kpis([['Repeat rate, first month','0%'],['Repeat rate, month 6',pct(P.rr[5]*100)],['Repeat revenue, month 6',inr(P.rep[5])],['First channel',first==='email'?'Email':'WhatsApp']])}
+ ${call(`<b>Retention is where ${THE(k)} pays back.</b> A first order returns ${x2(M1(k).roas)} at the planned order value, so the second and third order decide whether a customer from here was worth buying. A shraddh is yearly, Amavasya and Ekadashi are monthly, and Krishna festivals repeat.`,'Why it matters.')}
+ <h3>Channel and consent in ${THE(k)}</h3>
+ ${T(['Item','Plan for '+THE(k)],[['<b>Channel mix</b>',r[1]],['<b>Consent rules</b>',r[2]],['<b>Reasons to come back</b>',r[3]]],'✓ checked against a source this run; (confirm) general knowledge to confirm with a local adviser. Messaging cost by country comes from Meta’s current rate card and was not collected here.')}
+ <h3>Cohorts</h3>
+ ${T(['Cohort','Enters when','Exits when','Goal','Channel'],[
+  ['Visited, did not book','Viewed a seva page; no purchase in 24h','Buys, or 7 days','Recover',first==='email'?'Email; WhatsApp if opted in':'WhatsApp, email'],
+  ['Checkout abandoned','Started checkout, did not pay','Pays, or 3 days','Recover','Email, WhatsApp if opted in'],
+  ['First booking','Paid once, delivery country '+THE(k).replace('the ',''),'At 60 days','Proof, then second seva',first==='email'?'Email':'WhatsApp'],
+  ['Repeat buyer','2 or more bookings','—','Annual and monthly reminders','Email, WhatsApp'],
+  ['Due for annual ritual','Booked the same seva last year, 21 days before this year’s date','Books','Repeat','Email, WhatsApp'],
+  ['Lapsed','No booking in 180 days','Books, or 12 months','Win back','Email, then WhatsApp']
+ ],'Day thresholds are starting assumptions. Reset them from real order dates after 60 days.')}
+ <h3>Ready-to-use messages</h3>
+ ${T(['Cohort','Channel','Message (variables in {{ }}; fallback in brackets)'],msgs)}
+ <h3>Flows</h3>
+ ${W(['#','Flow','Steps','Exit','Success measure'],FLOWS,[1,2,3,4])}
+ ${notes(['<b>Frequency cap:</b> at most two marketing messages a week across channels combined (a starting assumption).','<b>Never message a bought or scraped list.</b> Collect consent at checkout with a clear tick box and keep the record.','<b>Tool:</b> check that Kwik Engage by GoKwik supports overseas numbers, currencies and these consent rules before committing; if not, pair an email tool with a WhatsApp provider that supports international numbers (confirm). Its public listing is for Shopify stores and prabhuseva.com is a custom site, so confirm event access by API.','<b>Measure with a holdout group</b> (about 10%) where volume allows, because platform-attributed revenue overstates impact.'])}
+ <h3>30, 60 and 90 days</h3>
+ ${T(['Period','Do','Measure'],[
+  ['Days 1–30','Collect opt-in on the booking form; launch checkout recovery and after-booking updates for '+THE(k),'Recovery rate, opt-in rate'],
+  ['Days 31–60','Tithi reminder calendar; second-seva message; start a 10% holdout group','Repeat rate, revenue per message'],
+  ['Days 61–90','Annual ritual list; win-back; review opt-outs','Repeat rate (plan: '+pct(RR[2]*100)+' by the third month), opt-out rate']
+ ])}
+ ${call('Do not send any message or switch on a flow without the client’s approval. India’s DPDP duties begin on 13 May 2027, so record consent now.','Approvals.')}`;
+}
+
+/* ================= TAB 11: NEXT 30 DAYS (campaign structure by market) ================= */
+const EVENTS=[
+  ['19–20 Dec','Gita Jayanti · Mokshada Ekadashi','Ancestral duty keepers, festival families','Mokshada Ekadashi is linked to ancestors’ liberation. Pitru seva reel and a dated BOF card'],
+  ['23 Dec','Dattatreya Jayanti · Margashirsha Purnima · Annapurna Jayanti','Annadaan and sadhu seva givers','Annapurna means food: run Sadhu Seva with the named-sadhu meal reel'],
+  ['25 Dec · 31 Dec–1 Jan','Christmas break · New Year','Diaspora with time off','Seva for the new year, in family names; best time for gift-a-seva'],
+  ['2–3 Jan','Saphala Ekadashi','All groups','Reminder and BOF card'],
+  ['6–7 Jan','Pausha Amavasya','Ancestral duty keepers','Strongest pitru window of the month; no NRI pitru ads seen from the sampled competitors'],
+  ['13 Jan','Lohri · Skanda Sashti','Festival families','Run-up begins on 10 Jan'],
+  ['14–15 Jan','Makar Sankranti · Pongal','Festival families, givers','Daan seva. Campaigns peak just after this plan ends; start the first creatives on 8 Jan'],
+  ['16–22 Jan','Shakambhari Navratri · Pausha Putrada Ekadashi (18–19 Jan) · Pausha Purnima (21–22 Jan)','All groups','Plan for month 2']
+];
+function plan30All(){
+ const T1=tot1(),W1=SUMB(W1K);
+ const rows=[['<b>India</b>','13 Dec–11 Jan',inr(PT.mo),inr(PT.mo/30),ord(PT.orders),inr(PT.cac),inr(PT.aov),inr(PT.rev),x2(PT.roas)]];
+ MKS.forEach(m=>{const M=M1(m.k);rows.push([`${flg(m.fl)}<b>${m.n}</b>`,m.k==='ae'?'Launch month, Mar 2027 at the earliest':'Month 1, Jan 2027',inr(M.b),inr(M.day),M.od.toFixed(0),inr(M.c),inr(AOVI),inr(M.rv),x2(M.roas)]);});
+ const allB=PT.mo+T1.b,allR=PT.rev+T1.rv,allO=PT.orders+ORD*5;
+ rows.push({cls:'tot',cells:['<b>All markets</b>','',`<b>${inr(allB)}</b>`,'',ord(allO),inr(allB/allO),'<b>'+inr(allR/allO)+'</b>','<b>'+inr(allR)+'</b>','<b>'+x2(allR/allB)+'</b>']});
+ const bm=[{l:'India',v:PT.mo,c:COL6[0]}].concat(MKS.map((m,i)=>({l:m.n,v:B1(m.k),c:COL6[i+1]})));
+ const jan=PT.mo+W1;
+ return `<h2>Next 30 days plan</h2>
+ <p class="lede">The first month of every market on Meta only. India runs from 13 December. Each international market runs for its own first 30 days, with a budget sized to win 50 orders from the benchmark costs. Open a market tab for its campaign structure.</p>
+ ${kpis([['India budget',inr(PT.mo)],['International, five markets',lakh(T1.b)],['Orders targeted, international','250'],['First-month return, all markets',x2(allR/allB)]])}
+ ${call(`<b>Read this before the numbers.</b> India is planned at ${inr(PT.mo)} for ${x2(PT.roas)}, above the 5x target. Each international market is planned at the budget that buys 50 orders at benchmark cost (US ${inr(B1('us'))}, UK ${inr(B1('uk'))}, Canada ${inr(B1('ca'))}, Australia ${inr(B1('au'))}, UAE ${inr(B1('ae'))}). At ${inr(AOVI)} an order that returns ${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))} on the first order, so the account as a whole returns ${x2(allR/allB)} in the first month. Calendar January 2027 spend (India plus the four Wave 1 markets) is ${lakh(jan)}; the UAE adds ${inr(B1('ae'))} in its launch month.`,'Budget and return.','warn')}
+ <h3>Budget, orders and return by market</h3>
+ ${T(['Market','Month','Budget','Per day','Orders','Cost per order','AOV','Revenue','ROAS'],rows,'International orders are 50 per market by design: budget = 50 × the benchmark cost per order. India’s orders are the sum of its campaigns’ budget ÷ CAC (see the India tab).')}
+ ${barChart('Budget by market','First month, Meta only',bm,inr)}
+ <h3>If costs land at favourable or hard benchmarks</h3>
+ ${T(['Scenario','International budget needed for 250 orders','Orders the planned budget buys','First-month return, all markets'],(()=>{
+  const f=k=>M1(k).b/mCac(k,0),h=k=>M1(k).b/mCac(k,2);
+  const r=(s)=>{const ord=ALLK.reduce((t,k)=>t+M1(k).b/mCac(k,s),0);return (PT.rev+ord*AOVI)/allB;};
+  return [['Favourable',inr(SUMV(ALLK,0)),ALLK.reduce((t,k)=>t+f(k),0).toFixed(0),x2(r(0))],['<b>Middle (plan)</b>','<b>'+inr(T1.b)+'</b>','250','<b>'+x2(allR/allB)+'</b>'],['Hard',inr(SUMV(ALLK,2)),ALLK.reduce((t,k)=>t+h(k),0).toFixed(0),x2(r(2))]];})(),'The same planned budget; only the cost per order changes. India is held at plan.')}
+ <h3>Events in the next month we can use</h3>
+ ${T(['Date','Moment','Who it speaks to','Use'],EVENTS,'Dates from Drik Panchang and Indian calendars; they differ by a day depending on the place. Confirm each date for the target market before scheduling. Braj 84 Kos Yatra (7–15 Dec) is already running, with registration closed.')}
+ <h3>Google Ads: held for phase 2</h3>
+ ${notes(['<b>Not in this media plan.</b> Everything above runs on Meta only.','<b>When to add it:</b> once Meta has held its CAC for 2 weeks and the purchase events from the website match bank-settled bookings.','<b>First Google campaigns, ready to launch:</b> brand search, then English intent search for the US, Canada, UK and Australia (online puja, pitru puja online, sadhu seva online), then India festive intent.','<b>Budget:</b> start with about 15% of spend, taken from the weakest Meta campaign, and judge it on its own CAC.'])}
+ <h3>Creative needed and tracking checks</h3>
+ ${notes(['<b>Creative:</b> 3 to 4 reels a week from the Vrindavan team, cut for each market (see Content pillars).','<b>Tracking before launch:</b> purchase events with value and currency in GA4, Meta Pixel with Conversions API, a country breakdown in reporting; one test booking per market checked end to end.','<b>Meta setup:</b> Advantage+ audience with the audience list as a signal; buyers excluded from prospecting.','<b>Reporting:</b> platform ROAS and bank-settled revenue shown separately every Monday, with a country breakdown.'])}
+ ${call('Campaign names follow Meta’s current ones (Advantage+ sales campaigns, which replaced “Advantage+ Shopping”, shortened to ASC here).','Naming.')}`;
+}
+function plan30India(){
+ const bp=CAMP.map((c,i)=>({l:c.n.split('|')[0].trim()+' '+c.f,v:c.b,c:PAL[i%PAL.length]}));
+ const rows=CAMP.map(c=>[c.p,c.a,c.f,'<b>'+c.n+'</b>',c.pu,c.au,c.m,c.k,inr(c.b/30),inr(c.b),inr(c.aov),inr(c.cac),x2(c.aov/c.cac)]);
+ rows.push({cls:'tot',cells:['<b>Total</b>','','','','','','','',inr(PT.mo/30),'<b>'+inr(PT.mo)+'</b>','<b>'+inr(PT.aov)+'</b>','<b>'+inr(PT.cac)+'</b>','<b>'+x2(PT.roas)+'</b>']});
+ return `<h2>Next 30 days: India</h2>
+ <p class="lede">13 December 2026 to 11 January 2027: ${inr(PT.mo)} of ad spend on Meta only, with a target return of 5x or better.</p>
+ ${kpis([['Budget',inr(PT.mo)],['Revenue needed at 5x',inr(PT.need)],['Plan revenue',inr(PT.rev)],['Plan ROAS',x2(PT.roas)]])}
+ <h3>Is 5x realistic?</h3>
+ ${T(['Test','Working','Result'],[
+  ['Revenue needed','5 × '+inr(PT.mo),inr(PT.need)],
+  ['Plan AOV','Plan revenue ÷ plan orders',inr(PT.aov)],
+  ['Highest affordable CAC','AOV ÷ 5',inr(PT.cap)],
+  ['Plan blended CAC',inr(PT.mo)+' ÷ '+ord(PT.orders)+' orders',inr(PT.cac)],
+  ['Plan ROAS',inr(PT.rev)+' ÷ '+inr(PT.mo),x2(PT.roas)]
+ ])}
+ ${call(`<b>${PT.roas>=5?'Meets 5x.':'Below 5x.'}</b> India reaches <b>${x2(PT.roas)}</b> against the 5x target. If every CAC is 25% worse than planned, ROAS falls to <b>${x2(SC.cons)}</b>; if 15% better, it reaches <b>${x2(SC.str)}</b>.`,'Verdict.')}
+ ${T(['Scenario','CAC change','Plan ROAS','Revenue'],[
+  ['Conservative','25% higher on every campaign',x2(SC.cons),inr(SC.cons*PT.mo)],
+  ['<b>Plan</b>','As in the table below',x2(SC.exp),inr(PT.rev)],
+  ['Stretch','15% lower on every campaign',x2(SC.str),inr(SC.str*PT.mo)]
+ ])}
+ <h3>Campaign structure</h3>
+ ${W(['Platform','Audience','Funnel','Campaign','Purpose and pillars','New or engaged','Media','KPI','Daily','30-day budget','AOV','CAC','ROAS'],rows,[1,3,4,6],{})}
+ ${barChart('By campaign','Meta only · share of '+inr(PT.mo),bp,inr)}
+ <h3>Week by week</h3>
+ ${T(['Week','Actions','Decision rule'],[
+  ['1 · 13–19 Dec','Launch IN prospecting, the conversion burst and ASC nurture; verify all conversion events','No budget moves for 3 days. After 3 days, pause a creative with no purchase after 3 × target CAC'],
+  ['2 · 20–26 Dec','Annapurna and Christmas creatives; add first winners to ASC','Scale the winning campaign by up to 20% every 3 days if CAC is under the cap'],
+  ['3 · 27 Dec–2 Jan','New Year gift-a-seva; Saphala Ekadashi BOF burst; first buyer WhatsApp flows','Keep exclusions on buyers; refresh any creative whose frequency rises with CTR falling'],
+  ['4 · 3–11 Jan','Pausha Amavasya push; Sankranti run-up; start month-2 plan','Review each campaign’s CAC against the cap of '+inr(PT.cap)]
+ ])}
+ ${call('Campaign names follow Meta’s current ones (Advantage+ sales campaigns, shortened to ASC here). Google Ads is held for phase 2 (see All markets).','Naming.')}`;
+}
+function plan30Mkt(k){
+ const m=MK(k),d=MD[k],M=M1(k),tof=rnd(M.b*.8,1000),rt=M.b-tof,p=PMR[MKS.findIndex(x=>x.k===k)];
+ const rows=[
+  [`INTL | ${m.n} | TOF | Prospecting`,AUD[k],'TOF · new people','Personalised ads for each focus group: '+p[1],'New','Reels, statics, carousel','Purchase',inr(tof/31),inr(tof)],
+  [`INTL | ${m.n} | MOF+BOF | Retargeting`,'Site visitors 30d, video and Instagram engagers 30d, WhatsApp starts; buyers excluded','MOF and BOF · engaged','Benefits, Acharya and Trust, FAQs, dated cut-off cards','Engaged','Reels, statics','Purchase',inr(rt/31),inr(rt)],
+  {cls:'tot',cells:['<b>Total</b>','','','','','','',inr(M.day),'<b>'+inr(M.b)+'</b>']}
+ ];
+ const clicks=ORD/d.cvr[1],usdB=M.b/FX,impr=usdB/d.cpm[1]*1000;
+ const wkp=[.20,.25,.275,.275];
+ const weeks=[
+  ['1','Launch both campaigns with at least 3 genuinely different creatives; check purchase events in local currency','No budget moves for 3 days. Pause a creative that has spent '+inr(2*M.c)+' with no purchase'],
+  ['2','Add the first winners; read hook rate, link CTR, cost per landing-page view, add to cart and WhatsApp starts','Day 14: if cost per purchase is above '+inr(mCac(k,2))+', cut spend by half and review'],
+  ['3','Launch two new concepts; open retargeting to everyone who watched 50% of a video','Scale 20% every 3 to 4 days only if cost per purchase is at or below '+inr(M.c)],
+  ['4','Refresh any creative whose frequency rises while CTR falls; plan month 2 from real country data','Compare orders to date with the pace needed: about 12 a week']
+ ].map((w,i)=>[w[0],inr(M.b*wkp[i]),w[1],w[2]]);
+ return `<h2>Next 30 days: ${m.n}</h2>
+ <p class="lede">The campaign structure, budget and week-by-week plan for the first 30 days in ${THE(k)}, planned to win 50 orders.</p>
+ ${kpis([['Budget',inr(M.b)],['Orders targeted','50'],['Cost per order (benchmark)',inr(M.c)],['First-order return',x2(M.roas)]])}
+ ${call((k==='ae'?'<b>This market starts after the compliance checks.</b> Do not spend until the Compliance tab’s launch gate is signed off; earliest month is March 2027. ':'')+`${ROLE[k]} The budget is <b>${inr(M.b)}</b>: the number that buys 50 orders at the middle benchmark cost.`,'Where this market stands.')}
+ <h3>How the 50 orders are planned from the benchmarks</h3>
+ ${T(['Step','Working','Result'],[
+  ['Planning conversion rate','Middle of the market’s range on the Benchmarks tab',(d.cvr[1]*100).toFixed(1)+'%'],
+  ['Link clicks needed','50 orders ÷ '+(d.cvr[1]*100).toFixed(1)+'%',Math.round(clicks).toLocaleString('en-IN')],
+  ['Planning CPC','Middle of the market’s range','US$'+d.cpc[1].toFixed(2)],
+  ['Spend on clicks',Math.round(clicks).toLocaleString('en-IN')+' × US$'+d.cpc[1].toFixed(2),'US$'+Math.round(clicks*d.cpc[1]).toLocaleString('en-IN')],
+  ['Cost per order','CPC ÷ conversion rate × ₹'+FX,inr(M.c)],
+  ['<b>Budget for 50 orders</b>','50 × '+inr(M.c)+', rounded to ₹1,000','<b>'+inr(M.b)+'</b> ('+usd(M.b)+')'],
+  ['Reach implied','US$'+Math.round(usdB).toLocaleString('en-IN')+' ÷ US$'+d.cpm[1]+' CPM × 1,000',Math.round(impr).toLocaleString('en-IN')+' impressions'],
+  ['Revenue and return','50 orders × '+inr(AOVI),inr(M.rv)+' · '+x2(M.roas)]
+ ],'The conversion rate'+(k==='ae'?' for the UAE was not collected; it is an Emveto assumption.':' is a planning figure anchored on the ranges on the Benchmarks tab, not a forecast.'))}
+ <h3>Campaign structure</h3>
+ ${W(['Campaign','Audience','Funnel','Purpose and pillars','New or engaged','Media','KPI','Daily','30-day budget'],rows,[0,1,3,5],{note:'80% prospecting, 20% retargeting. One cost per order and one AOV apply to the whole market ('+inr(M.c)+' and '+inr(AOVI)+'): retargeting is not given a separate CAC because the benchmarks do not split it. Names follow one pattern, <b>market | country | stage | purpose</b>.'})}
+ <h3>Week by week</h3>
+ ${T(['Week','Budget','Actions','Decision rule'],weeks,'Weekly budget follows a ramp of 20%, 25%, 27.5% and 27.5%. The pause and scale rules are Emveto starting rules, not Meta guidance.')}
+ <h3>If costs land elsewhere</h3>
+ ${T(['Scenario','Cost per order','Orders from '+inr(M.b),'Return on first order','Budget for exactly 50'],[
+  ['Favourable',inr(mCac(k,0)),(M.b/mCac(k,0)).toFixed(0),x2(AOVI/mCac(k,0)),inr(ORD*mCac(k,0))],
+  ['<b>Middle (plan)</b>','<b>'+inr(M.c)+'</b>','<b>'+(M.b/M.c).toFixed(0)+'</b>','<b>'+x2(M.roas)+'</b>','<b>'+inr(M.b)+'</b>'],
+  ['Hard',inr(mCac(k,2)),(M.b/mCac(k,2)).toFixed(0),x2(AOVI/mCac(k,2)),inr(ORD*mCac(k,2))]
+ ])}
+ ${notes(['<b>Time zone:</b> '+FMD[k].note,'<b>Exclusions:</b> past buyers and recent site visitors are excluded from prospecting and kept in retargeting.','<b>Reporting:</b> read this market by country in Ads Manager every Monday; compare platform ROAS with settled revenue.','<b>Google Ads:</b> held for phase 2.'])}`;
+}
+
+/* ================= TAB 12: NEXT 6 MONTHS (projection by market) ================= */
+function projAll(){
+ const T1=tot1();
+ const R=(l,arr,f)=>[l].concat(arr.map(f));
+ const spendRows=[['<b>India</b>'].concat(PRJ.spend.map(inr))].concat(MKS.map(m=>[`${flg(m.fl)}${m.n}`].concat(MP[m.k].spend.map((v,i)=>MP[m.k].on[i]?inr(v):'–'))));
+ const body=spendRows.concat([
+  R('<b>Total ad spend</b>',ALL.spend,x=>'<b>'+inr(x)+'</b>'),
+  R('Orders (new customers)',ALL.orders,ord),
+  R('Ad revenue',ALL.rev,inr),
+  R('<b>Ad ROAS</b>',ALL.roas,x=>'<b>'+x2(x)+'</b>'),
+  R('Repeat revenue',ALL.rep,inr),
+  R('<b>Overall ROAS</b> (with repeat)',ALL.oroas,x=>'<b>'+x2(x)+'</b>'),
+  R('Cumulative spend',ALL.cum,inr)
+ ]);
+ const sumRows=[['India',SIX(PRJ.spend),SIX(PRJ.orders),SIX(PRJ.rev),SIX(PRJ.rep)]].concat(MKS.map(m=>[m.n,SIX(MP[m.k].spend),SIX(MP[m.k].orders),SIX(MP[m.k].rev),SIX(MP[m.k].rep)])).map(r=>[`<b>${r[0]}</b>`,inr(r[1]),ord(r[2]),inr(r[3]),inr(r[4]),x2(r[3]/r[1]),x2((r[3]+r[4])/r[1]),inr(r[1]/r[2])]);
+ const tS=SIX(ALL.spend),tR=SIX(ALL.rev),tP=SIX(ALL.rep),tO=SIX(ALL.orders);
+ sumRows.push({cls:'tot',cells:['<b>All markets</b>','<b>'+inr(tS)+'</b>',ord(tO),inr(tR),inr(tP),x2(tR/tS),'<b>'+x2((tR+tP)/tS)+'</b>',inr(tS/tO)]});
+ const lineS=(MKS.filter(m=>ST[m.k]===0).map(m=>({n:m.n,d:MP[m.k].roas,c:COL6[MKS.indexOf(m)+1]})));
+ return `<h2>Next 6 months plan</h2>
+ <p class="lede">January to June 2027, market by market, then added together. Spend grows 20% a month in every market, CAC improves 5% a month before scaling pressure, order value rises 5% over the period and repeat purchase improves 2.5 points a month from zero.</p>
+ ${kpis([['Spend, month 6',lakh(ALL.spend[5])],['Six-month spend',lakh(tS)],['Customers acquired',Math.round(tO).toLocaleString('en-IN')],['Overall ROAS, month 6',x2(ALL.oroas[5])]])}
+ ${call(`<b>The picture, plainly.</b> India stays above 5x all six months (ad ROAS ${x2(PRJ.roas[0])} to ${x2(PRJ.roas[5])}). The five international markets run below 1x on first orders in every month at benchmark cost and a ${inr(AOVI)} order value, so the account as a whole returns ${x2(ALL.oroas[0])} in month 1 and ${x2(ALL.oroas[5])} in month 6 including repeat. Six months of international spend is ${lakh(SIX(ALL.ispend))} and buys about ${ord(SIX(ALLK.map(k=>SIX(MP[k].orders))))} customers. Whether that is worth it depends on lifetime value (repeat seva, family names, gift orders), which is not yet measured. The per-market tabs show what order value would break even.`,'Reality check.','warn')}
+ <h3>Assumptions, same in every market</h3>
+ ${T(['Input','Value','Basis'],[
+  ['Month 1 spend','India: '+inr(PT.mo)+'. Each international market: the budget for 50 orders (US '+inr(B1('us'))+', UK '+inr(B1('uk'))+', Canada '+inr(B1('ca'))+', Australia '+inr(B1('au'))+', UAE '+inr(B1('ae'))+')','From the Next 30 days tab. UAE’s month 1 is March 2027'],
+  ['Spend','+20% every month in every market','Instruction'],
+  ['CAC','−5% a month from creative and learning gains, offset by +'+(SAT*100).toFixed(0)+'% a month scaling pressure (net about '+(((.95*(1+SAT))-1)*100).toFixed(1).replace('-','−')+'% a month)','Instruction (−5%) plus our assumption on saturation. Replace with Ads Manager data after month 2'],
+  ['AOV','+5% in total over the six months (about 1% a month)','Instruction, read as a total rise'],
+  ['Retention','Repeat rate 0% in a market’s first month, then +2.5 points a month','Instruction. Repeat revenue = that month’s ad revenue × repeat rate']
+ ])}
+ <h3>All markets, month by month</h3>
+ ${tbl(['Metric'].concat(MONTHS),body,{left:[0]})}
+ ${lineChart('Ad ROAS, international markets','US, UK, Canada and Australia; the UAE starts in March. India is on its own tab and runs above 5x',MS,lineS,n=>n.toFixed(2)+'x')}
+ ${colChart('Total ad spend each month','All markets, Meta only',MS,ALL.spend,n=>'₹'+(n/100000).toFixed(1)+'L',PAL[0])}
+ <h3>Six months by market</h3>
+ ${T(['Market','Ad spend','Orders','Ad revenue','Repeat revenue','Ad ROAS','Overall ROAS','Spend per customer'],sumRows,'UAE counts four months (March to June).')}
+ ${notes(['<b>Spend +20%</b> only after the previous month holds its CAC; if CAC rises more than 15% above plan in a market, hold that market flat for a month.','<b>International order value</b> is the lever with the most effect: the Next 6 months tab for each market shows the AOV needed to break even.','<b>Seasonality:</b> festival months may beat the average and quiet months may fall below it; the plan does not model it.'])}`;
+}
+function projIndia(){
+ const P=PRJ,tot=SIX(P.rev),tr=SIX(P.tot),ts=P.cum[5];
+ const R=(l,arr,f)=>[l].concat(arr.map(f));
+ const body=[R('Ad spend',P.spend,inr),R('CAC',P.cac,inr),R('Orders',P.orders,ord),R('AOV',P.aov,inr),R('Ad revenue',P.rev,inr),R('<b>Ad ROAS</b>',P.roas,x=>'<b>'+x2(x)+'</b>'),R('Repeat rate',P.rr,x=>pct(x*100)),R('Repeat revenue',P.rep,inr),R('Total revenue',P.tot,inr),R('<b>Overall ROAS</b> (with repeat)',P.oroas,x=>'<b>'+x2(x)+'</b>'),R('Cumulative spend',P.cum,inr)];
+ return `<h2>Next 6 months: India</h2>
+ <p class="lede">January to June 2027 for the India campaigns: spend grows 20% a month from ${inr(PT.mo)}, CAC improves 5% a month before scaling pressure, AOV rises 5% over the period, and repeat purchase improves 2.5 points a month from zero.</p>
+ ${kpis([['Spend, month 6',inr(P.spend[5])],['Ad ROAS, month 6',x2(P.roas[5])],['Repeat rate, month 6',pct(P.rr[5]*100)],['Six-month spend',lakh(ts)]])}
+ <h3>Projection</h3>
+ ${tbl(['Metric'].concat(MONTHS),body,{left:[0]})}
+ ${call(`Ad ROAS moves from ${x2(P.roas[0])} to ${x2(P.roas[5])} by month 6 (overall ${x2(P.oroas[5])} with repeat). Scaling pressure of +${(SAT*100).toFixed(0)}% a month is built in, so the path is realistic, not a best case. Without it, the same inputs would give ${x2(PT.roas*Math.pow(1.05,1)/Math.pow(.95,5))}, which we do not plan on.`,'Reality check.','warn')}
+ <div class="grid2">
+  ${lineChart('Ad spend and total revenue','Month 1 to 6',MS,[{n:'Ad spend',d:P.spend,c:PAL[1]},{n:'Total revenue (with repeat)',d:P.tot,c:PAL[0]}],n=>'₹'+(n/100000).toFixed(1)+'L')}
+  ${lineChart('Ad ROAS and overall ROAS','Overall includes repeat sales',MS,[{n:'Ad ROAS',d:P.roas,c:PAL[1]},{n:'Overall ROAS',d:P.oroas,c:PAL[0]}],n=>n.toFixed(1)+'x')}
+ </div>
+ <h3>Cautious case</h3>
+ ${T(['Month'].concat(MS),[['Spend (same)'].concat(PRJ_C.spend.map(inr)),['<b>Ad ROAS</b>'].concat(PRJ_C.roas.map(x=>'<b>'+x2(x)+'</b>')),['<b>Overall ROAS</b>'].concat(PRJ_C.oroas.map(x=>'<b>'+x2(x)+'</b>'))],'Cautious: scaling pressure of +6% a month against the 5% gain, AOV +2.5% in total, repeat grows 1 point a month.')}
+ ${T(['Six-month view','Amount'],[['Total ad spend',inr(ts)],['Ad revenue',inr(tot)],['Repeat revenue',inr(tr-tot)],['Total revenue',inr(tr)],['Overall ROAS',x2(tr/ts)]])}`;
+}
+function projMkt(k){
+ const m=MK(k),P=MP[k],on0=ST[k],M=M1(k);
+ const R=(l,arr,f)=>[l].concat(arr.map((v,i)=>P.on[i]?f(v):'–'));
+ const body=[R('Ad spend',P.spend,inr),R('CAC',P.cac,inr),R('Orders',P.orders,ord),R('AOV',P.aov,inr),R('Ad revenue',P.rev,inr),R('<b>Ad ROAS</b>',P.roas,x=>'<b>'+x2(x)+'</b>'),R('Repeat rate',P.rr,x=>pct(x*100)),R('Repeat revenue',P.rep,inr),R('Total revenue',P.tot,inr),R('<b>Overall ROAS</b> (with repeat)',P.oroas,x=>'<b>'+x2(x)+'</b>'),R('Cumulative spend',P.cum,inr)];
+ const ts=P.cum[5],to=SIX(P.orders),tr=SIX(P.rev),rp=SIX(P.rep);
+ const lastC=P.cac[5];
+ const need=[1,2,3,5].map(r=>[r+'x',inr(M.c*r),inr(lastC*r),usd(lastC*r)]);
+ const idx=[0,1,2,3,4,5].filter(i=>P.on[i]);
+ const lbl=idx.map(i=>MS[i]);
+ return `<h2>Next 6 months: ${m.n}</h2>
+ <p class="lede">January to June 2027 for ${THE(k)}${on0>0?' (starting in March, so four months)':''}: spend grows 20% a month from the ${inr(M.b)} that buys 50 orders, CAC improves 5% a month before scaling pressure, order value rises 5% over the period, and repeat purchase improves 2.5 points a month from zero.</p>
+ ${kpis([['Spend, last month',inr(P.spend[5])],['Ad ROAS, last month',x2(P.roas[5])],['Overall ROAS, last month',x2(P.oroas[5])],['Customers in the period',Math.round(to).toLocaleString('en-IN')]])}
+ <h3>Projection</h3>
+ ${tbl(['Metric'].concat(MONTHS),body,{left:[0]})}
+ ${call(`${m.n} returns ${x2(P.roas[on0])} on first orders in its first month and ${x2(P.roas[5])} in month 6 (${x2(P.oroas[5])} with repeat). Over ${idx.length} months it spends ${lakh(ts)}, wins about ${Math.round(to)} customers at about ${inr(ts/to)} each, and books ${inr(tr)} of ad revenue plus ${inr(rp)} of repeat revenue. It does not pay back on first orders at the planned order value; the case for it rests on repeat seva and on raising the first order.`,'Reality check.','warn')}
+ <div class="grid2">
+  ${lineChart('Ad spend and total revenue',m.n,lbl,[{n:'Ad spend',d:idx.map(i=>P.spend[i]),c:PAL[1]},{n:'Total revenue (with repeat)',d:idx.map(i=>P.tot[i]),c:PAL[0]}],n=>'₹'+(n/100000).toFixed(1)+'L')}
+  ${lineChart('Ad ROAS and overall ROAS','Overall includes repeat sales',lbl,[{n:'Ad ROAS',d:idx.map(i=>P.roas[i]),c:PAL[1]},{n:'Overall ROAS',d:idx.map(i=>P.oroas[i]),c:PAL[0]}],n=>n.toFixed(2)+'x')}
+ </div>
+ <h3>What order value would break even</h3>
+ ${T(['Target return','AOV needed at month-1 cost per order ('+inr(M.c)+')','AOV needed at month-6 cost per order ('+inr(lastC)+')','In US dollars (month 6)'],need,'The plan’s order value is '+inr(AOVI)+'. These are not forecasts; they show how far the first order is from paying for itself. Repeat orders, family-name packs and gift-a-seva raise the value of each customer.')}
+ ${notes(['<b>Spend +20%</b> only while this market’s cost per purchase stays at or under '+inr(M.c)+'. If it runs 15% above plan, hold the market flat for a month.','<b>CAC −5% a month, less scaling pressure:</b> the gain comes from more distinct creatives and better landing pages; +'+(SAT*100).toFixed(0)+'% a month is assumed because spend rises 20% a month.','<b>Repeat +2.5 points a month</b> from tithi reminders, second-seva messages and annual ritual reminders (see Retention).'+(on0>0?' The repeat clock starts in this market’s first month.':'')])}`;
+}
+
+const SUBS=(pre,f)=>MKS.map(m=>[pre+'-'+m.k,m.n,()=>f(m.k)]);
 const GROUPS=[
  {id:'about',label:'1. About Emveto',fn:aboutPanel},
  {id:'why-emveto',label:'2. Emveto vs another agency',fn:vsPanel},
  {id:'competition',label:'3. Competition analysis (US)',fn:compPanel},
  {id:'compliance',label:'4. Compliance by market',fn:compliancePanel},
  {id:'benchmarks',label:'5. Benchmark metrics',fn:benchPanel},
- {id:'market-entry',label:'6. Market entry strategy',fn:entryPanel},
- {id:'focus-groups',label:'7. Focus groups and ad angles',subs:[['focus-groups','Core focus groups',focusPanel],['focus-markets','By market',focusMktPanel]]},
- {id:'content-pillars',label:'8. Content pillars',subs:[['content-pillars','Core pillars',pillarsPanel],['content-markets','By market',pillarsMktPanel]]},
- {id:'website',label:'9. Website CRO and AOV',subs:[['website','Core audit and AOV',webPanel],['website-markets','By market',croMktPanel]]},
- {id:'retention',label:'10. Retention marketing',subs:[['retention','Core plan',retentionPanel],['retention-markets','By market',retMktPanel]]},
- {id:'campaigns',label:'11. Campaign structure by market',fn:campPanel},
- {id:'plan-30',label:'12. Next 30 days',fn:plan30Panel},
- {id:'projections',label:'13. Next 6 months',fn:projPanel},
- {id:'pre-requisites',label:'14. Pre-requisites',fn:prereqPanel},
- {id:'commercials',label:'15. Commercials',fn:commercialsPanel}
+ {id:'market-entry',label:'6. Market entry strategy and budget',fn:entryPanel},
+ {id:'focus-groups',label:'7. Focus groups and ad angles',subs:SUBS('focus',focusMkt)},
+ {id:'content-pillars',label:'8. Content pillars',subs:SUBS('pillars',pillarsMkt)},
+ {id:'website',label:'9. Website CRO and AOV',subs:SUBS('web',croMkt)},
+ {id:'retention',label:'10. Retention marketing',subs:SUBS('ret',retMkt)},
+ {id:'plan-30',label:'11. Next 30 days',subs:[['plan-30','All markets',plan30All],['plan-india','India',plan30India]].concat(SUBS('plan',plan30Mkt))},
+ {id:'projections',label:'12. Next 6 months',subs:[['projections','All markets',projAll],['proj-india','India',projIndia]].concat(SUBS('proj',projMkt))},
+ {id:'pre-requisites',label:'13. Pre-requisites',fn:prereqPanel},
+ {id:'commercials',label:'14. Commercials',fn:commercialsPanel}
 ];
 
 (function(){
