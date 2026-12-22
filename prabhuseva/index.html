@@ -700,10 +700,9 @@ const USC=[
  {n:'Aacharya ji Trimbakeshwar',t:'Direct · individual priest',ads:'1 active ad since 19 Dec 2026',fm:'Single creative offering a kundali reading and Kaal Sarp and Pitra dosha consultation',ang:'Dosha consultation from a known pilgrimage town',cta:'Not extracted',who:'Worried individual (inferred)',take:'One-priest operations are many; the lesson is the pilgrimage-place name as a trust cue, which Vrindavan already is.',note:'One of many small advertisers in this space.'}
 ];
 function compPanel(){
- const rows=USC.map((c,i)=>[String(i+1),`<b>${c.n}</b>`,c.t,c.ads,c.fm,c.ang,c.cta]);
+ const rows=USC.map((c,i)=>[String(i+1),`<b>${c.n}</b>`,c.t,c.fm,c.ang,c.cta]);
  const cards=USC.map((c,i)=>card((i+1)+'. '+c.n,c.t.split(' · ')[0],
-  `<div class="lab">US Meta ads seen</div><p>${c.ads}</p>
-   <div class="lab">Format and creative</div><p>${c.fm}</p>
+  `<div class="lab">Format and creative</div><p>${c.fm}</p>
    <div class="lab">Angle</div><p>${c.ang}</p>
    <div class="lab">CTA and landing</div><p>${c.cta}</p>
    <div class="lab">Who it speaks to ${tag('inferred')}</div><p>${c.who}</p>
@@ -742,7 +741,7 @@ function compPanel(){
  ${kpis([['Players analysed','15'],['Meta ads read (US)','160+'],['Collected','21 Dec 2026'],['Not collected','Google ads · Canada · most prices']])}
  ${call('<b>How this was built.</b> Meta Ad Library, country set to the United States, active ads, searched by brand name and by “puja”, “havan” and “online puja”. Counts are keyword-search results or the sample opened (the long-running test is a separate date-filtered search, below), not complete totals, and Meta shows no spend or results. Sri Mandir, Instaastro and a few others were first read on 12 Dec and re-read on 21 Dec. The Google Ads Transparency Center and Canada were not collected. <b>Competitor prices were collected only in part</b> (on 22 Dec 2026, from public pages and press, where shown; many brands show none), so the price comparison is partial and true AOV is not public for any brand. Claims marked “site claims” are the brands’ own and unverified. Descriptions of who an ad speaks to are inferred from the copy.','Method.')}
  <h3>The 15 players at a glance</h3>
- ${W(['#','Player','Type','US Meta ads seen','Formats','Main angle','CTA and landing'],rows,[1,2,3,4,5,6],{note:'“Direct” means it sells puja or seva online to the diaspora; “adjacent” sells goods or astrology that overlap with the same buyer.'})}
+ ${W(['#','Player','Type','Formats','Main angle','CTA and landing'],rows,[1,2,3,4,5],{note:'“Direct” means it sells puja or seva online to the diaspora; “adjacent” sells goods or astrology that overlap with the same buyer.'})}
  <h3>What the field is doing</h3>
  ${T(['Angle or tactic','Who uses it','State','Move for Prabhu Seva'],[
   ['Remedy and dosha first (marriage, wealth, health)','Instaastro, Vedic Experts, Tantra Kuti, Aacharya ji, Astrotalk','Crowded','Stay out. It also asks the viewer to confirm a personal problem, which Meta policy discourages.'],
