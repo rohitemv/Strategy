@@ -711,6 +711,15 @@ function compPanel(){
    <div class="lab">Notes</div><p>${c.note}</p>`)).join('');
  return `<h2>Competition analysis: US market</h2>
  <p class="lede">Fifteen players selling online puja, seva and devotional goods to the US diaspora, what each one runs on Meta, and the angles left open for Prabhu Seva.</p>
+ <h3>Who Prabhu Seva is, for comparison</h3>
+ ${kpis([['Price tiers','₹1,500 · ₹2,100'],['Proposed starter seva','₹501'],['India plan AOV',inr(PT.aov)],['International plan AOV',inr(AOVI)]])}
+ ${T(['','Prabhu Seva'],[
+  ['<b>Who they are</b>','An online puja and seva business run from Vrindavan (prabhuseva.com), focused on Krishna-related sevas: pitru and shraddh sevas for ancestors, sadhu seva and annadaan, cow seva, festival pujas and the Braj 84 Kos Yatra. Booking is online, with WhatsApp updates after booking and a YouTube live link. Payment runs on Razorpay.'],
+  ['<b>Proof they show</b>','A named Acharya and Trust page, Vrindavan footage and a popular-tier badge. The site also claims a 4.9 rating and 30,000+ families; both are their own claims and were not verified here.'],
+  ['<b>Price points on the site</b>','Two main tiers, ₹1,500 and ₹2,100. Most sevas sit at ₹1,500 to ₹2,500; the yatra is priced higher (₹5,000 advance, ₹11,000 for the full price, as listed on the site). ₹501 is a proposed starter seva, not yet live.'],
+  ['<b>AOV (average order value)</b>','Prabhu Seva’s actual past AOV was not supplied. <b>India plan AOV: '+inr(PT.aov)+'</b>, from the three India campaigns (₹1,900 to ₹2,100 each). <b>International plan AOV: '+inr(AOVI)+'</b> (family-name packs, gift-a-seva and higher tiers lift it above India), rising 5% across the six months. Competitor prices were not collected, so no AOV comparison is made here.'],
+  ['<b>Ads so far</b>','Meta ads around Navratri and Janmashtami returned a ROAS above 5.5x (reported by the client; not independently checked). They now want to go international and add Google Ads later.']
+ ],'Price points are from the live site as reviewed on 12 Dec 2026. Plan AOV figures are Emveto planning assumptions.')}
  ${kpis([['Players analysed','15'],['Meta ads read (US)','160+'],['Collected','21 Dec 2026'],['Not collected','Prices · Google ads · Canada']])}
  ${call('<b>How this was built.</b> Meta Ad Library, country set to the United States, active ads, searched by brand name and by “puja”, “havan” and “online puja”. Counts are keyword-search results or the sample opened (the long-running test is a separate date-filtered search, below), not complete totals, and Meta shows no spend or results. Sri Mandir, Instaastro and a few others were first read on 12 Dec and re-read on 21 Dec. The Google Ads Transparency Center and Canada were not collected. <b>Competitor prices were not collected</b> (the pages did not show them in a form we could read), so no price comparison is made. Claims marked “site claims” are the brands’ own and unverified. Descriptions of who an ad speaks to are inferred from the copy.','Method.')}
  <h3>The 15 players at a glance</h3>
