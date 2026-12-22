@@ -624,30 +624,37 @@ const MKS=[
 ];
 /* planning scenarios per market (US$): [favourable, middle, hard] */
 const MD={
- us:{cpm:[16,18,23],cpc:[1.24,1.90,2.69],cvr:[.030,.020,.012]},
- uk:{cpm:[10,11.5,13],cpc:[.90,1.30,1.75],cvr:[.030,.0197,.012]},
- ca:{cpm:[11,12.5,14.5],cpc:[.92,1.30,1.75],cvr:[.028,.019,.011]},
- au:{cpm:[11,14,18.5],cpc:[1.01,1.55,2.10],cvr:[.025,.0178,.011]},
- ae:{cpm:[5.4,8,12],cpc:[.45,.65,.90],cvr:[.025,.015,.009]}
+ us:{cpm:[14,16.08,23.93],ctr:[.015,.012,.010],cvr:[.030,.020,.012]},
+ uk:{cpm:[9.4,11.81,15],ctr:[.015,.012,.010],cvr:[.030,.0197,.012]},
+ ca:{cpm:[10.2,11.47,13.4],ctr:[.014,.011,.009],cvr:[.028,.019,.011]},
+ au:{cpm:[9.6,11.63,15],ctr:[.014,.011,.009],cvr:[.025,.0178,.011]},
+ ae:{cpm:[5.4,8.5,10],ctr:[.015,.012,.010],cvr:[.025,.015,.009]}
 };
+/* link CPC = CPM / (1000 x link CTR); each market's CPC is built from its CPM and a link CTR assumption */
+Object.keys(MD).forEach(k=>{MD[k].cpc=MD[k].cpm.map((m,s)=>Math.round(m/(1000*MD[k].ctr[s])*100)/100);});
+/* the client's month-1 ceilings per market (INR) */
+const CAPS={us:300000,au:250000,ca:200000,uk:200000,ae:200000};
 const mCac=(k,s)=>MD[k].cpc[s]/MD[k].cvr[s]*FX;           /* INR per purchase */
 /* ================= V2 MODEL: 50 ORDERS PER MARKET, BUILT FROM THE BENCHMARKS ================= */
 const ORD=50;                                   /* target orders in each market's first month */
 const ST={us:0,uk:0,ca:0,au:0,ae:2};            /* month index in which each market starts (UAE from March) */
 const rnd=(n,u)=>Math.round(n/u)*u;
-const B1=k=>rnd(ORD*mCac(k,1),1000);            /* first-month budget = 50 x middle cost per order, to the nearest Rs 1,000 */
+const B1=k=>CAPS[k];                           /* first-month budget = the client's ceiling for that market */
+const PC=k=>CAPS[k]/ORD;                        /* planned cost per order: ceiling / 50 */
+const oAt=(k,s)=>CAPS[k]/mCac(k,s);             /* orders the ceiling buys at benchmark scenario s */
+const gapMid=k=>1-PC(k)/mCac(k,1);              /* how far below the middle benchmark the plan has to land */
 const AOVI=2600;                                /* international AOV used in the plan (unchanged) */
 const RR=[0,.025,.05,.075,.10,.125];            /* repeat rate by month since a market starts */
 const SIX=a=>a.reduce((s,x)=>s+x,0);
 const MK=k=>MKS.find(m=>m.k===k);
-const M1=k=>{const b=B1(k),c=mCac(k,1),od=ORD,rv=ORD*AOVI;return{b,c,od,rv,roas:rv/b,day:b/31};};
+const M1=k=>{const b=B1(k),c=PC(k),od=ORD,rv=ORD*AOVI;return{b,c,od,rv,roas:rv/b,day:b/31};};
 const ALLK=MKS.map(m=>m.k), W1K=['us','uk','ca','au'];
 const SUMB=ks=>ks.reduce((t,k)=>t+B1(k),0);
 const SUMV=(ks,s)=>ks.reduce((t,k)=>t+ORD*mCac(k,s),0);
 const mProj=k=>{const o={on:[],spend:[],cac:[],aov:[],orders:[],rev:[],roas:[],rr:[],rep:[],tot:[],oroas:[],cum:[]};let cum=0;
  for(let i=0;i<6;i++){const j=i-ST[k];
   if(j<0){['spend','cac','aov','orders','rev','roas','rr','rep','tot','oroas'].forEach(x=>o[x].push(0));o.on.push(false);o.cum.push(cum);continue;}
-  const s=B1(k)*Math.pow(1.2,j),c=mCac(k,1)*Math.pow(.95*(1+SAT),j),a=AOVI*Math.pow(1.05,i/5),od=s/c,rv=od*a,r=RR[j],rp=rv*r;cum+=s;
+  const s=B1(k)*Math.pow(1.2,j),c=PC(k)*Math.pow(.95*(1+SAT),j),a=AOVI*Math.pow(1.05,i/5),od=s/c,rv=od*a,r=RR[j],rp=rv*r;cum+=s;
   o.on.push(true);o.spend.push(s);o.cac.push(c);o.aov.push(a);o.orders.push(od);o.rev.push(rv);o.roas.push(rv/s);o.rr.push(r);o.rep.push(rp);o.tot.push(rv+rp);o.oroas.push((rv+rp)/s);o.cum.push(cum);}
  return o;};
 const MP={};MKS.forEach(m=>MP[m.k]=mProj(m.k));
@@ -664,8 +671,8 @@ const AUD={
  au:'Australia · age 28–60 · English captions, Hindi audio · Advantage+ audience; buyers excluded',
  ae:'UAE · age 28–60 · English captions, devotional creative only · Advantage+ audience; buyers excluded'};
 const ROLE={
- us:'The largest and most competitive market and the dearest to reach. It is planned as its own market with a full budget, because 50 orders here cost more than anywhere else.',
- uk:'The most efficient of the four English-language markets: about a third cheaper to reach than the US per thousand views, and conversion rates close to the US.',
+ us:'The largest and most competitive market and the dearest to reach. It has the largest ceiling of the five because 50 orders here cost the most.',
+ uk:'The most efficient of the four English-language markets: about a quarter cheaper to reach than the US per thousand views, and conversion rates close to the US.',
  ca:'A mid-priced market with benchmarks close to the UK. Runs as its own ad set with its own budget; Quebec is left out until a French page exists.',
  au:'A mid-priced market with a friendly time zone for a live link. Runs as its own ad set. No food prasad by post.',
  ae:'The cheapest media and the closest time zone, but the highest legal risk. Its first month starts only after the compliance checks; the conversion rate for this market was not collected.'};
@@ -865,64 +872,59 @@ function compliancePanel(){
 
 /* ================= TAB 5: BENCHMARKS ================= */
 function benchPanel(){
- const k5=MKS.map(m=>m.k);
  const cacRows=MKS.map(m=>{const d=MD[m.k];return [`<b>${m.n}</b>`,'US$'+d.cpc[0].toFixed(2)+' · '+(d.cvr[0]*100).toFixed(1)+'%','US$'+d.cpc[1].toFixed(2)+' · '+(d.cvr[1]*100).toFixed(1)+'%','US$'+d.cpc[2].toFixed(2)+' · '+(d.cvr[2]*100).toFixed(1)+'%',inr(mCac(m.k,0)),inr(mCac(m.k,1)),inr(mCac(m.k,2))];});
- const cpmItems=[{l:'United States',v:18,c:PAL[0]},{l:'Australia',v:14,c:PAL[1]},{l:'Canada',v:12.5,c:PAL[2]},{l:'United Kingdom',v:11.5,c:PAL[3]},{l:'UAE',v:8,c:PAL[4]},{l:'India (for scale)',v:1.36,c:'#9A9A9A'}];
+ const cpmItems=[{l:'United States',v:MD.us.cpm[1],c:PAL[0]},{l:'United Kingdom',v:MD.uk.cpm[1],c:PAL[3]},{l:'Australia',v:MD.au.cpm[1],c:PAL[1]},{l:'Canada',v:MD.ca.cpm[1],c:PAL[2]},{l:'UAE',v:MD.ae.cpm[1],c:PAL[4]},{l:'India (for scale)',v:1.36,c:'#9A9A9A'}];
+ const lo=Math.min(...ALLK.map(k=>gapMid(k))),hi=Math.max(...ALLK.map(k=>gapMid(k)));
+ const cross=[
+  ['<b>United States</b>','US$57 (Dec 2025) to US$74 (Aug 2026)','₹5,300 to ₹6,900',inr(PC('us')),'Inside the range'],
+  ['<b>United Kingdom</b>','About £53 median; £36.5 (Apr 2026) to £85.5 (Dec 2025)','About ₹6,400 (₹4,400 to ₹10,300) at an assumed ₹120 per £',inr(PC('uk')),'<b>Below even the low month: the hardest cap</b>'],
+  ['<b>Canada</b>','51.4 median; 39.2 to 71.3 (currency not stated; read as US$)','About ₹4,800 (₹3,600 to ₹6,600)',inr(PC('ca')),'Below the median, above the low'],
+  ['<b>Australia</b>','41.7 average; 22.6 to 56.2 (currency not stated; read as US$)','About ₹3,900 (₹2,100 to ₹5,200)',inr(PC('au')),'Above the average, near the top of the range'],
+  ['<b>UAE</b>','47.5 average; swings from 7.4 to 100 (read as US$)','About ₹4,400 (₹700 to ₹9,300)',inr(PC('ae')),'Below the average; very volatile month to month']
+ ];
  return `<h2>Benchmark metrics by market</h2>
- <p class="lede">What it costs to reach and convert people in each market: CPM, CPC and conversion rate, with the ranges we found, the gaps, and what they imply for Prabhu Seva.</p>
- ${kpis([['US CPM vs India','~13x'],['Cheapest CPM','UAE'],['Planning rate','₹'+FX+' / US$'],['Not collected','UAE conversion rate']])}
- ${call('<b>Read these as ranges, not promises.</b> They come from third-party Meta ecommerce benchmarks published in 2026; they differ by method and none is specific to puja or seva. Replace them with Prabhu Seva’s own account numbers after the first two weeks. The planning rate of ₹'+FX+' per US dollar reflects rate sites in early December 2026 (about 92.5 to 93).','Caveat.','warn')}
+ <p class="lede">What it costs to reach and convert people in each market: CPM, CPC and conversion rate, read across several 2026 sources, plus direct cost-per-purchase readings, and what they imply for Prabhu Seva.</p>
+ ${kpis([['US CPM vs India','~12x'],['Cheapest CPM','UAE'],['Planning rate','₹'+FX+' / US$'],['Not collected','UAE conversion rate']])}
+ ${call('<b>Read these as ranges, not promises.</b> They come from third-party Meta ecommerce benchmarks published in 2026; they differ by method, and none is specific to puja or seva. Replace them with Prabhu Seva’s own account numbers after the first two weeks. The planning rate of ₹'+FX+' per US dollar reflects rate sites in early December 2026 (about 92.5 to 93). This page was refreshed on 22 Dec 2026 with more sources; the middle cost per purchase moved down for the US and the UK as a result.','Caveat.','warn')}
  <h3>CPM: cost to show an ad 1,000 times</h3>
- ${barChart('Planning CPM by market (US$)','Middle of each range below; India from one 2026 ecommerce benchmark',cpmItems,v=>'US$'+v.toFixed(2))}
- ${W(['Market','Range across sources','Where it sits most often','Sources'],[
-  ['<b>United States</b>','US$10.50 to 25','US$16 to 23','Lebesgue 16.08; AdMake 16–23; Adligator 16–21 (Facebook), 20–28 (Instagram); Adamigo 23; Feedbird 20.48; Stackmatix 10.5–16.8'],
-  ['<b>United Kingdom</b>','US$8.40 to 13.60','US$10 to 12','Lebesgue 11.81; AdMake 10–12; Adligator 10–13; Feedbird 10.85; Stackmatix 8.4–13.6'],
-  ['<b>Canada</b>','US$9.20 to 14.50','US$11 to 14','AdMake 11–14; Adligator 11–14.5; Adamigo 13.4; Feedbird 14.03; Stackmatix 9.2–14.5'],
-  ['<b>Australia</b>','US$11 to 18.50','US$11 to 12 (one index: 18.50)','AdMake 11–12; Feedbird 11.04; Adamigo 18.50'],
-  ['<b>UAE</b>','US$5.40 to 12','US$6.50 to 12','Stackmatix 5.4–9.8; Adamigo (group of Germany, UAE) 6.5–12'],
-  ['<b>India</b>','US$1.36','','Lebesgue (2026 ecommerce benchmark)']
- ],[1,2,3],{note:'All-vertical medians for ecommerce: CPM US$15.06, link CTR 2.39% (Triple Whale, Aug 2026).'})}
+ ${barChart('Planning CPM by market (US$)','Middle planning value; India from one 2026 ecommerce benchmark',cpmItems,v=>'US$'+v.toFixed(2))}
+ ${W(['Market','Planning range (favourable · middle · hard)','Readings across sources (US$)'],[
+  ['<b>United States</b>',MD.us.cpm.join(' · '),'Lebesgue 16.08 (2026 ecommerce, 52-country set); Superads 23.93 (monthly median average, Dec 2025 to Nov 2026); Adamigo 23; calc4marketers 11.20; No-BS Ads 12 to 25 outside Q4, 20 to 45 in Q4'],
+  ['<b>United Kingdom</b>',MD.uk.cpm.join(' · '),'Lebesgue 11.81; Adamigo 10.31; No-BS Ads 10 to 18; calc4marketers 9.40'],
+  ['<b>Canada</b>',MD.ca.cpm.join(' · '),'Lebesgue 11.47 (14.03 in the page’s summary line); Superads 12.31; Adamigo 13.40; calc4marketers 10.20'],
+  ['<b>Australia</b>',MD.au.cpm.join(' · '),'Lebesgue 11.63; Superads 13.41; Adamigo 18.50; calc4marketers 9.60; No-BS Ads 9 to 16; Rocking Web blended A$9.80'],
+  ['<b>UAE</b>',MD.ae.cpm.join(' · '),'Lebesgue 10.00; calc4marketers 7.40; Emplifi Middle East ecommerce 2.86 (a regional figure that includes cheaper markets); earlier planning range 5.4 to 12'],
+  ['<b>India</b>','1.36','Lebesgue (2026 ecommerce benchmark)']
+ ],[1,2],{note:'All-vertical Meta medians for ecommerce: CPM US$15.06 and CVR 1.53% (Triple Whale, Aug 2025 to Jul 2026). The December Dubai Shopping Festival period lifts UAE CPMs (Superads).'})}
  <h3>CPC: cost of a link click</h3>
- ${W(['Market','Range seen','Sources','Gap'],[
-  ['<b>United States</b>','US$1.24 to 2.69','Feedbird 1.24; Adamigo 2.69',''],
-  ['<b>United Kingdom</b>','£1.17 (one source)','Feedbird','No dollar range collected; the planning range below is our assumption'],
-  ['<b>Canada</b>','US$0.92 to 1.75','Feedbird 0.92; Adamigo 1.75',''],
-  ['<b>Australia</b>','US$1.01 to 2.10','Feedbird 1.01; Adamigo 2.10',''],
-  ['<b>UAE</b>','Not collected','','Planning range is our assumption, scaled from the CPM gap'],
-  ['<b>All markets</b>','Traffic CPC averages US$0.60; ecommerce blended about US$0.87','WordStream 2026','All-vertical average; not a market figure']
- ],[1,2,3])}
- <h3>Website conversion rate</h3>
- ${W(['Market','What sources say','Notes'],[
-  ['<b>United States</b>','2.5% to 3.5% is called good in one source; 2.57% in another','Strongest evidence of the five'],
-  ['<b>United Kingdom</b>','1.9% to 3%; UK and Ireland at 1.97% in September',''],
-  ['<b>Australia</b>','1.78% in one source; 2% to 3% in another',''],
-  ['<b>Canada</b>','Slightly below the US; no figure found','Planning rate is our assumption'],
-  ['<b>UAE</b>','<b>Not collected</b>','Planning rate is our assumption'],
-  ['<b>Global</b>','1.4% to 2.72% depending on the data set','Meta-ad ecommerce: apparel 1.49%, beauty 1.75%, home and garden 1.22% (Triple Whale)']
- ],[1,2])}
+ ${W(['Market','Planning CPC (favourable · middle · hard)','Link CTR used (same order)','Cross-checks'],MKS.map(m=>{const d=MD[m.k];const x={us:'Adamigo estimate 2.69 and calc4marketers 2.80 sit at the hard end; MHI all-DTC link CPC averages 1.66 (1.13 to 2.22)',uk:'Adamigo estimate 1.95; calc4marketers 2.10 (both include all campaign types, so read them as the hard end)',ca:'Adamigo estimate 1.75; calc4marketers 2.20 (hard end)',au:'Rocking Web: A$1.47 average and A$1.20 for retail (about US$0.95 and US$0.78); Adamigo 2.10',ae:'Calc4marketers 1.45 is an all-campaign figure; no ecommerce CPC found, so this range is an assumption'}[m.k];return [`<b>${m.n}</b>`,d.cpc.map(v=>'US$'+v.toFixed(2)).join(' · '),d.ctr.map(v=>(v*100).toFixed(1)+'%').join(' · '),x];}),[1,2,3],{note:'Planning CPC = CPM ÷ (1,000 × link CTR). The link CTR values are Emveto assumptions anchored on calc4marketers (US 1.20%, Canada 1.08% on Meta). Traffic-campaign CPC averages US$0.60 (WordStream 2026) but is not a purchase-campaign figure.'})}
+ <h3>Conversion rate (purchases per link click)</h3>
+ ${W(['Market','Planning rate (favourable · middle · hard)','What sources say','Notes'],MKS.map(m=>{const d=MD[m.k];const x={us:['Site conversion 1.96% to 2.3% (Rocking Web)','Strongest evidence of the five'],uk:['Site conversion 2.6% to 4.1% (Rocking Web); UK and Ireland 1.97% in September (IRP Commerce)','Highest site conversion of the English-language markets'],ca:['No Canada-specific figure found','Our assumption, slightly below the US'],au:['Site conversion 1.78% (Rocking Web)',''],ae:['Not collected','Our assumption'] }[m.k];return [`<b>${m.n}</b>`,d.cvr.map(v=>(v*100).toFixed(1)+'%').join(' · '),x[0],x[1]];}),[1,2,3],{note:'Meta ecommerce, all markets: 1.53% (Triple Whale, Aug 2025 to Jul 2026); purchases per link click 2.62% average, 1.50% to 3.68% across brands, top quartile 3.8% (MHI Growth Engine, Sep 2026). Shopify storewide average about 2.68% (Oct 2026); Littledata median Shopify store 1.4%.'})}
  <h3>What those ranges imply for cost per purchase</h3>
- ${W(['Market','Favourable: CPC · conversion','Middle','Hard','CAC favourable','CAC middle','CAC hard'],cacRows,[1,2,3,4,5,6],{note:'CAC = CPC ÷ conversion rate × ₹'+FX+'. “Favourable” pairs the lowest CPC with the highest conversion rate in the range; “hard” pairs the highest CPC with a low rate. The CPC and conversion inputs are Emveto planning assumptions anchored on the ranges above; they are not forecasts.'})}
- ${call('<b>The honest read.</b> At the middle planning inputs, one purchase costs between <b>'+inr(Math.min(...ALLK.map(k=>mCac(k,1))))+'</b> and <b>'+inr(Math.max(...ALLK.map(k=>mCac(k,1))))+'</b>, against an average order of <b>'+inr(AOVI)+'</b>. A first order does not pay for itself in any of the five markets ('+x2(Math.min(...ALLK.map(k=>AOVI/mCac(k,1))))+' to '+x2(Math.max(...ALLK.map(k=>AOVI/mCac(k,1))))+'). That is normal for diaspora seva acquisition. It is why the plan budgets each market for 50 orders from these costs, and why repeat seva is built in from the start.','Where the order value and the benchmarks disagree.','warn')}
+ ${W(['Market','Favourable: CPC · conversion','Middle','Hard','CAC favourable','CAC middle','CAC hard'],cacRows,[1,2,3,4,5,6],{note:'CAC = CPC ÷ conversion rate × ₹'+FX+'. “Favourable” pairs the lowest CPM and highest CTR and conversion in the range; “hard” pairs the highest CPM with a low rate. These are Emveto planning assumptions anchored on the sources above; they are not forecasts.'})}
+ <h3>A second check: direct cost-per-purchase readings</h3>
+ ${W(['Market','Cost per purchase, Meta, all industries (Superads, 2026)','In rupees','Month-1 plan: cost per order','Where the plan sits'],cross,[1,2,4],{note:'All-industry readings, not seva-specific and not matched to order value. Currency was not stated for Canada, Australia and the UAE. The UK figure is in pounds and uses an assumed ₹120 per £. Triple Whale’s all-brand ecommerce median is US$38.99 (about ₹3,600).'})}
+ ${call('<b>The honest read.</b> At the middle inputs one purchase costs between <b>'+inr(Math.min(...ALLK.map(k=>mCac(k,1))))+'</b> and <b>'+inr(Math.max(...ALLK.map(k=>mCac(k,1))))+'</b>. The client’s month-1 ceilings work out to '+inr(PC('ae'))+' to '+inr(PC('us'))+' per order, which is <b>'+Math.round(lo*100)+'% to '+Math.round(hi*100)+'% below the middle</b>. That is achievable if the account lands between the favourable and middle cases, and the direct readings support it for the US and Australia; the UK is the hardest. Against an average order of <b>'+inr(AOVI)+'</b>, a first order returns less than ₹1 per ₹1 spent in every market, which is why repeat seva and bigger packs are built into the plan.','Where the ceilings and the benchmarks meet.','warn')}
  <h3>What would have to be true</h3>
- ${T(['Market','Cost per order, middle','AOV for 1x (break-even)','AOV for 2x','AOV for 3x','AOV for 5x'],MKS.map(m=>{const c=mCac(m.k,1);return [`${flg(m.fl)}<b>${m.n}</b>`,inr(c),inr(c),inr(2*c),inr(3*c),inr(5*c)];}),'The plan’s international order value is '+inr(AOVI)+'. Margin was not provided; ROAS 1x means spend equals revenue.')}
- ${notes(['<b>Four levers move cost per order:</b> a creative that earns a cheaper click (CPC), a page that converts better (English site, local prices, WhatsApp option), a higher first order (family-name packs and gift-a-seva lift AOV), and warm audiences (viewers, visitors, past buyers) that convert far better than cold ones.','<b>The real prize is repeat.</b> A shraddh is annual and Amavasya is monthly. Lifetime value, not the first order, is what makes a US click worth buying. The retention tabs build for it.','<b>The budgets are built from this page.</b> Market entry strategy multiplies the middle cost per order by 50 for each market; the Next 30 days tabs then set the campaigns. At favourable costs the five markets need '+lakh(SUMV(ALLK,0))+', at middle about '+lakh(SUMV(ALLK,1))+', at hard '+lakh(SUMV(ALLK,2))+'.'])}
+ ${T(['Market','Plan cost per order','Middle benchmark','AOV for 1x (break-even)','AOV for 2x','AOV for 3x'],MKS.map(m=>{const c=PC(m.k);return [`${flg(m.fl)}<b>${m.n}</b>`,inr(c),inr(mCac(m.k,1)),inr(c),inr(2*c),inr(3*c)];}),'The plan’s international order value is '+inr(AOVI)+'. Margin was not provided; ROAS 1x means spend equals revenue.')}
+ ${notes(['<b>Four levers move cost per order:</b> a creative that earns a cheaper click (CPC), a page that converts better (English site, local prices, WhatsApp option), a higher first order (family-name packs and gift-a-seva lift AOV), and warm audiences (viewers, visitors, past buyers) that convert far better than cold ones.','<b>The real prize is repeat.</b> A shraddh is annual and Amavasya is monthly. Lifetime value, not the first order, is what makes a click in these markets worth buying. The retention tabs build for it.','<b>The budgets start from the client’s ceilings.</b> Market entry strategy divides each ceiling by 50 to get the cost per order the plan needs, then compares it with this page. At favourable costs 50 orders in every market would cost '+lakh(SUMV(ALLK,0))+', at middle '+lakh(SUMV(ALLK,1))+', at hard '+lakh(SUMV(ALLK,2))+'; the ceilings total '+lakh(SUMB(ALLK))+'.'])}
  <h3>How to use this</h3>
  ${notes(['Judge month 1 on <b>leading signals</b>: 3-second view rate, link CTR, cost per landing-page view, add to cart, WhatsApp starts.','At week 2 replace every figure above with Prabhu Seva’s own CPM, CPC and conversion rate by country (Ads Manager breakdown by country).','Re-run the CAC table monthly. Scale a market only when its measured CAC is under the ceiling the client sets.'])}
- <p class="tnote">Sources: Lebesgue 2026 ecommerce benchmark; AdMake; Adligator; Stackmatix; Adamigo; Feedbird; Triple Whale (Aug 2026); WordStream 2026; Metricool; IRP Commerce (UK and Ireland rate). Exchange rate from poundsterlinglive and univest (early Dec 2026). Figures were read from the search results of 21 Dec 2026.</p>`;
+ <p class="tnote">Sources: Lebesgue 2026 ecommerce benchmark (27 Jul 2026); Superads Facebook Ads Insights (cost per purchase and CPM, 2025 to 2026); Triple Whale Meta benchmarks (Aug 2025 to Jul 2026); MHI Growth Engine (Sep 2026); calc4marketers; No-BS Ads; Adamigo; Rocking Web (via Enrich Labs and Landmark Global); Emplifi Middle East ecommerce (Q3 2026); WordStream 2026; Littledata; IRP Commerce; earlier: AdMake, Adligator, Stackmatix, Feedbird. Exchange rate from rate sites (early Dec 2026). Figures were read from search results on 21 and 22 Dec 2026.</p>`;
 }
 
 /* ================= TAB 6: MARKET ENTRY STRATEGY ================= */
 /* ================= TAB 6: MARKET ENTRY STRATEGY AND BUDGET ================= */
 const budTxt=k=>{const m=MK(k),d=MD[k],M=M1(k);
- return `<b>${inr(M.b)}</b> in the first month (${usd(M.b)}): 50 orders × ${inr(M.c)} per order, from a US$${d.cpc[1].toFixed(2)} click and a ${(d.cvr[1]*100).toFixed(1)}% conversion rate. About ${inr(M.day)} a day. At the planned ${inr(AOVI)} order value the first order returns ${x2(M.roas)}.`;};
+ return `<b>${inr(M.b)}</b> in the first month (${usd(M.b)}), the client’s ceiling for this market: ${inr(M.c)} per order for 50 orders, about ${inr(M.day)} a day. The middle benchmark is ${inr(mCac(k,1))} per order (a US$${d.cpc[1].toFixed(2)} click at ${(d.cvr[1]*100).toFixed(1)}%), so the ceiling buys about ${oAt(k,1).toFixed(0)} orders at the middle and needs a cost per order ${Math.round(gapMid(k)*100)}% below it to reach 50. At the planned ${inr(AOVI)} order value the first order returns ${x2(M.roas)}.`;};
 function entryPanel(){
  const T1=tot1();
- const rows=MKS.map(m=>{const d=MD[m.k],M=M1(m.k);return [`${flg(m.fl)}<b>${m.n}</b>`,m.w,'US$'+d.cpc[1].toFixed(2),(d.cvr[1]*100).toFixed(1)+'%',inr(M.c),String(ORD),'<b>'+inr(M.b)+'</b>',inr(M.day)];});
- rows.push({cls:'tot',cells:['<b>Five markets</b>','','','','','<b>'+(ORD*5)+'</b>','<b>'+inr(T1.b)+'</b>',inr(T1.b/31)]});
+ const rows=MKS.map(m=>{const k=m.k,M=M1(k);return [`${flg(m.fl)}<b>${m.n}</b>`,m.w,'<b>'+inr(M.b)+'</b>',inr(M.c),inr(mCac(k,1)),Math.round(gapMid(k)*100)+'% below',oAt(k,1).toFixed(0),inr(M.day)];});
+ rows.push({cls:'tot',cells:['<b>Five markets</b>','','<b>'+inr(T1.b)+'</b>','','','',ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0),inr(T1.b/31)]});
  const ret=MKS.map(m=>{const M=M1(m.k);return [`${flg(m.fl)}<b>${m.n}</b>`,inr(M.b),String(ORD),inr(AOVI),inr(M.rv),'<b>'+x2(M.roas)+'</b>',inr(M.c)];});
  ret.push({cls:'tot',cells:['<b>Five markets</b>','<b>'+inr(T1.b)+'</b>',String(ORD*5),inr(AOVI),'<b>'+inr(T1.rv)+'</b>','<b>'+x2(T1.roas)+'</b>','']});
- const sc=MKS.map(m=>{const k=m.k,M=M1(k);return [`<b>${m.n}</b>`,inr(mCac(k,0)),inr(ORD*mCac(k,0)),inr(mCac(k,1)),'<b>'+inr(M.b)+'</b>',inr(mCac(k,2)),inr(ORD*mCac(k,2)),(M.b/mCac(k,0)).toFixed(0),(M.b/mCac(k,2)).toFixed(0)];});
- sc.push({cls:'tot',cells:['<b>Five markets</b>','',inr(SUMV(ALLK,0)),'','<b>'+inr(T1.b)+'</b>','',inr(SUMV(ALLK,2)),'','']});
+ const sc=MKS.map(m=>{const k=m.k;return [`<b>${m.n}</b>`,inr(mCac(k,0)),oAt(k,0).toFixed(0),inr(mCac(k,1)),oAt(k,1).toFixed(0),inr(mCac(k,2)),oAt(k,2).toFixed(0),inr(ORD*mCac(k,1))];});
+ sc.push({cls:'tot',cells:['<b>Five markets</b>','',ALLK.reduce((t,k)=>t+oAt(k,0),0).toFixed(0),'',ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0),'',ALLK.reduce((t,k)=>t+oAt(k,2),0).toFixed(0),'<b>'+inr(SUMV(ALLK,1))+'</b>']});
  const P=(m,pill,rows)=>mcard(m,pill,rows.map(r=>`<div class="lab">${r[0]}</div>${Array.isArray(r[1])?ul(r[1]):'<p>'+r[1]+'</p>'}`).join(''));
  const cards=[
   P(MKS[0],'Wave 1',[
@@ -963,17 +965,17 @@ function entryPanel(){
    ['Retention',['WhatsApp-first; consent and an approved template; email second']]])
  ];
  return `<h2>Market entry strategy and budget</h2>
- <p class="lede">For each market: how to position the seva, what content and creative to make, how much to spend and why, what the website needs, and how retention should work. Each budget is sized to win 50 orders in the first month.</p>
- ${kpis([['Orders to win, per market','50'],['Month-1 budget, five markets',lakh(T1.b)],['At favourable to hard costs',lakh(SUMV(ALLK,0))+' to '+lakh(SUMV(ALLK,2))],['India, separate',inr(PT.mo)]])}
- ${call('A starting budget of ₹10,000 to ₹12,000 a month cannot show whether a market works: at benchmark costs it buys a handful of clicks and no orders. So every market is planned backwards from the goal: <b>50 orders in its first month</b>, at the benchmark cost per purchase (CPC ÷ conversion rate). The total goes well past ₹1 lakh. That is the cost of a fair test, and it is shown plainly so the client can decide with the real figure.','How the budget is set.')}
+ <p class="lede">For each market: how to position the seva, what content and creative to make, how much to spend and why, what the website needs, and how retention should work. Each budget is the client’s month-1 ceiling for that market, and the plan shows how to win 50 orders inside it.</p>
+ ${kpis([['Orders to win, per market','50'],['Month-1 budget, five markets',lakh(T1.b)],['Orders the ceilings buy at middle benchmark',ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0)+' of 250'],['India, separate',inr(PT.mo)]])}
+ ${call('The client has set a ceiling for each market’s first month: <b>US ₹3 lakh, Australia ₹2.5 lakh, and UK, Canada and UAE ₹2 lakh each</b>. A start of ₹10,000 to ₹12,000 would not show whether a market works, so each ceiling is divided by 50 to get the <b>cost per order the plan has to reach</b>, and that is checked against the benchmarks (CPC ÷ conversion rate, from the Benchmarks tab and a second check from direct cost-per-purchase readings). The ceilings need a cost per order '+Math.round(Math.min(...ALLK.map(k=>gapMid(k)))*100)+'% to '+Math.round(Math.max(...ALLK.map(k=>gapMid(k)))*100)+'% below the middle benchmark; that is realistic only if the account lands between the favourable and middle cases, which the campaign structure and the website work are built to do.','How the budget is set.')}
  <h3>How each budget is built</h3>
- ${T(['Market','Starts','Middle CPC','Middle conversion rate','Cost per order','Orders','Month-1 budget','Per day'],rows,'Budget = 50 × cost per order, rounded to the nearest ₹1,000. CPC and conversion rate are the middle planning inputs on the Benchmark metrics tab (Emveto assumptions anchored on published ranges, not forecasts). UAE’s conversion rate was not collected. Rate: ₹'+FX+' per US$.')}
+ ${T(['Market','Starts','Month-1 ceiling','Cost per order needed (ceiling ÷ 50)','Middle benchmark cost per order','Gap to middle','Orders the ceiling buys at middle','Per day'],rows,'Cost per order = CPC ÷ conversion rate × ₹'+FX+', from the middle planning inputs on the Benchmark metrics tab (Emveto assumptions anchored on published ranges, not forecasts). UAE’s conversion rate was not collected.')}
  <h3>What 50 orders returns on the first order</h3>
  ${T(['Market','Budget','Orders','AOV','First-order revenue','Return on first order','AOV needed to break even'],ret,'The AOV of '+inr(AOVI)+' is the plan’s international assumption and has not been adjusted to flatter the result. Repeat orders and higher-value packs are what close the gap; see the Next 6 months tab for the repeat path.')}
- ${call(`<b>The honest read.</b> At ${inr(AOVI)} per order, every international market returns less than ₹1 for each ₹1 spent on the first order (${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))}). Across the five markets, ${inr(T1.b)} buys 250 first orders and ${inr(T1.rv)} of revenue. With India’s ${inr(PT.mo)} (${x2(PT.roas)}) the first month returns about ${x2((PT.rev+T1.rv)/(PT.mo+T1.b))} overall. The 5x target holds for India; the international markets are a customer-acquisition investment that has to be earned back through repeat seva, family-name packs and gift orders.`,'What the client should know.','warn')}
+ ${call(`<b>The honest read.</b> At ${inr(AOVI)} per order, every international market returns less than ₹1 for each ₹1 spent on the first order (${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))}). Across the five markets, ${inr(T1.b)} buys 250 first orders and ${inr(T1.rv)} of revenue if the plan cost per order is reached; at the middle benchmark the same money buys about ${ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0)}. With India’s ${inr(PT.mo)} (${x2(PT.roas)}) the first month returns about ${x2((PT.rev+T1.rv)/(PT.mo+T1.b))} overall. The 5x target holds for India; the international markets are a customer-acquisition investment that has to be earned back through repeat seva, family-name packs and gift orders.`,'What the client should know.','warn')}
  <h3>If costs land somewhere else</h3>
- ${T(['Market','Cost per order, favourable','Budget for 50 orders, favourable','Cost per order, middle','Planned budget','Cost per order, hard','Budget for 50 orders, hard','Orders from planned budget, favourable','Orders from planned budget, hard'],sc,'Favourable pairs the lowest CPC with the highest conversion rate in each range; hard pairs the highest CPC with a low rate. If costs land in the hard range the planned budget buys well under 50 orders, which is why every market has a stop-loss rule below.')}
- ${notes(['<b>Stop-loss, per market (starting rules):</b> pause a creative that has spent twice the middle cost per order with no purchase; at day 14, if the market’s cost per purchase is above its hard-case figure, cut spend by half and review before spending more.','<b>Scale rule:</b> raise a market’s budget about 20% every 3 to 4 days only after seven days with cost per purchase at or below its middle figure.','<b>Replace the benchmarks with real numbers:</b> after the first two weeks, rebuild each budget from Prabhu Seva’s own CPM, CPC and conversion rate by country.','<b>Order of launch:</b> the US, UK, Canada and Australia open in January 2027 once the English site and policy pages are live. The UAE opens only after the compliance checks (earliest March 2027).'])}
+ ${T(['Market','Cost per order, favourable','Orders from the ceiling','Cost per order, middle','Orders from the ceiling','Cost per order, hard','Orders from the ceiling','Budget for exactly 50 at middle'],sc,'Same ceilings; only the cost per order changes. Favourable pairs a low CPM and a high CTR and conversion rate; hard pairs a high CPM with a low rate. If costs land in the hard range the ceiling buys well under 50 orders, which is why every market has the stop-loss rules below.')}
+ ${notes(['<b>Ceiling rule:</b> no market spends past its month-1 ceiling without the client’s written approval, even if it is pacing well.','<b>Stop-loss, per market (starting rules):</b> pause a creative that has spent twice the plan cost per order with no purchase; at day 14, if the market’s cost per purchase is above its middle benchmark figure, hold spend flat and fix the creative or page before spending more; above 1.5 times the middle figure, cut spend by half and review.','<b>Scale rule:</b> raise a market’s budget about 20% every 3 to 4 days only after seven days with cost per purchase at or below the plan figure, and only inside the ceiling.','<b>Replace the benchmarks with real numbers:</b> after the first two weeks, rebuild each plan from Prabhu Seva’s own CPM, CPC and conversion rate by country.','<b>Order of launch:</b> the US, UK, Canada and Australia open in January 2027 once the English site and policy pages are live. The UAE opens only after the compliance checks (earliest March 2027).'])}
  <h3>Market by market</h3>
  <div class="grid2">${cards.join('')}</div>`;
 }
@@ -1243,17 +1245,17 @@ function plan30All(){
  const bm=[{l:'India',v:PT.mo,c:COL6[0]}].concat(MKS.map((m,i)=>({l:m.n,v:B1(m.k),c:COL6[i+1]})));
  const jan=PT.mo+W1;
  return `<h2>Next 30 days plan</h2>
- <p class="lede">The first month of every market on Meta only. India runs from 13 December. Each international market runs for its own first 30 days, with a budget sized to win 50 orders from the benchmark costs. Open a market tab for its campaign structure.</p>
+ <p class="lede">The first month of every market on Meta only. India runs from 13 December. Each international market runs for its own first 30 days, with the client’s month-1 ceiling as its budget and a plan to win 50 orders inside it. Open a market tab for its campaign structure.</p>
  ${kpis([['India budget',inr(PT.mo)],['International, five markets',lakh(T1.b)],['Orders targeted, international','250'],['First-month return, all markets',x2(allR/allB)]])}
- ${call(`<b>Read this before the numbers.</b> India is planned at ${inr(PT.mo)} for ${x2(PT.roas)}, above the 5x target. Each international market is planned at the budget that buys 50 orders at benchmark cost (US ${inr(B1('us'))}, UK ${inr(B1('uk'))}, Canada ${inr(B1('ca'))}, Australia ${inr(B1('au'))}, UAE ${inr(B1('ae'))}). At ${inr(AOVI)} an order that returns ${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))} on the first order, so the account as a whole returns ${x2(allR/allB)} in the first month. Calendar January 2027 spend (India plus the four Wave 1 markets) is ${lakh(jan)}; the UAE adds ${inr(B1('ae'))} in its launch month.`,'Budget and return.','warn')}
+ ${call(`<b>Read this before the numbers.</b> India is planned at ${inr(PT.mo)} for ${x2(PT.roas)}, above the 5x target. Each international market is planned at the client’s ceiling (US ${inr(B1('us'))}, Australia ${inr(B1('au'))}, UK ${inr(B1('uk'))}, Canada ${inr(B1('ca'))}, UAE ${inr(B1('ae'))}), which needs a cost per order of ${inr(PC('ae'))} to ${inr(PC('us'))}, ${Math.round(Math.min(...ALLK.map(k=>gapMid(k)))*100)}% to ${Math.round(Math.max(...ALLK.map(k=>gapMid(k)))*100)}% below the middle benchmark. At the middle benchmark the same budgets would buy about ${ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0)} orders, not 250. At ${inr(AOVI)} an order the plan returns ${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))} on the first order, so the account as a whole returns ${x2(allR/allB)} in the first month. Calendar January 2027 spend (India plus the four Wave 1 markets) is ${lakh(jan)}; the UAE adds ${inr(B1('ae'))} in its launch month.`,'Budget and return.','warn')}
  <h3>Budget, orders and return by market</h3>
- ${T(['Market','Month','Budget','Per day','Orders','Cost per order','AOV','Revenue','ROAS'],rows,'International orders are 50 per market by design: budget = 50 × the benchmark cost per order. India’s orders are the sum of its campaigns’ budget ÷ CAC (see the India tab).')}
+ ${T(['Market','Month','Budget','Per day','Orders','Cost per order','AOV','Revenue','ROAS'],rows,'International orders are the 50-per-market target; the cost per order shown is the ceiling ÷ 50, which the benchmarks have to support (see the market-entry tab). India’s orders are the sum of its campaigns’ budget ÷ CAC (see the India tab).')}
  ${barChart('Budget by market','First month, Meta only',bm,inr)}
  <h3>If costs land at favourable or hard benchmarks</h3>
- ${T(['Scenario','International budget needed for 250 orders','Orders the planned budget buys','First-month return, all markets'],(()=>{
+ ${T(['Scenario','International budget needed for 250 orders','Orders the ceilings buy','First-month return, all markets'],(()=>{
   const f=k=>M1(k).b/mCac(k,0),h=k=>M1(k).b/mCac(k,2);
   const r=(s)=>{const ord=ALLK.reduce((t,k)=>t+M1(k).b/mCac(k,s),0);return (PT.rev+ord*AOVI)/allB;};
-  return [['Favourable',inr(SUMV(ALLK,0)),ALLK.reduce((t,k)=>t+f(k),0).toFixed(0),x2(r(0))],['<b>Middle (plan)</b>','<b>'+inr(T1.b)+'</b>','250','<b>'+x2(allR/allB)+'</b>'],['Hard',inr(SUMV(ALLK,2)),ALLK.reduce((t,k)=>t+h(k),0).toFixed(0),x2(r(2))]];})(),'The same planned budget; only the cost per order changes. India is held at plan.')}
+  return [['Favourable',inr(SUMV(ALLK,0)),ALLK.reduce((t,k)=>t+f(k),0).toFixed(0),x2(r(0))],['Middle',inr(SUMV(ALLK,1)),ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0),x2(r(1))],['<b>Plan (ceilings, 50 per market)</b>','<b>'+inr(T1.b)+'</b>','<b>250</b>','<b>'+x2(allR/allB)+'</b>'],['Hard',inr(SUMV(ALLK,2)),ALLK.reduce((t,k)=>t+h(k),0).toFixed(0),x2(r(2))]];})(),'The same ceilings; only the cost per order changes. The plan row assumes the ceiling ÷ 50 cost per order is reached. India is held at plan.')}
  <h3>Events in the next month we can use</h3>
  ${T(['Date','Moment','Who it speaks to','Use'],EVENTS,'Dates from Drik Panchang and Indian calendars; they differ by a day depending on the place. Confirm each date for the target market before scheduling. Braj 84 Kos Yatra (7–15 Dec) is already running, with registration closed.')}
  <h3>Google Ads: held for phase 2</h3>
@@ -1302,39 +1304,42 @@ function plan30Mkt(k){
   [`INTL | ${m.n} | MOF+BOF | Retargeting`,'Site visitors 30d, video and Instagram engagers 30d, WhatsApp starts; buyers excluded','MOF and BOF · engaged','Benefits, Acharya and Trust, FAQs, dated cut-off cards','Engaged','Reels, statics','Purchase',inr(rt/31),inr(rt)],
   {cls:'tot',cells:['<b>Total</b>','','','','','','',inr(M.day),'<b>'+inr(M.b)+'</b>']}
  ];
- const clicks=ORD/d.cvr[1],usdB=M.b/FX,impr=usdB/d.cpm[1]*1000;
+ const usdB=M.b/FX,impr=usdB/d.cpm[1]*1000,clicks=impr*d.ctr[1],needCvr=ORD/clicks,needCpc=usdB/(ORD/d.cvr[1]);
  const wkp=[.20,.25,.275,.275];
  const weeks=[
   ['1','Launch both campaigns with at least 3 genuinely different creatives; check purchase events in local currency','No budget moves for 3 days. Pause a creative that has spent '+inr(2*M.c)+' with no purchase'],
-  ['2','Add the first winners; read hook rate, link CTR, cost per landing-page view, add to cart and WhatsApp starts','Day 14: if cost per purchase is above '+inr(mCac(k,2))+', cut spend by half and review'],
+  ['2','Add the first winners; read hook rate, link CTR, cost per landing-page view, add to cart and WhatsApp starts','Day 14: if cost per purchase is above '+inr(mCac(k,1))+' (the middle benchmark), hold spend flat and fix the creative or page; above '+inr(1.5*mCac(k,1))+', cut spend by half and review'],
   ['3','Launch two new concepts; open retargeting to everyone who watched 50% of a video','Scale 20% every 3 to 4 days only if cost per purchase is at or below '+inr(M.c)],
   ['4','Refresh any creative whose frequency rises while CTR falls; plan month 2 from real country data','Compare orders to date with the pace needed: about 12 a week']
  ].map((w,i)=>[w[0],inr(M.b*wkp[i]),w[1],w[2]]);
  return `<h2>Next 30 days: ${m.n}</h2>
- <p class="lede">The campaign structure, budget and week-by-week plan for the first 30 days in ${THE(k)}, planned to win 50 orders.</p>
- ${kpis([['Budget',inr(M.b)],['Orders targeted','50'],['Cost per order (benchmark)',inr(M.c)],['First-order return',x2(M.roas)]])}
- ${call((k==='ae'?'<b>This market starts after the compliance checks.</b> Do not spend until the Compliance tab’s launch gate is signed off; earliest month is March 2027. ':'')+`${ROLE[k]} The budget is <b>${inr(M.b)}</b>: the number that buys 50 orders at the middle benchmark cost.`,'Where this market stands.')}
- <h3>How the 50 orders are planned from the benchmarks</h3>
+ <p class="lede">The campaign structure, budget and week-by-week plan for the first 30 days in ${THE(k)}, planned to win 50 orders inside the client’s ceiling.</p>
+ ${kpis([['Month-1 ceiling',inr(M.b)],['Orders targeted','50'],['Cost per order needed',inr(M.c)],['Middle benchmark',inr(mCac(k,1))]])}
+ ${call((k==='ae'?'<b>This market starts after the compliance checks.</b> Do not spend until the Compliance tab’s launch gate is signed off; earliest month is March 2027. ':'')+`${ROLE[k]} The budget is <b>${inr(M.b)}</b>, the client’s ceiling. It wins 50 orders only if cost per order lands at ${inr(M.c)}, which is ${Math.round(gapMid(k)*100)}% below the middle benchmark of ${inr(mCac(k,1))}; at the middle it buys about ${oAt(k,1).toFixed(0)}.`,'Where this market stands.')}
+ <h3>How the 50 orders are planned inside the ceiling</h3>
  ${T(['Step','Working','Result'],[
-  ['Planning conversion rate','Middle of the market’s range on the Benchmarks tab',(d.cvr[1]*100).toFixed(1)+'%'],
-  ['Link clicks needed','50 orders ÷ '+(d.cvr[1]*100).toFixed(1)+'%',Math.round(clicks).toLocaleString('en-IN')],
-  ['Planning CPC','Middle of the market’s range','US$'+d.cpc[1].toFixed(2)],
-  ['Spend on clicks',Math.round(clicks).toLocaleString('en-IN')+' × US$'+d.cpc[1].toFixed(2),'US$'+Math.round(clicks*d.cpc[1]).toLocaleString('en-IN')],
-  ['Cost per order','CPC ÷ conversion rate × ₹'+FX,inr(M.c)],
-  ['<b>Budget for 50 orders</b>','50 × '+inr(M.c)+', rounded to ₹1,000','<b>'+inr(M.b)+'</b> ('+usd(M.b)+')'],
-  ['Reach implied','US$'+Math.round(usdB).toLocaleString('en-IN')+' ÷ US$'+d.cpm[1]+' CPM × 1,000',Math.round(impr).toLocaleString('en-IN')+' impressions'],
+  ['Month-1 ceiling','Set by the client',inr(M.b)+' ('+usd(M.b)+')'],
+  ['Orders to win','Target','50'],
+  ['<b>Cost per order the plan needs</b>','Ceiling ÷ 50','<b>'+inr(M.c)+'</b> (US$'+(M.c/FX).toFixed(0)+')'],
+  ['Middle benchmark cost per order','US$'+d.cpc[1].toFixed(2)+' CPC ÷ '+(d.cvr[1]*100).toFixed(1)+'% × ₹'+FX,inr(mCac(k,1))+' · the plan needs '+Math.round(gapMid(k)*100)+'% less'],
+  ['Reach at the planning CPM','US$'+Math.round(usdB).toLocaleString('en-IN')+' ÷ US$'+d.cpm[1]+' × 1,000',Math.round(impr).toLocaleString('en-IN')+' impressions'],
+  ['Link clicks at the planning CTR',Math.round(impr).toLocaleString('en-IN')+' × '+(d.ctr[1]*100).toFixed(1)+'%',Math.round(clicks).toLocaleString('en-IN')],
+  ['<b>Conversion rate needed</b>','50 ÷ '+Math.round(clicks).toLocaleString('en-IN')+' clicks','<b>'+(needCvr*100).toFixed(1)+'%</b> · benchmark '+(d.cvr[2]*100).toFixed(1)+'% to '+(d.cvr[0]*100).toFixed(1)+'%, middle '+(d.cvr[1]*100).toFixed(1)+'%'],
+  ['Or the CPC the ceiling can afford','US$'+Math.round(usdB).toLocaleString('en-IN')+' ÷ ('+'50 ÷ '+(d.cvr[1]*100).toFixed(1)+'% clicks)','US$'+needCpc.toFixed(2)+' · benchmark US$'+d.cpc[0].toFixed(2)+' to US$'+d.cpc[2].toFixed(2)+', middle US$'+d.cpc[1].toFixed(2)],
   ['Revenue and return','50 orders × '+inr(AOVI),inr(M.rv)+' · '+x2(M.roas)]
- ],'The conversion rate'+(k==='ae'?' for the UAE was not collected; it is an Emveto assumption.':' is a planning figure anchored on the ranges on the Benchmarks tab, not a forecast.'))}
+ ],'The plan needs either a conversion rate of '+(needCvr*100).toFixed(1)+'% at the middle click cost, or a click cost of US$'+needCpc.toFixed(2)+' at the middle conversion rate, or a mix of the two. '+(k==='ae'?'The conversion rate for the UAE was not collected; it is an Emveto assumption. ':'')+'The inputs are planning figures anchored on the Benchmarks tab, not forecasts.')}
+ ${notes(['<b>Where the gain comes from:</b> three different creatives per focus group from the first week, so Meta can find cheap clicks (CPC); an English landing page with local-currency prices, the refund line next to the pay button and a WhatsApp start option, so more clicks convert; and a low-price starter seva as the first order, so the first purchase is an easy yes.','<b>Warm audiences:</b> the 20% retargeting share (site visitors, video and Instagram engagers, WhatsApp starts) is the part of the budget expected to convert at the better rates; it fills only as the prospecting campaign brings people in.','<b>If the gain does not appear:</b> the ceiling buys fewer than 50 orders. The scenarios table below shows how many, and the day-14 rule stops spend from running on.'])}
  <h3>Campaign structure</h3>
- ${W(['Campaign','Audience','Funnel','Purpose and pillars','New or engaged','Media','KPI','Daily','30-day budget'],rows,[0,1,3,5],{note:'80% prospecting, 20% retargeting. One cost per order and one AOV apply to the whole market ('+inr(M.c)+' and '+inr(AOVI)+'): retargeting is not given a separate CAC because the benchmarks do not split it. Names follow one pattern, <b>market | country | stage | purpose</b>.'})}
+ ${W(['Campaign','Audience','Funnel','Purpose and pillars','New or engaged','Media','KPI','Daily','30-day budget'],rows,[0,1,3,5],{note:'80% prospecting, 20% retargeting. One plan cost per order and one AOV apply to the whole market ('+inr(M.c)+' and '+inr(AOVI)+'): retargeting is not given a separate CAC because the benchmarks do not split it. Names follow one pattern, <b>market | country | stage | purpose</b>.'})}
  <h3>Week by week</h3>
  ${T(['Week','Budget','Actions','Decision rule'],weeks,'Weekly budget follows a ramp of 20%, 25%, 27.5% and 27.5%. The pause and scale rules are Emveto starting rules, not Meta guidance.')}
  <h3>If costs land elsewhere</h3>
  ${T(['Scenario','Cost per order','Orders from '+inr(M.b),'Return on first order','Budget for exactly 50'],[
-  ['Favourable',inr(mCac(k,0)),(M.b/mCac(k,0)).toFixed(0),x2(AOVI/mCac(k,0)),inr(ORD*mCac(k,0))],
-  ['<b>Middle (plan)</b>','<b>'+inr(M.c)+'</b>','<b>'+(M.b/M.c).toFixed(0)+'</b>','<b>'+x2(M.roas)+'</b>','<b>'+inr(M.b)+'</b>'],
-  ['Hard',inr(mCac(k,2)),(M.b/mCac(k,2)).toFixed(0),x2(AOVI/mCac(k,2)),inr(ORD*mCac(k,2))]
- ])}
+  ['Favourable',inr(mCac(k,0)),oAt(k,0).toFixed(0),x2(AOVI/mCac(k,0)),inr(ORD*mCac(k,0))],
+  ['Middle benchmark',inr(mCac(k,1)),oAt(k,1).toFixed(0),x2(AOVI/mCac(k,1)),inr(ORD*mCac(k,1))],
+  ['<b>Plan (ceiling ÷ 50)</b>','<b>'+inr(M.c)+'</b>','<b>50</b>','<b>'+x2(M.roas)+'</b>','<b>'+inr(M.b)+'</b>'],
+  ['Hard',inr(mCac(k,2)),oAt(k,2).toFixed(0),x2(AOVI/mCac(k,2)),inr(ORD*mCac(k,2))]
+ ],'Orders from the ceiling = ceiling ÷ cost per order. The plan row assumes the cost per order is reached.')}
  ${notes(['<b>Time zone:</b> '+FMD[k].note,'<b>Exclusions:</b> past buyers and recent site visitors are excluded from prospecting and kept in retargeting.','<b>Reporting:</b> read this market by country in Ads Manager every Monday; compare platform ROAS with settled revenue.','<b>Google Ads:</b> held for phase 2.'])}`;
 }
 
@@ -1359,12 +1364,13 @@ function projAll(){
  return `<h2>Next 6 months plan</h2>
  <p class="lede">January to June 2027, market by market, then added together. Spend grows 20% a month in every market, CAC improves 5% a month before scaling pressure, order value rises 5% over the period and repeat purchase improves 2.5 points a month from zero.</p>
  ${kpis([['Spend, month 6',lakh(ALL.spend[5])],['Six-month spend',lakh(tS)],['Customers acquired',Math.round(tO).toLocaleString('en-IN')],['Overall ROAS, month 6',x2(ALL.oroas[5])]])}
- ${call(`<b>The picture, plainly.</b> India stays above 5x all six months (ad ROAS ${x2(PRJ.roas[0])} to ${x2(PRJ.roas[5])}). The five international markets run below 1x on first orders in every month at benchmark cost and a ${inr(AOVI)} order value, so the account as a whole returns ${x2(ALL.oroas[0])} in month 1 and ${x2(ALL.oroas[5])} in month 6 including repeat. Six months of international spend is ${lakh(SIX(ALL.ispend))} and buys about ${ord(SIX(ALLK.map(k=>SIX(MP[k].orders))))} customers. Whether that is worth it depends on lifetime value (repeat seva, family names, gift orders), which is not yet measured. The per-market tabs show what order value would break even.`,'Reality check.','warn')}
+ ${call(`<b>The picture, plainly.</b> India stays above 5x all six months (ad ROAS ${x2(PRJ.roas[0])} to ${x2(PRJ.roas[5])}). The five international markets run below 1x on first orders in every month at the plan cost per order and a ${inr(AOVI)} order value, so the account as a whole returns ${x2(ALL.oroas[0])} in month 1 and ${x2(ALL.oroas[5])} in month 6 including repeat. Six months of international spend is ${lakh(SIX(ALL.ispend))} and buys about ${ord(SIX(ALLK.map(k=>SIX(MP[k].orders))))} customers. Whether that is worth it depends on lifetime value (repeat seva, family names, gift orders), which is not yet measured. The per-market tabs show what order value would break even.`,'Reality check.','warn')}
  <h3>Assumptions, same in every market</h3>
  ${T(['Input','Value','Basis'],[
-  ['Month 1 spend','India: '+inr(PT.mo)+'. Each international market: the budget for 50 orders (US '+inr(B1('us'))+', UK '+inr(B1('uk'))+', Canada '+inr(B1('ca'))+', Australia '+inr(B1('au'))+', UAE '+inr(B1('ae'))+')','From the Next 30 days tab. UAE’s month 1 is March 2027'],
+  ['Month 1 spend','India: '+inr(PT.mo)+'. Each international market: the client’s ceiling, planned to win 50 orders (US '+inr(B1('us'))+', Australia '+inr(B1('au'))+', UK '+inr(B1('uk'))+', Canada '+inr(B1('ca'))+', UAE '+inr(B1('ae'))+')','From the Next 30 days tab. UAE’s month 1 is March 2027'],
   ['Spend','+20% every month in every market','Instruction'],
-  ['CAC','−5% a month from creative and learning gains, offset by +'+(SAT*100).toFixed(0)+'% a month scaling pressure (net about '+(((.95*(1+SAT))-1)*100).toFixed(1).replace('-','−')+'% a month)','Instruction (−5%) plus our assumption on saturation. Replace with Ads Manager data after month 2'],
+  ['Month-1 CAC','Each market’s ceiling ÷ 50 (US '+inr(PC('us'))+', Australia '+inr(PC('au'))+', UK, Canada and UAE '+inr(PC('uk'))+'). This is the plan case; the middle benchmark is higher in every market (see the Benchmarks tab)','Client ceilings; benchmarks on the Benchmark metrics tab'],
+  ['CAC after month 1','−5% a month from creative and learning gains, offset by +'+(SAT*100).toFixed(0)+'% a month scaling pressure (net about '+(((.95*(1+SAT))-1)*100).toFixed(1).replace('-','−')+'% a month)','Instruction (−5%) plus our assumption on saturation. Replace with Ads Manager data after month 2'],
   ['AOV','+5% in total over the six months (about 1% a month)','Instruction, read as a total rise'],
   ['Retention','Repeat rate 0% in a market’s first month, then +2.5 points a month','Instruction. Repeat revenue = that month’s ad revenue × repeat rate']
  ])}
@@ -1404,7 +1410,7 @@ function projMkt(k){
  const idx=[0,1,2,3,4,5].filter(i=>P.on[i]);
  const lbl=idx.map(i=>MS[i]);
  return `<h2>Next 6 months: ${m.n}</h2>
- <p class="lede">January to June 2027 for ${THE(k)}${on0>0?' (starting in March, so four months)':''}: spend grows 20% a month from the ${inr(M.b)} that buys 50 orders, CAC improves 5% a month before scaling pressure, order value rises 5% over the period, and repeat purchase improves 2.5 points a month from zero.</p>
+ <p class="lede">January to June 2027 for ${THE(k)}${on0>0?' (starting in March, so four months)':''}: spend grows 20% a month from the ${inr(M.b)} ceiling that is planned to buy 50 orders at ${inr(M.c)} each, CAC improves 5% a month before scaling pressure, order value rises 5% over the period, and repeat purchase improves 2.5 points a month from zero.</p>
  ${kpis([['Spend, last month',inr(P.spend[5])],['Ad ROAS, last month',x2(P.roas[5])],['Overall ROAS, last month',x2(P.oroas[5])],['Customers in the period',Math.round(to).toLocaleString('en-IN')]])}
  <h3>Projection</h3>
  ${tbl(['Metric'].concat(MONTHS),body,{left:[0]})}
