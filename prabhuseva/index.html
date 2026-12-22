@@ -541,19 +541,6 @@ const CON=[
 /* ================= TAB 6: RETENTION ================= */
 /* ================= TAB 7: NEXT 30 DAYS ================= */
 /* ================= TAB 8: NEXT 6 MONTHS ================= */
-/* ================= TAB 9: PRE-REQUISITES ================= */
-function prereqPanel(){
- return `<h2>Pre-requisites</h2>
- <p class="lede">What we need from Prabhu Seva each week and each month for the plan to work.</p>
- ${T(['Need','How often','Owner'],[
-  ['<b>Reels:</b> 3 to 4 a week, shot in Vrindavan with the priests, sadhus and the Acharya where possible','Every week','Prabhu Seva (or Emveto UGC package)'],
-  ['<b>Meta audience upload and refresh:</b> past buyers, enquiries and WhatsApp contacts, with consent; exclusions updated','Every 2 weeks','Emveto, with the data from Prabhu Seva'],
-  ['<b>Retention marketing offers and updates:</b> the month’s ritual calendar, the one seva to promote, and any real offer','Every month','Prabhu Seva approves, Emveto sets up'],
-  ['<b>Website changes</b> as and when required (English pages, fixes, add-on blocks)','As needed','Emveto (included in Package 3), approved by Prabhu Seva']
- ])}
- <h3>Before launch</h3>
- ${notes(['Meta Business Manager, ad account, Page and Instagram access; Google Ads and GA4 access.','Confirm the real cut-off times for each seva, the prasad dispatch rule, and which services can be offered abroad.','International card and currency test on Razorpay.','Written approval for any claim used in an ad (“30,000+ families”, 4.9 rating, Trust link), and consent from any devotee shown in a reel.','Kwik Engage fit check with GoKwik and a WhatsApp Business account with opt-in on the booking form.'])}`;
-}
 
 /* ================= TAB 10: COMMERCIALS ================= */
 function commercialsPanel(){
@@ -956,54 +943,39 @@ function entryPanel(){
  const P=(m,pill,rows)=>mcard(m,pill,rows.map(r=>`<div class="lab">${r[0]}</div>${Array.isArray(r[1])?ul(r[1]):'<p>'+r[1]+'</p>'}`).join(''));
  const cards=[
   P(MKS[0],'Wave 1',[
-   ['Role',ROLE.us],
+   ['Role','The largest and most competitive market and the dearest to reach.'],
    ['How to position','“A sankalp in your family’s name, performed in Vrindavan, with proof you can watch.” Lead with ancestors (the clearest need, and the nearest rival is seasonal). Krishna festivals second. Do not lead with problems or remedies.'],
    ['Prices to show',`Brand tiers in dollars: ₹501 starter ≈ ${usd(501)} (proposed), ₹1,500 ≈ ${usd(1500)}, ₹2,100 ≈ ${usd(2100)}. Final dollar prices are the client’s call.`],
    ['Content and creative',['Reels 9:16: the sankalp being written, a sadhu meal, aarti; Hindi audio with English captions','Dated 4:5 cards with true cut-offs; a 4-step “how it works” carousel','No city-swapped lines; no distress openers','Time: the 6:00 AM IST aarti is 7:30 PM Eastern (the day before) and 4:30 PM Pacific, so a live link works in the US evening']],
-   ['Budget and why',budTxt('us')],
    ['On the website',['English home page and checkout; prices in US$; Apple Pay, Google Pay and cards (confirm gateway)','Refund, shipping, privacy and terms pages; cookie banner and Global Privacy Control signal','No physical prasad at launch; proof arrives by WhatsApp and email']],
    ['Retention',['Email first; WhatsApp only after opt-in at checkout; SMS only after written consent (confirm TCPA)','Annual reminder before each saved shraddh date; monthly Amavasya nudge','Proof update after each seva']]]),
   P(MKS[1],'Wave 1',[
-   ['Role',ROLE.uk],
+   ['Role','The most efficient of the four English-language markets, with conversion rates close to the US.'],
    ['How to position','Same promise, with a duty-to-elders tone and a clear “your name, said on the day” line. Pitru and a gift-a-seva for Mothering Sunday (7 Mar 2027).'],
    ['Content and creative',['Same reels, new hooks for UK time (6:00 AM IST is about 12:30 AM in the UK, so lead with a morning replay)','A “what you receive, and when” carousel; pounds in the price card','Avoid hidden-fee language; show the total']],
-   ['Budget and why',budTxt('uk')],
    ['On the website',['Prices in £ with the total shown; 14-day cancellation wording that fits a dated service','UK GDPR notice, PECR cookie consent; check whether a UK representative is needed']],
    ['Retention',['Email and WhatsApp with recorded consent (PECR)','Hold the monthly subscription seva until the UK subscription rules settle (start date to confirm)']]]),
   P(MKS[2],'Wave 1',[
-   ['Role',ROLE.ca],
+   ['Role','A mid-priced market with benchmarks close to the UK. Runs as its own ad set; Quebec is left out until a French page exists.'],
    ['How to position','Same promise. Giving-led angles (sadhu meal, cow seva) alongside pitru, since community giving is a strong motive (inferred).'],
    ['Content and creative',['Reuse the US and UK reels; swap price card, date and time zone','English only at launch; Quebec excluded until a French page exists']],
-   ['Budget and why',budTxt('ca')],
    ['On the website',['Prices in C$; policy pages; cookie notice; consent for every email and text (CASL)','Province-wise refund wording (confirm)']],
    ['Retention',['Email first, with CASL consent records; WhatsApp after opt-in']]]),
   P(MKS[3],'Wave 1',[
-   ['Role',ROLE.au],
+   ['Role','A mid-priced market with a friendly time zone for a live link. Runs as its own ad set. No food prasad by post.'],
    ['How to position','Same promise; a live link works well (6:00 AM IST is 11:30 AM in Sydney in summer). No food prasad by post: proof is digital.'],
    ['Content and creative',['Reuse reels; summer-holiday framing; Mother’s Day on 9 May 2027 for the gift angle']],
-   ['Budget and why',budTxt('au')],
    ['On the website',['Prices in A$; refund wording that respects consumer guarantees; no “no refunds” line; no physical prasad or beads (biosecurity)']],
    ['Retention',['Email with Spam Act consent and unsubscribe; WhatsApp after opt-in']]]),
   P(MKS[4],'Wave 2',[
-   ['Role',ROLE.ae],
+   ['Role','The closest time zone, but the highest legal risk. It starts only after the compliance checks (March 2027 at the earliest).'],
    ['How to position','Plain devotion: a seva done in a named place, with proof. <b>No astrology, prediction, remedy or dosha language at all</b>; these are criminal offences there.'],
    ['Content and creative',['Calm, modest creative; care in the Ramadan window (about 8 Feb to 9 Mar 2027, confirm); no “powerful ritual” claims','Mother’s Day in the UAE falls on 21 Mar']],
-   ['Budget and why',budTxt('ae')+' Its first month is March 2027 at the earliest. The conversion rate was not collected, so this figure is the least certain of the five.'],
    ['On the website',['Prices in AED with VAT shown (confirm); payments page; English with an optional Arabic page (confirm)','No donation button until fundraising rules are cleared (confirm)']],
    ['Retention',['WhatsApp-first; consent and an approved template; email second']]])
  ];
- return `<h2>Market entry strategy and budget</h2>
- <p class="lede">For each market: how to position the seva, what content and creative to make, how much to spend and why, what the website needs, and how retention should work. Each budget is the client’s month-1 ceiling for that market, and the plan shows how to win 50 orders inside it.</p>
- ${kpis([['Orders to win, per market','50'],['Month-1 budget, five markets',lakh(T1.b)],['Orders the ceilings buy at middle benchmark',ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0)+' of 250'],['India, separate',inr(PT.mo)]])}
- ${call('The client has set a ceiling for each market’s first month: <b>US ₹2 lakh, Australia ₹1.5 lakh, and UK, Canada and UAE ₹1 lakh each</b>. A start of ₹10,000 to ₹12,000 would not show whether a market works, so each ceiling is divided by 50 to get the <b>cost per order the plan has to reach</b>, and that is checked against the benchmarks (CPC ÷ conversion rate, from the Benchmarks tab and a second check from direct cost-per-purchase readings). The ceilings need a cost per order '+Math.round(Math.min(...ALLK.map(k=>gapMid(k)))*100)+'% to '+Math.round(Math.max(...ALLK.map(k=>gapMid(k)))*100)+'% below the middle benchmark; that is a stretch. The ceilings only reach 50 orders if the account performs close to the favourable case (Canada needs better than favourable), so the realistic expectation at the middle benchmark is about '+ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0)+' orders in total, not 250. The campaign structure and the website work are built to close the gap, but month 1 should be read as a test of whether the market can reach these costs.','How the budget is set.')}
- <h3>How each budget is built</h3>
- ${T(['Market','Starts','Month-1 ceiling','Cost per order needed (ceiling ÷ 50)','Middle benchmark cost per order','Where the plan sits','Orders the ceiling buys at middle','Per day'],rows,'Cost per order = CPC ÷ conversion rate × ₹'+FX+', from the middle planning inputs on the Benchmark metrics tab (Emveto assumptions anchored on published ranges, not forecasts). UAE’s conversion rate was not collected.')}
- <h3>What 50 orders returns on the first order</h3>
- ${T(['Market','Budget','Orders','AOV','First-order revenue','Return on first order','AOV needed to break even'],ret,'The AOV of '+inr(AOVI)+' is the plan’s international assumption and has not been adjusted to flatter the result. Repeat orders and higher-value packs are what close the gap; see the Next 6 months tab for the repeat path.')}
- ${call(`<b>The honest read.</b> At ${inr(AOVI)} per order, the first order returns ${x2(Math.min(...ALLK.map(k=>M1(k).roas)))} to ${x2(Math.max(...ALLK.map(k=>M1(k).roas)))} for each ₹1 spent if the plan cost per order is reached (${ALLK.filter(k=>M1(k).roas<1).map(k=>MK(k).n).join(' and ')} stay below ₹1; the others only just pay back the ad spend). At the middle benchmark cost, every market returns less than ₹1 (${x2(Math.min(...ALLK.map(k=>AOVI/mCac(k,1))))} to ${x2(Math.max(...ALLK.map(k=>AOVI/mCac(k,1))))}). Across the five markets, ${inr(T1.b)} buys 250 first orders and ${inr(T1.rv)} of revenue if the plan cost per order is reached; at the middle benchmark the same money buys about ${ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0)}. With India’s ${inr(PT.mo)} (${x2(PT.roas)}) the first month returns about ${x2((PT.rev+T1.rv)/(PT.mo+T1.b))} overall. The 5x target holds for India; the international markets are a customer-acquisition investment that has to be earned back through repeat seva, family-name packs and gift orders.`,'What the client should know.','warn')}
- <h3>If costs land somewhere else</h3>
- ${T(['Market','Cost per order, favourable','Orders from the ceiling','Cost per order, middle','Orders from the ceiling','Cost per order, hard','Orders from the ceiling','Budget for exactly 50 at middle'],sc,'Same ceilings; only the cost per order changes. Favourable pairs a low CPM and a high CTR and conversion rate; hard pairs a high CPM with a low rate. If costs land in the hard range the ceiling buys well under 50 orders, which is why every market has the stop-loss rules below.')}
- ${notes(['<b>Ceiling rule:</b> no market spends past its month-1 ceiling without the client’s written approval, even if it is pacing well.','<b>Stop-loss, per market (starting rules):</b> pause a creative that has spent twice the plan cost per order with no purchase; at day 14, if the market’s cost per purchase is above its middle benchmark figure, hold spend flat and fix the creative or page before spending more; above 1.5 times the middle figure, cut spend by half and review.','<b>Scale rule:</b> raise a market’s budget about 20% every 3 to 4 days only after seven days with cost per purchase at or below the plan figure, and only inside the ceiling.','<b>Replace the benchmarks with real numbers:</b> after the first two weeks, rebuild each plan from Prabhu Seva’s own CPM, CPC and conversion rate by country.','<b>Order of launch:</b> the US, UK, Canada and Australia open in January 2027 once the English site and policy pages are live. The UAE opens only after the compliance checks (earliest March 2027).'])}
+ return `<h2>Market entry strategy</h2>
+ <p class="lede">For each market: how to position the seva, what content and creative to make, what the website needs, and how retention should work. Budgets, orders and returns sit in the Next 30 days and Next 6 months tabs.</p>
  <h3>Market by market</h3>
  <div class="grid2">${cards.join('')}</div>`;
 }
@@ -1479,15 +1451,14 @@ const GROUPS=[
  {id:'competition',label:'3. Competition analysis (US)',fn:compPanel},
  {id:'compliance',label:'4. Compliance by market',fn:compliancePanel},
  {id:'benchmarks',label:'5. Benchmark metrics',fn:benchPanel},
- {id:'market-entry',label:'6. Market entry strategy and budget',fn:entryPanel},
+ {id:'market-entry',label:'6. Market Entry Strategy',fn:entryPanel},
  {id:'focus-groups',label:'7. Focus groups and ad angles',subs:SUBS('focus',focusMkt)},
  {id:'content-pillars',label:'8. Content pillars',subs:SUBS('pillars',pillarsMkt)},
  {id:'website',label:'9. Website CRO and AOV',subs:SUBS('web',croMkt)},
  {id:'retention',label:'10. Retention marketing',subs:SUBS('ret',retMkt)},
  {id:'plan-30',label:'11. Next 30 days',subs:[['plan-30','All markets',plan30All],['plan-india','India',plan30India]].concat(SUBS('plan',plan30Mkt))},
  {id:'projections',label:'12. Next 6 months',subs:[['projections','All markets',projAll],['proj-india','India',projIndia]].concat(SUBS('proj',projMkt))},
- {id:'pre-requisites',label:'13. Pre-requisites',fn:prereqPanel},
- {id:'commercials',label:'14. Commercials',fn:commercialsPanel}
+ {id:'commercials',label:'13. Commercials',fn:commercialsPanel}
 ];
 
 (function(){
@@ -1555,7 +1526,6 @@ const GROUPS=[
    'ugc':'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
    'retention':'<path d="M20 11a8 8 0 0 0-14.5-4M4 13a8 8 0 0 0 14.5 4"/><path d="M5 3v4h4M19 21v-4h-4"/>',
    'plan-projections':'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 15l3 3 6-6"/>',
-   'pre-requisites':'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/>',
    'commercials':'<path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.4"/><path d="M8.5 12h4M8.5 14.5h3"/>'
   };
   const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
