@@ -1284,6 +1284,8 @@ function plan30All(){
   const f=k=>M1(k).b/mCac(k,0),h=k=>M1(k).b/mCac(k,2);
   const r=(s)=>{const ord=ALLK.reduce((t,k)=>t+M1(k).b/mCac(k,s),0);return (PT.rev+ord*AOVI)/allB;};
   return [['Favourable',inr(SUMV(ALLK,0)),ALLK.reduce((t,k)=>t+f(k),0).toFixed(0),x2(r(0))],['Middle',inr(SUMV(ALLK,1)),ALLK.reduce((t,k)=>t+oAt(k,1),0).toFixed(0),x2(r(1))],['<b>Plan (ceilings, 50 per market)</b>','<b>'+inr(T1.b)+'</b>','<b>250</b>','<b>'+x2(allR/allB)+'</b>'],['Hard',inr(SUMV(ALLK,2)),ALLK.reduce((t,k)=>t+h(k),0).toFixed(0),x2(r(2))]];})(),'The same ceilings; only the cost per order changes. The plan row assumes the ceiling ÷ 50 cost per order is reached. India is held at plan.')}
+ <h3>AOV needed for 2x and 3x ROAS, by market</h3>
+ ${T(['Market','Plan cost per order','Plan AOV','AOV for 2x at plan cost','AOV for 3x at plan cost','AOV for 2x at middle benchmark','AOV for 3x at middle benchmark'],MKS.map(m=>[m.n,inr(PC(m.k)),inr(AOVI),inr(PC(m.k)*2),inr(PC(m.k)*3),inr(mCac(m.k,1)*2),inr(mCac(m.k,1)*3)]),'AOV needed = cost per order × target ROAS, first order only. Each market’s tab shows the full ladder from favourable to hard costs.')}
  <h3>Events in the next month we can use</h3>
  ${T(['Date','Moment','Who it speaks to','Use'],EVENTS,'Dates from Drik Panchang and Indian calendars; they differ by a day depending on the place. Confirm each date for the target market before scheduling. Braj 84 Kos Yatra (7–15 Dec) is already running, with registration closed.')}
  <h3>Google Ads: held for phase 2</h3>
@@ -1324,6 +1326,23 @@ function plan30India(){
   ['4 · 3–11 Jan','Pausha Amavasya push; Sankranti run-up; start month-2 plan','Review each campaign’s CAC against the cap of '+inr(PT.cap)]
  ])}
  ${call('Campaign names follow Meta’s current ones (Advantage+ sales campaigns, shortened to ASC here). Google Ads is held for phase 2 (see All markets).','Naming.')}`;
+}
+
+function aovVar(k){
+ const M=M1(k),c=PC(k),mid=mCac(k,1),fav=mCac(k,0),hard=mCac(k,2);
+ const need=(cost,r)=>cost*r;
+ const rows=[
+  ['<b>Plan cost per order</b> (ceiling ÷ 50)',inr(c),inr(need(c,2)),inr(need(c,3)),x2(need(c,2)/AOVI),x2(need(c,3)/AOVI)],
+  ['Favourable benchmark',inr(fav),inr(need(fav,2)),inr(need(fav,3)),x2(need(fav,2)/AOVI),x2(need(fav,3)/AOVI)],
+  ['Middle benchmark',inr(mid),inr(need(mid,2)),inr(need(mid,3)),x2(need(mid,2)/AOVI),x2(need(mid,3)/AOVI)],
+  ['Hard benchmark',inr(hard),inr(need(hard,2)),inr(need(hard,3)),x2(need(hard,2)/AOVI),x2(need(hard,3)/AOVI)]
+ ];
+ const lv=[AOVI,Math.round(AOVI*1.5/100)*100,Math.round(AOVI*2/100)*100,Math.round(AOVI*3/100)*100,Math.round(AOVI*4/100)*100];
+ const rows2=lv.map((a,i)=>[(i===0?'<b>'+inr(a)+' (plan)</b>':inr(a)),x2(a/c),x2(a/fav),x2(a/mid),x2(a/hard)]);
+ return `<h3>AOV needed for 2x and 3x ROAS</h3>
+ ${T(['If cost per order is','Cost per order','AOV for 2x','AOV for 3x','2x as a multiple of plan AOV','3x as a multiple of plan AOV'],rows,'AOV needed = cost per order × target ROAS, on the first order only (repeat sales not counted). Plan AOV is '+inr(AOVI)+'. A multiple below 1.00x means the plan AOV already clears the target.')}
+ ${T(['AOV','ROAS at plan cost ('+inr(c)+')','At favourable ('+inr(fav)+')','At middle ('+inr(mid)+')','At hard ('+inr(hard)+')'],rows2,'ROAS = AOV ÷ cost per order. The higher AOV levels are what-if lines, not forecasts; they are not used in the projections.')}
+ ${notes(['<b>How AOV could move:</b> Prabhu Seva’s listed tiers are ₹1,500 and ₹2,100; most sevas sit at ₹1,500 to ₹2,500, and the Braj yatra is listed at ₹11,000. Reaching a higher AOV means selling multi-seva bundles (family-name pack, pitru plus annadaan, gift-a-seva) and higher tiers, not raising one price.','<b>Rule:</b> the plan keeps '+inr(AOVI)+'. These rows show what AOV or cost would be needed; they are not a reason to change the AOV in the plan.'])}`;
 }
 function plan30Mkt(k){
  const m=MK(k),d=MD[k],M=M1(k),tof=rnd(M.b*.8,1000),rt=M.b-tof,p=PMR[MKS.findIndex(x=>x.k===k)];
@@ -1368,6 +1387,7 @@ function plan30Mkt(k){
   ['<b>Plan (ceiling ÷ 50)</b>','<b>'+inr(M.c)+'</b>','<b>50</b>','<b>'+x2(M.roas)+'</b>','<b>'+inr(M.b)+'</b>'],
   ['Hard',inr(mCac(k,2)),oAt(k,2).toFixed(0),x2(AOVI/mCac(k,2)),inr(ORD*mCac(k,2))]
  ],'Orders from the ceiling = ceiling ÷ cost per order. The plan row assumes the cost per order is reached.')}
+ ${aovVar(k)}
  ${notes(['<b>Time zone:</b> '+FMD[k].note,'<b>Exclusions:</b> past buyers and recent site visitors are excluded from prospecting and kept in retargeting.','<b>Reporting:</b> read this market by country in Ads Manager every Monday; compare platform ROAS with settled revenue.','<b>Google Ads:</b> held for phase 2.'])}`;
 }
 
