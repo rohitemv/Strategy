@@ -552,10 +552,10 @@ function commercialsPanel(){
  <div id="xo" class="xo">
   <div class="xo-l"><span class="xo-tag"><i></i>Limited time offer</span>
    <div class="xo-big">1 MONTH FREE</div>
-   <p>Commit for 2 months and get the third month free. Confirm by <b>22nd December 2026</b>: we bill the retainer for 2 months and the third month is on us.</p></div>
+   <p>Commit for 2 months and get the third month free. Confirm by <b>26th December 2026</b>: we bill the retainer for 2 months and the third month is on us.</p></div>
   <div class="xo-r"><div class="xo-lab">Offer ends in</div>
    <div class="xo-clock" role="timer">${['Days','Hours','Mins','Secs'].map(u=>`<div class="xo-u"><b>--</b><span>${u}</span></div>`).join('')}</div>
-   <div class="xo-end">22 Dec 2026, 11:59 PM IST</div></div>
+   <div class="xo-end">26 Dec 2026, 11:59 PM IST</div></div>
  </div>
  <h3>1. Performance marketing: ₹0 to 3 Lacs ad budget</h3>
  <div class="grid2">
@@ -1595,13 +1595,13 @@ const GROUPS=[
 <script>
 (function(){
   const box=document.getElementById('xo'); if(!box)return;
-  const end=Date.parse('2026-12-22T23:59:59+05:30'), n=box.querySelectorAll('.xo-u b');
+  const end=Date.parse('2026-12-26T23:59:59+05:30'), n=box.querySelectorAll('.xo-u b');
   let timer;
   function tick(){
     const left=Math.floor((end-Date.now())/1000);
     if(left<=0){
       clearInterval(timer); box.classList.add('over');
-      box.innerHTML='<div class="xo-l"><div class="xo-big">Offer closed</div><p>The 1 month free offer ended on 22nd December 2026.</p></div>';
+      box.innerHTML='<div class="xo-l"><div class="xo-big">Offer closed</div><p>The 1 month free offer ended on 26th December 2026.</p></div>';
       document.querySelectorAll('#pane-commercials .of').forEach(e=>e.remove()); return;
     }
     [left/86400,left%86400/3600,left%3600/60,left%60].forEach((v,i)=>n[i].textContent=String(Math.floor(v)).padStart(2,'0'));
